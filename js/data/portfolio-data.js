@@ -328,5 +328,42 @@ const PORTFOLIOS = {
             'perforce',
             'git',
         ]
-    }
+    },
+
+    audio: {
+        title:    'Audio Portfolio',       // browser tab
+        subtitle: 'Audio Designer',
+
+        story: `
+            Hello there! My name is Raihansyah but you can call me <span class="highlight-purple">Dean</span>.
+            I am a passionate <span class="highlight-orange">audio designer</span> from Indonesia!
+            Currently I am pursuing my Master's in Computer Science in game development at University of Southern California (USC).
+
+            My expertise in audio design lies in my <span class="highlight">understanding of gameplay design and engineering </span>
+            and how audio can push the delivery of the mechanics and gameplay further for creating an
+            <span class="highlight-orange">immersive experience </span>.
+
+            As an audio designer, I value being able to <span class="highlight">communicate on the intended design</span> 
+            as well as work directly in <span class="highlight">both engine and middleware </span>
+            so it is easier to see and feel what I am actually creating.
+
+            My goal as a developer is to create <span class="highlight-purple">engaging and innovative experiences.</span>
+        `,
+
+        projectsSubtitle: 'My Best Audio Design Work',
+        projects: [
+            'elementary',
+            'reminiscence'
+        ],
+
+        skillsHeading: 'Production Skills',
+        skills: [
+            'unity',
+            'unreal',
+            'perforce',
+            'git',
+            'wwise',
+            'reaper'
+        ]
+    },
 };

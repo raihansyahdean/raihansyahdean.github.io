@@ -33,8 +33,8 @@
     var PORTFOLIO_ITEMS = [
         { icon: '🎮', label: 'Game Producing', href: 'portfolios/producer.html' },
         { icon: '🎨', label: 'Game Design',    href: 'portfolios/designer.html' },
-        { icon: '🔧', label: 'Technical Art',  href: 'portfolios/technical-artist.html' }
-        // { icon: '🎵', label: 'Game Audio',       href: 'portfolios/audio.html' },
+        { icon: '🔧', label: 'Technical Art',  href: 'portfolios/technical-artist.html' },
+        { icon: '🎵', label: 'Audio Design',       href: 'portfolios/audio.html' },
         // { icon: '💻', label: 'Game Engineering', href: 'portfolios/engineer.html' },
         // { icon: '🖼️', label: 'Art',              href: 'portfolios/artist.html' }
     ];
