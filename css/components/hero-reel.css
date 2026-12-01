@@ -1,0 +1,622 @@
+/* ════════════════════════════════════════════════════════════════════════
+   components/hero-reel.css — full-screen demo reel hero (index.html)
+
+   Layers, back to front:
+     1. .reel-media    the looping video reel
+     2. .reel-overlay  flat black at 60%
+     3. .reel-content  name, rotating role, scroll cue
+
+   ┌──────────────────────────────────────────────────────────────────┐
+   │ Everything you'd want to tune is a token in the :root block.     │
+   └──────────────────────────────────────────────────────────────────┘
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    /* ── The rotating word, the scroll wheel and the arrow.
+          The site purple pulled toward blue and darkened a step, so it
+          reads as violet rather than pink and sits closer to the nav
+          blue it shares the page with. ─────────────────────────────── */
+    --reel-accent:      #9f70e1;
+    --reel-accent-soft: rgba(159, 112, 225, 0.55);  /* the sweeping line */
+
+    --reel-dim:        0.6;      /* black overlay opacity */
+    --reel-scrim:      45vh;   /* vignette at the foot of the backdrop */
+    --reel-fade:       900ms;    /* crossfade between clips */
+    --reel-sweep:      380ms;    /* half the word swap: out, then in */
+
+    /* ── Entrance (on load, and again on scrolling back to the top) ──
+       Keep these in ms — demoReel.js reads them to know when the
+       animation has finished. */
+    --reel-enter:       1500ms;  /* one element: rise, fall, bounce, settle */
+    --reel-enter-step:   180ms;  /* delay between name, role, scroll cue */
+    --reel-enter-rise:    40px;  /* how far BELOW rest it starts */
+    --reel-enter-jump:    34px;  /* how high above rest it springs */
+    --reel-enter-bounce:  12px;  /* height of the single bounce */
+
+    --reel-name-size:  clamp(2.3rem, 9vw, 7rem);
+    --reel-role-size:  clamp(1.1rem, 3.2vw, 2.1rem);
+    --reel-name-track: 0.04em;   /* letter-spacing on the name */
+
+    --reel-font: 'Chakra Petch', 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* ── The section ─────────────────────────────────────────────────────── */
+/* The opening screen: just the name, role and scroll cue. It scrolls
+   away normally — the video behind it does not. */
+.reel-hero {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+/* The page content below the hero doesn't need the fixed nav's clearance */
+.reel-hero + .container {
+    padding-top: 0;
+    /* no trailing gap, or the reel shows under the last panel */
+    padding-bottom: 0;
+}
+
+/* ── The backdrop ─────────────────────────────────────────────────────
+   Fixed behind the entire page, so the reel keeps playing while every
+   section scrolls over it. Lifted to the top of <body> by
+   js/core/portfolioPage.js.
+   ──────────────────────────────────────────────────────────────────── */
+.reel-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    overflow: hidden;
+    background: #060915;
+    pointer-events: none;
+}
+
+/* A soft vignette at the foot of the backdrop, so text that scrolls over
+   the brightest part of the footage stays readable. */
+.reel-bg::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: var(--reel-scrim, 45vh);
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(to bottom,
+        rgba(10, 14, 39, 0),
+        rgba(10, 14, 39, 0.55));
+}
+
+/* ── 1. Video layer ──────────────────────────────────────────────────── */
+.reel-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.reel-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--reel-fade) ease;
+    pointer-events: none;
+}
+
+.reel-video.is-active { opacity: 1; }
+
+/* Shown instead of the reel when no clip can play (and before any loads) */
+.reel-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(255, 107, 53, 0.35), transparent 55%),
+        radial-gradient(ellipse at 80% 70%, rgba(88, 166, 255, 0.35), transparent 55%),
+        radial-gradient(ellipse at 50% 100%, rgba(199, 146, 234, 0.3), transparent 60%),
+        #0a0e27;
+    opacity: 1;
+    transition: opacity var(--reel-fade) ease;
+    z-index: -1;
+}
+
+/* Once a clip is playing the gradient is no longer needed */
+.reel-bg.reel-playing .reel-media::after { opacity: 0; }
+
+/* ── 2. Dim ──────────────────────────────────────────────────────────── */
+.reel-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, var(--reel-dim));
+    pointer-events: none;
+}
+
+/* ── 3. Content ──────────────────────────────────────────────────────── */
+.reel-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1100px;
+    padding: 6rem 1.5rem 7rem;   /* clears the fixed nav and the scroll cue */
+    text-align: center;
+}
+
+.reel-name {
+    font-family: var(--reel-font);
+    font-weight: 700;
+    font-size: var(--reel-name-size);
+    line-height: 1.02;
+    letter-spacing: var(--reel-name-track);
+    text-transform: uppercase;
+    text-wrap: balance;
+    margin: 0;
+
+    /* base.css gives every h1 a gradient text-fill; the name is solid
+       white over the reel instead, so both of those are reset here. */
+    background: none;
+    -webkit-background-clip: border-box;
+    -webkit-text-fill-color: #fff;
+    color: #fff;
+
+    /* A dark shadow for legibility over bright footage — no coloured
+       halo, which reads as blur at this size. */
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.65);
+}
+
+/* Lets the name break where it reads best instead of mid-word */
+.reel-name-line {
+    display: inline-block;
+}
+
+/* ── Rotating role line ──────────────────────────────────────────────── */
+.reel-role {
+    font-family: var(--reel-font);
+    font-weight: 500;
+    font-size: var(--reel-role-size);
+    letter-spacing: 0.08em;
+    margin: 1.4rem 0 0;
+    color: #e8ecf5;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    /* .reel-role-word pulls back 0.18em with a negative margin to give
+       its sweep room, so this gap is set larger to compensate. */
+    gap: 0.58em;
+    flex-wrap: wrap;
+    min-height: 1.6em;           /* holds its height while words swap */
+}
+
+/* ── The swapping word ───────────────────────────────────────────────
+   The old word lifts and fades out; the new one rises into place as a
+   thin accent line draws across underneath. No clipping and no coloured
+   blur — just two eased moves that overlap.
+   Its width is set by demoReel.js and transitions, so the line re-centres
+   smoothly instead of jumping between a short and a long word.
+   ──────────────────────────────────────────────────────────────────── */
+.reel-role-word {
+    position: relative;
+    display: inline-block;
+    color: var(--reel-accent);
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: center;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+
+    /* Clips horizontally so a word that is mid-resize can never spill
+       into the suffix. The vertical padding (cancelled by the negative
+       margin) leaves the rise-and-fade room to move without being cut. */
+    overflow: hidden;
+    padding-block: 0.4em;
+    margin-block: -0.4em;
+    /* Resizes while the OLD word is leaving, so the new one never
+       arrives wider than its box and collides with the suffix. */
+    transition: width var(--reel-sweep) cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.reel-role-text {
+    display: inline-block;
+    will-change: opacity, transform;
+    transition: opacity var(--reel-sweep) cubic-bezier(0.4, 0, 0.2, 1),
+                transform var(--reel-sweep) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Leaving: lifts slightly and fades */
+.reel-role-text.is-out {
+    opacity: 0;
+    transform: translateY(-0.32em);
+}
+
+/* Arriving: starts low, then transitions back to rest */
+.reel-role-text.is-in {
+    opacity: 0;
+    transform: translateY(0.32em);
+}
+
+/* Used for the instant the outgoing word is replaced by the incoming
+   one, so that jump isn't itself animated */
+.reel-role-text.is-resetting {
+    transition: none;
+}
+
+/* The line that draws across while the words change */
+.reel-role-word::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    /* The box clips its overflow, and padding-block adds 0.4em below the
+       text, so the line has to sit INSIDE that padding to stay visible.
+       Raise this number to tuck the line closer under the word. */
+    bottom: 0.13em;
+    width: 0;
+    height: 2px;
+    opacity: 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg,
+        transparent,
+        var(--reel-accent-soft),
+        var(--reel-accent),
+        var(--reel-accent-soft),
+        transparent);
+    pointer-events: none;
+}
+
+.reel-role-word.is-sweeping::after {
+    animation: reelLine calc(var(--reel-sweep) * 2) cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes reelLine {
+    0%   { left: 0;    width: 0;    opacity: 0; }
+    20%  { opacity: 1; }
+    50%  { left: 0;    width: 100%; opacity: 1; }
+    80%  { opacity: 1; }
+    100% { left: 100%; width: 0;    opacity: 0; }
+}
+
+/* ── Entrance ─────────────────────────────────────────────────────────
+   Added by demoReel.js on load and again whenever the hero is scrolled
+   back into view. Each element fades in while dropping from just above
+   and overshooting a touch before it settles.
+
+   Nothing here applies at rest, so if the script never runs the hero
+   just shows normally.
+   ──────────────────────────────────────────────────────────────────── */
+.reel-hero.is-entering .reel-name,
+.reel-hero.is-entering .reel-role,
+.reel-hero.is-entering .reel-scroll {
+    animation: reelEnter var(--reel-enter) both;
+}
+
+.reel-hero.is-entering .reel-role   { animation-delay: var(--reel-enter-step); }
+.reel-hero.is-entering .reel-scroll { animation-delay: calc(var(--reel-enter-step) * 2); }
+
+/* Each step sets the easing for the segment that FOLLOWS it, so the
+   rise decelerates into the apex and every fall accelerates down. */
+@keyframes reelEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(var(--reel-enter-rise));
+        animation-timing-function: cubic-bezier(0.16, 0.78, 0.38, 1);   /* spring up */
+    }
+    32% {
+        opacity: 1;
+        transform: translateY(calc(var(--reel-enter-jump) * -1));        /* apex */
+        animation-timing-function: cubic-bezier(0.5, 0, 0.78, 0.4);      /* fall */
+    }
+    58% {
+        transform: translateY(0);                                        /* lands */
+        animation-timing-function: cubic-bezier(0.18, 0.74, 0.4, 1);
+    }
+    76% {
+        transform: translateY(calc(var(--reel-enter-bounce) * -1));      /* the bounce */
+        animation-timing-function: cubic-bezier(0.5, 0, 0.78, 0.4);
+    }
+    90% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    95% {
+        transform: translateY(-3px);                                     /* settles */
+        animation-timing-function: cubic-bezier(0.5, 0, 0.78, 0.4);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* The cue is centred with a transform, so it needs its own keyframes
+   that keep the centring through the whole arc. */
+.reel-hero.is-entering .reel-scroll {
+    animation-name: reelEnterCentred;
+}
+
+@keyframes reelEnterCentred {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(var(--reel-enter-rise));
+        animation-timing-function: cubic-bezier(0.16, 0.78, 0.38, 1);
+    }
+    32% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(calc(var(--reel-enter-jump) * -1));
+        animation-timing-function: cubic-bezier(0.5, 0, 0.78, 0.4);
+    }
+    58% {
+        transform: translateX(-50%) translateY(0);
+        animation-timing-function: cubic-bezier(0.18, 0.74, 0.4, 1);
+    }
+    76% {
+        transform: translateX(-50%) translateY(calc(var(--reel-enter-bounce) * -1));
+        animation-timing-function: cubic-bezier(0.5, 0, 0.78, 0.4);
+    }
+    90% {
+        transform: translateX(-50%) translateY(0);
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    95% {
+        transform: translateX(-50%) translateY(-3px);
+        animation-timing-function: cubic-bezier(0.5, 0, 0.78, 0.4);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* ── Scroll cue ──────────────────────────────────────────────────────── */
+.reel-scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 2.2rem;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s;
+}
+
+.reel-scroll:hover { color: var(--reel-accent); }
+
+.reel-mouse {
+    width: 26px;
+    height: 42px;
+    border: 2px solid var(--reel-accent);
+    border-radius: 14px;
+    position: relative;
+    box-shadow: 0 0 16px var(--reel-accent-glow);
+}
+
+/* The wheel dot travelling down the mouse body */
+.reel-mouse::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 4px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--reel-accent);
+    transform: translateX(-50%);
+    animation: reelWheel 1.8s ease-in-out infinite;
+}
+
+@keyframes reelWheel {
+    0%        { transform: translate(-50%, 0);     opacity: 0; }
+    15%       { opacity: 1; }
+    75%       { transform: translate(-50%, 14px);  opacity: 0; }
+    100%      { transform: translate(-50%, 14px);  opacity: 0; }
+}
+
+.reel-scroll-text {
+    font-family: var(--reel-font);
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.reel-chevron {
+    width: 14px;
+    height: 14px;
+    border-right: 2px solid var(--reel-accent);
+    border-bottom: 2px solid var(--reel-accent);
+    filter: drop-shadow(0 0 6px var(--reel-accent-glow));
+    transform: rotate(45deg);
+    animation: reelChevron 1.8s ease-in-out infinite;
+}
+
+@keyframes reelChevron {
+    0%, 100% { opacity: 0.2; transform: rotate(45deg) translate(0, 0); }
+    50%      { opacity: 1;   transform: rotate(45deg) translate(3px, 3px); }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+    :root {
+        --reel-name-track: 0.02em;
+    }
+
+    .reel-content { padding: 5rem 1rem 6.5rem; }
+
+    .reel-role {
+        gap: 0.3em;
+        letter-spacing: 0.05em;
+    }
+
+    .reel-scroll { bottom: 1.4rem; }
+    .reel-mouse  { width: 22px; height: 36px; }
+}
+
+/* Short landscape screens (phone held sideways) */
+@media (max-height: 520px) {
+    :root {
+        --reel-name-size: clamp(1.8rem, 7vw, 3rem);
+        /* A shorter screen leaves less room above the name, so the jump
+           is scaled down to keep it clear of the nav bar. */
+        --reel-enter-rise:   16px;
+        --reel-enter-jump:   10px;
+        --reel-enter-bounce:  5px;
+    }
+
+    /* The nav wraps to two rows on a landscape phone and takes a large
+       share of the height, so the content is pushed clear of it rather
+       than centred into it. */
+    .reel-hero    { align-items: flex-start; }
+    .reel-content { padding: 9.5rem 1rem 2rem; }
+    .reel-scroll  { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reel-video        { transition: none; }
+    .reel-hero.is-entering .reel-name,
+    .reel-hero.is-entering .reel-role,
+    .reel-hero.is-entering .reel-scroll { animation: none; }
+    .reel-role-word    { transition: none; }
+    .reel-mouse::after,
+    .reel-chevron      { animation: none; }
+    .reel-role-word::after { display: none; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   SECTIONS OVER THE REEL
+
+   Two kinds of section:
+     .over-section            see-through — the reel plays behind it
+     .over-section.over-solid a solid sheet across the full screen width
+                              that hides the reel, so attention shifts off
+                              the footage and onto the content
+
+   Which sections are solid is set by `solidPanels` in
+   js/data/portfolio-data.js, not here.
+
+   Layer order, back to front:
+     -3  the reel
+     -2  a solid panel's sheet
+     -1  particles and orbs  (they drift over the sheet)
+      0  the content
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    --over-gap:    7rem;    /* breathing room around a see-through section */
+    --over-rise:    44px;   /* how far content rises as it comes into view */
+    --over-reveal: 760ms;
+
+    --solid-bg:      #0a0e27;  /* the covering sheet — flat, no pattern */
+    --solid-pad:         8vh;  /* space above and below a full-screen panel */
+    --solid-feather:    90px;  /* how softly a sheet dissolves into the reel */
+}
+
+/* The grid would never be seen through the footage, so it goes. The
+   particles and orbs rise above the solid sheets and keep drifting. */
+.reel-bg ~ .bg-grid { display: none; }
+.reel-bg ~ .bg-particles { z-index: -1; }
+
+.over-section {
+    position: relative;
+    padding-block: calc(var(--over-gap) / 2);
+}
+
+.over-section:last-of-type { padding-bottom: var(--over-gap); }
+
+/* ── A solid, screen-filling panel ───────────────────────────────────── */
+.over-solid {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: var(--solid-pad);
+}
+
+/* The sheet. It breaks out of .container to span the viewport, and sits
+   at -2: over the reel, under the particles.
+
+   Its top and bottom edges dissolve rather than ending on a line, so
+   scrolling between a solid panel and a see-through one reads as a fade
+   instead of a seam. */
+.over-solid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -50vw;
+    width: 100vw;
+    z-index: -2;
+    /* Top and bottom fade independently, so an edge that meets another
+       solid panel can stay hard while the other edge still dissolves. */
+    --feather-top:    var(--solid-feather);
+    --feather-bottom: var(--solid-feather);
+
+    background: linear-gradient(to bottom,
+        rgba(10, 14, 39, 0) 0,
+        var(--solid-bg) var(--feather-top),
+        var(--solid-bg) calc(100% - var(--feather-bottom)),
+        rgba(10, 14, 39, 0) 100%);
+}
+
+/* ── Where two solid panels meet ──────────────────────────────────────
+   Neither edge fades, and they overlap by a pixel, so no sliver of reel
+   can appear in the join. */
+.over-solid + .over-solid::before {
+    --feather-top: 0px;
+    top: -1px;
+}
+
+.over-solid:has(+ .over-solid)::before {
+    --feather-bottom: 0px;
+    bottom: -1px;
+}
+
+/* The last panel runs to the foot of the page — nothing below it to
+   dissolve into. */
+.over-section:last-of-type.over-solid::before {
+    --feather-bottom: 0px;
+    bottom: -2px;
+}
+
+.over-solid > .over-inner { width: 100%; }
+
+/* The sections bring their own outer margins; the section padding does
+   that job here, so they are flattened. */
+.over-inner > *:first-child { margin-top: 0; }
+.over-inner > *:last-child  { margin-bottom: 0; }
+.over-inner > .hero          { padding-top: 0; padding-bottom: 2rem; }
+.over-inner > .featured-section,
+.over-inner > .skills-section { margin-top: 0; }
+.over-inner > .quote-section,
+.over-inner > .thank-you-section { margin-block: 0; }
+.over-inner > .stats-section { margin-bottom: 0; }
+
+/* ── Content rising into place ────────────────────────────────────────
+   Only the content moves — a panel's sheet never does, or the reel would
+   show through at its edge. [data-reveal] is added by portfolioPage.js,
+   so without JS nothing is ever left hidden. */
+.over-inner[data-reveal] {
+    opacity: 0;
+    transform: translateY(var(--over-rise));
+}
+
+.over-inner[data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--over-reveal) ease,
+                transform var(--over-reveal) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 968px) {
+    :root { --over-gap: 4.5rem; --over-rise: 30px; --solid-pad: 5vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .over-inner[data-reveal] { opacity: 1; transform: none; }
+    .over-inner[data-reveal].is-visible { transition: none; }
+}

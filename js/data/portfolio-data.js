@@ -22,8 +22,26 @@
 const PORTFOLIO_SHARED = {
     name: 'Raihansyah A. Andrian',
 
+    // How the name breaks across lines in the big demo-reel heading.
+    // One string per line; use a single entry to keep it on one line.
+    nameLines: ['Raihansyah', 'A. Andrian'],
+
     profileImage: 'images/Profile-1.jpg',
     profileAlt:   'Raihansyah Andrian',
+
+    // ── Demo reel ────────────────────────────────────────────────────
+    // The clips every portfolio page shares. A page can override any of
+    // these in its own `reel` block.
+    reel: {
+        clips: [
+            'videos/reel/clip-1.mp4'
+        ],
+        poster:  null,   // e.g. 'images/reel-poster.jpg' — shown while loading
+        shuffle: false,  // true randomises the order each visit
+        startAt: 0,      // skip this many seconds into every clip
+        maxClipSeconds: null,  // cut long clips short; null plays to the end
+        holdMs: 2600     // how long a word stays before the next sweep
+    },
 
     stats: [
         { number: '7+',  label: 'Years Experience' },
@@ -42,14 +60,28 @@ const PORTFOLIO_SHARED = {
         text:  "Feel free to explore my projects and get in touch if you'd like to collaborate."
     },
 
-    // Button under the featured projects. Set to null to hide it everywhere,
-    // or override per portfolio with `allProjectsButton: null`.
-    allProjectsButton: { label: 'View All Projects', href: 'projects.html' }
+    // Button under the featured projects. null hides it everywhere.
+    // To bring it back:  { label: 'View All Projects', href: 'projects.html' }
+    // To show it on ONE page only, put that object in that page's entry.
+    allProjectsButton: null,
+
+    // Solid full-screen panels that cover the demo reel. Each inner array
+    // is ONE panel, so hero + stats share a screen, skills gets its own,
+    // and quote + thanks share the last. Any section not listed stays
+    // see-through, with the reel playing behind it.
+    solidPanels: [
+        ['hero', 'stats'],
+        ['skills'],
+        ['quote', 'thanks']
+    ]
 };
 
 
 // ─────────────────────────────────────────────────────────────────────────
-// 2. SKILLS — define each one ONCE here
+// 2. SKILLS — name, icon AND level, defined once here
+//    Change a level here and it changes on every portfolio page at once.
+//    Pages just list which keys to show, in the order to show them.
+//
 //    tone: 'light' for dark logos, 'dark' for light logos. Omit icon for
 //    skills with no logo (they render as plain text).
 // ─────────────────────────────────────────────────────────────────────────
@@ -181,12 +213,22 @@ const PROJECT_LIBRARY = {
 // ─────────────────────────────────────────────────────────────────────────
 // 4. PORTFOLIOS — what differs per page
 //
-//    skills:   [['skillKey', level], ...]  — order here is display order
-//    projects: ['projectKey', ...]  or  { id, media, detail } to override
-//              that project's cover or detail page for THIS page only
+//    Both lists work the same way: name the keys you want, in the order
+//    you want them. Everything else comes from the libraries above.
+//
+//    skills:   ['skillKey', ...]        or  { id, level } to override that
+//                                           skill's level on THIS page only
+//    projects: ['projectKey', ...]      or  { id, media, detail } to override
+//                                           the cover or detail page here only
+//
+//    reel: the full-screen demo reel at the top of the page.
+//          `words` rotate through the FIRST word; `suffix` never changes.
+//          Omit the whole `reel` key for a page with no demo reel.
+//          Any PORTFOLIO_SHARED.reel setting (clips, holdMs…) can be
+//          overridden here for this page only.
 //
 //    Optional per page:
-//      order:            ['hero','stats','projects','skills','quote','thanks']
+//      order:            ['reel','hero','stats','projects','skills','quote','thanks']
 //      allProjectsButton: null            — hide the button on this page
 //      extraSections:    { myKey: '<section>…</section>' }  — then put
 //                        'myKey' in `order` where it should appear
@@ -196,6 +238,11 @@ const PORTFOLIOS = {
     producer: {
         title:    'Producer Portfolio',       // browser tab
         subtitle: 'Game Producer',
+
+        reel: {
+            words:  ['Game', 'Technical'],
+            suffix: 'Producer'
+        },
 
         story: `
             Hello there! My name is Raihansyah but you can call me <span class="highlight-purple">Dean</span>.
@@ -229,12 +276,21 @@ const PORTFOLIOS = {
             'git',
             'engineering',
             'design'
+            // 'techArtAnim',
+            // 'gameArt',
+            // 'audio',
+            // 'narrative'
         ]
     },
 
     designer: {
         title:    'Designer Portfolio',
         subtitle: 'Game Designer',
+
+        reel: {
+            words:  ['Game', 'Technical', 'Systems', 'Level'],
+            suffix: 'Designer'
+        },
 
         story: `
             Hello there! My name is Raihansyah but you can call me <span class="highlight-purple">Dean</span>.
@@ -274,13 +330,18 @@ const PORTFOLIOS = {
             'csharp',
             'cpp',
             'perforce',
-            'git',
+            'git'
         ]
     },
 
     'technical-artist': {
         title:    'Technical Art Portfolio',
         subtitle: 'Technical Artist',
+
+        reel: {
+            words:  ['Technical', 'Shader', 'VFX'],
+            suffix: 'Artist'
+        },
 
         story: `
             Hello there! My name is Raihansyah but you can call me <span class="highlight-purple">Dean</span>.
@@ -334,6 +395,11 @@ const PORTFOLIOS = {
         title:    'Audio Portfolio',       // browser tab
         subtitle: 'Audio Designer',
 
+        reel: {
+            words:  ['Audio', 'Sound'],
+            suffix: 'Designer'
+        },
+
         story: `
             Hello there! My name is Raihansyah but you can call me <span class="highlight-purple">Dean</span>.
             I am a passionate <span class="highlight-orange">audio designer</span> from Indonesia!
@@ -365,5 +431,5 @@ const PORTFOLIOS = {
             'wwise',
             'reaper'
         ]
-    },
+    }
 };

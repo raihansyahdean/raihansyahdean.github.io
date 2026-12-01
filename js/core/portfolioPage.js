@@ -27,7 +27,8 @@
     }
 
     // Default top-to-bottom order. Override per page with `order: [...]`.
-    var DEFAULT_ORDER = ['hero', 'stats', 'projects', 'skills', 'quote', 'thanks'];
+    // 'reel' is the full-screen demo reel; 'hero' is the photo + story.
+    var DEFAULT_ORDER = ['reel', 'hero', 'stats', 'projects', 'skills', 'quote', 'thanks'];
 
     // ── Helpers ───────────────────────────────────────────────────────
 
@@ -47,6 +48,40 @@
     }
 
     // ── Section builders ──────────────────────────────────────────────
+
+    // Full-screen demo reel. The clips come from PORTFOLIO_SHARED.reel,
+    // the words from this page's own `reel`. js/core/demoReel.js animates
+    // it; without that script you simply get the first word, static.
+    function reel() {
+        var r = data.reel;
+        if (!r) return '';
+        var words = r.words || [], first = words[0] || '', suffix = r.suffix || '';
+        // The video layer is NOT inside the hero — it is lifted out below
+        // and fixed behind the whole page, so it keeps playing while the
+        // sections scroll over it.
+        return '<div class="reel-bg" aria-hidden="true">' +
+                   '<div class="reel-media"></div>' +
+                   '<div class="reel-overlay"></div>' +
+               '</div>' +
+        '<section class="reel-hero">' +
+            '<div class="reel-content">' +
+                '<h1 class="reel-name">' +
+                    (PORTFOLIO_SHARED.nameLines || [PORTFOLIO_SHARED.name]).map(function (line) {
+                        return '<span class="reel-name-line">' + esc(line) + '</span>';
+                    }).join(' ') +
+                '</h1>' +
+                '<p class="reel-role">' +
+                    '<span class="reel-role-word"><span class="reel-role-text">' + esc(first) + '</span></span>' +
+                    (suffix ? '<span class="reel-role-static">' + esc(suffix) + '</span>' : '') +
+                '</p>' +
+            '</div>' +
+            '<a href="#portfolio-body" class="reel-scroll" aria-label="Scroll to content">' +
+                '<span class="reel-scroll-text">Scroll</span>' +
+                '<span class="reel-mouse" aria-hidden="true"></span>' +
+                '<span class="reel-chevron" aria-hidden="true"></span>' +
+            '</a>' +
+        '</section>';
+    }
 
     function hero() {
         return '' +
@@ -138,10 +173,10 @@
         var list = data.projects || [];
         if (!list.length) return '';
 
-        // var btn = pick('allProjectsButton', PORTFOLIO_SHARED.allProjectsButton);
-        // var btnHTML = btn
-        //     ? '<a href="' + url(btn.href) + '" class="all-projects-btn">' + esc(btn.label) + '</a>'
-        //     : '';
+        var btn = pick('allProjectsButton', PORTFOLIO_SHARED.allProjectsButton);
+        var btnHTML = btn
+            ? '<a href="' + url(btn.href) + '" class="all-projects-btn">' + esc(btn.label) + '</a>'
+            : '';
 
         return '' +
         '<section class="featured-section">' +
@@ -150,7 +185,7 @@
                 '<p class="section-subtitle">' + esc(data.projectsSubtitle || '') + '</p>' +
             '</div>' +
             '<div class="featured-projects">' + list.map(projectCard).join('') + '</div>' +
-            // btnHTML +
+            btnHTML +
         '</section>';
     }
 
@@ -225,6 +260,7 @@
     }
 
     var SECTIONS = {
+        reel:     reel,
         hero:     hero,
         stats:    stats,
         projects: projects,
@@ -240,12 +276,92 @@
 
     var extras = data.extraSections || {};
 
-    main.innerHTML = (data.order || DEFAULT_ORDER).map(function (name) {
-        if (SECTIONS[name])  return SECTIONS[name]();
-        if (extras[name])    return extras[name];
-        console.warn('[portfolio] Unknown section "' + name + '"');
-        return '';
-    }).join('');
+    var groups = data.solidPanels || PORTFOLIO_SHARED.solidPanels || [];
+
+    function groupOf(name) {
+        for (var g = 0; g < groups.length; g++) {
+            if (groups[g].indexOf(name) !== -1) return g;
+        }
+        return -1;
+    }
+
+    var order = data.order || DEFAULT_ORDER;
+    var html = '';
+    var openGroup = -1;   // which solid panel is currently being filled
+
+    function closePanel() {
+        if (openGroup === -1) return;
+        html += '</div></section>';
+        openGroup = -1;
+    }
+
+    order.forEach(function (name) {
+        var body = SECTIONS[name] ? SECTIONS[name]() : extras[name];
+        if (body === undefined) {
+            console.warn('[portfolio] Unknown section "' + name + '"');
+            return;
+        }
+        if (!body) return;
+
+        if (name === 'reel') { closePanel(); html += body; return; }
+
+        var g = groupOf(name);
+
+        if (g === -1) {                       // see-through section
+            closePanel();
+            html += '<section class="over-section">' +
+                        '<div class="over-inner">' + body + '</div>' +
+                    '</section>';
+            return;
+        }
+
+        if (g !== openGroup) {                // a different panel starts
+            closePanel();
+            html += '<section class="over-section over-solid">' +
+                        '<div class="over-inner">';
+            openGroup = g;
+        }
+        html += body;
+    });
+    closePanel();
+
+    main.innerHTML = html;
+
+    // The backdrop is fixed behind the whole page and the hero is
+    // full-bleed, so neither can stay inside .container's max-width.
+    // The backdrop goes first in <body> so the page background sits
+    // behind it rather than over it.
+    var reelBg = main.querySelector('.reel-bg');
+    var reelEl = main.querySelector('.reel-hero');
+
+    if (reelBg) document.body.insertBefore(reelBg, document.body.firstChild);
+
+    if (reelEl) {
+        main.parentNode.insertBefore(reelEl, main);
+        main.id = 'portfolio-body';   // what the scroll cue points at
+    }
+
+    // ── Reveal each section's content as it scrolls into view ────────
+    (function revealPanels() {
+        var panels = main.querySelectorAll('.over-inner');
+        if (!panels.length) return;
+
+        if (!('IntersectionObserver' in window)) return;   // leave visible
+
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                    e.target.classList.add('is-visible');
+                    io.unobserve(e.target);        // reveal once, then stop
+                }
+            });
+        }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+
+        panels.forEach(function (panel) {
+            panel.setAttribute('data-reveal', '');   // only now is it hidden
+            io.observe(panel);
+        });
+    })();
 
     // Project cards remember which page to send the visitor back to
     main.querySelectorAll('[data-referrer]').forEach(function (card) {
