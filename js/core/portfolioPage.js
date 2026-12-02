@@ -1,57 +1,26 @@
-// ════════════════════════════════════════════════════════════════════════
-// js/core/portfolioPage.js
-// Builds a whole portfolio page out of js/data/portfolio-data.js.
-//
-// A portfolio page is just a shell:
-//   <body data-page="portfolio" data-root="../" data-portfolio="producer">
-//       <main class="container page active portfolio-page"></main>
-//
-// This file is the layout for EVERY portfolio page, so changing a section
-// here changes it on all of them. Content changes go in portfolio-data.js.
-// ════════════════════════════════════════════════════════════════════════
-
 (function () {
     var body = document.body;
     var KEY  = body.dataset.portfolio;
     var ROOT = body.dataset.root || '';
     var main = document.querySelector('main');
-
     if (!main) return;
 
     var data = (typeof PORTFOLIOS !== 'undefined') ? PORTFOLIOS[KEY] : null;
     if (!data) {
-        main.innerHTML = '<h1>Portfolio not found</h1>' +
-            '<p class="page-lead">No entry named "' + esc(KEY || '') +
-            '" in js/data/portfolio-data.js.</p>';
+        main.innerHTML = '<h1>Portfolio not found</h1><p class="page-lead">No entry named "' + esc(KEY || '') + '".</p>';
         return;
     }
 
-    // Default top-to-bottom order. Override per page with `order: [...]`.
-    // 'reel' is the full-screen demo reel; 'hero' is the photo + story.
-    var DEFAULT_ORDER = ['reel', 'hero', 'stats', 'projects', 'skills', 'quote', 'thanks'];
+    var DEFAULT_ORDER = ['reel', 'hero', 'projects', 'skills', 'footer'];
 
-    // ── Helpers ───────────────────────────────────────────────────────
-
-    function esc(s) {
-        return String(s == null ? '' : s)
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    // Site-relative paths get the page's root prefix; anything already
+    // absolute (mailto:, https:, #anchor, /path) is left alone.
+    function url(p){
+        return /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(p) ? p : ROOT + p;
     }
+    function pick(k,f){ return data[k]!==undefined?data[k]:f; }
 
-    // Data files store paths from the site root; pages sit one folder deep
-    function url(path) {
-        return ROOT + path;
-    }
-
-    function pick(key, fallback) {
-        return data[key] !== undefined ? data[key] : fallback;
-    }
-
-    // ── Section builders ──────────────────────────────────────────────
-
-    // Full-screen demo reel. The clips come from PORTFOLIO_SHARED.reel,
-    // the words from this page's own `reel`. js/core/demoReel.js animates
-    // it; without that script you simply get the first word, static.
     function reel() {
         var r = data.reel;
         if (!r) return '';
@@ -84,86 +53,92 @@
     }
 
     function hero() {
-        return '' +
-        '<div class="hero">' +
-            '<h1>' + esc(PORTFOLIO_SHARED.name) + '</h1>' +
-            '<p class="subtitle">' + esc(data.subtitle || '') + '</p>' +
-            '<div class="profile-intro">' +
-                '<div class="profile-image-container">' +
-                    '<img src="' + url(PORTFOLIO_SHARED.profileImage) + '" alt="' +
-                        esc(PORTFOLIO_SHARED.profileAlt) + '" class="profile-pic">' +
-                '</div>' +
-                '<div class="intro-box"><p>' + (data.story || '') + '</p></div>' +
-            '</div>' +
-        '</div>';
-    }
+        var h = PORTFOLIO_SHARED.heroIntro || {};
+        var cta = h.cta || {};
 
-    function stats() {
-        var cards = (PORTFOLIO_SHARED.stats || []).map(function (s) {
-            return '<div class="home-stat-card">' +
-                       '<div class="home-stat-number">' + esc(s.number) + '</div>' +
-                       '<div class="home-stat-label">' + esc(s.label) + '</div>' +
+        // Left column: one block per stat — icon, number, label.
+        var stats = (PORTFOLIO_SHARED.stats || []).map(function (s) {
+            var icon = s.icon
+                ? '<img class="hi-stat-icon" src="' + url(s.icon) + '" alt="" aria-hidden="true">'
+                : '<span class="hi-stat-dot" aria-hidden="true"></span>';
+            return '<div class="hi-stat">' + icon +
+                       '<div class="hi-stat-number">' + esc(s.number) + '</div>' +
+                       '<div class="hi-stat-label">' + esc(s.label) + '</div>' +
                    '</div>';
         }).join('');
 
-        return '<section class="stats-section"><div class="home-stat-cards">' +
-               cards + '</div></section>';
+        // Two (or more) paragraphs. `story` may still be a single string.
+        var paras = Array.isArray(data.story) ? data.story
+                  : (data.story ? [data.story] : []);
+        var story = paras.map(function (t) { return '<p>' + t + '</p>'; }).join('');
+
+        // "…Specialized in" is shared; the specialty changes per page.
+        var eyebrow = h.eyebrow
+            ? esc(h.eyebrow) +
+              (data.specialty ? ' <span class="hi-specialty">' + esc(data.specialty) + '</span>' : '')
+            : '';
+
+        // "My name is <name>, <role>"
+        // `nameHighlight` picks one word out of the name to colour.
+        var nameText = esc(h.nameDropName || PORTFOLIO_SHARED.name);
+        if (h.nameHighlight) {
+            var hl = esc(h.nameHighlight);
+            nameText = nameText.split(hl).join('<span class="hi-accent">' + hl + '</span>');
+        }
+        var namedrop =
+            (h.nameDropLead ? '<span class="hi-lead">' + esc(h.nameDropLead) + '</span> ' : '') +
+            '<span class="hi-name">' + nameText + '</span>' +
+            (data.subtitle ? ',<br><span class="hi-role">' + esc(data.subtitle) + '</span>' : '');
+
+        var mail = '<svg class="hi-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+                   'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                   '<rect x="2" y="4" width="20" height="16" rx="2.5"/>' +
+                   '<path d="m2.6 6.4 9.4 6.9 9.4-6.9"/></svg>';
+
+        return '<div class="hero-intro">' +
+            // the inner div is what runs the full screen height and carries
+            // the divider line, without stretching the grid row
+            '<aside class="hi-stats"><div class="hi-stats-inner">' + stats + '</div></aside>' +
+            '<div class="hi-main">' +
+                (eyebrow ? '<p class="hi-eyebrow">' + eyebrow + '</p>' : '') +
+                '<h1 class="hi-namedrop">' + namedrop + '</h1>' +
+                '<div class="hi-story">' + story + '</div>' +
+                (cta.prompt ? '<p class="hi-cta-prompt">' + esc(cta.prompt) + '</p>' : '') +
+                (cta.label ? '<a class="hi-cta-btn" href="' + url(cta.href || 'contact.html') + '">' +
+                                 mail + '<span>' + esc(cta.label) + '</span>' +
+                             '</a>' : '') +
+            '</div>' +
+            '<figure class="hi-portrait">' +
+                '<span class="hi-portrait-frame">' +
+                    '<img src="' + url(PORTFOLIO_SHARED.profileImage) + '" alt="' +
+                          esc(PORTFOLIO_SHARED.profileAlt) + '">' +
+                '</span>' +
+            '</figure>' +
+        '</div>';
     }
+
+
 
     function mediaBlock(m) {
         if (!m) return '<div class="featured-image"></div>';
-
-        if (m.type === 'youtube') {
-            return '<div class="featured-image featured-image--video">' +
-                   '<iframe src="https://www.youtube.com/embed/' + esc(m.id) + '" ' +
-                   'title="' + esc(m.alt || 'Project video') + '" ' +
-                   'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
-                   'allowfullscreen></iframe></div>';
-        }
-
-        if (m.type === 'video') {
-            return '<div class="featured-image"><video autoplay loop muted playsinline' +
-                   (m.controls ? ' controls' : '') + '>' +
-                   '<source src="' + url(m.src) + '" type="video/mp4"></video></div>';
-        }
-
-        return '<div class="featured-image">' +
-               '<img src="' + url(m.src) + '" alt="' + esc(m.alt || '') + '"></div>';
+        if (m.type === 'youtube') return '<div class="featured-image featured-image--video"><iframe src="https://www.youtube.com/embed/' + esc(m.id) + '" allowfullscreen></iframe></div>';
+        if (m.type === 'video') return '<div class="featured-image"><video autoplay loop muted playsinline' + (m.controls?' controls':'') + '><source src="' + url(m.src) + '" type="video/mp4"></video></div>';
+        return '<div class="featured-image"><img src="' + url(m.src) + '" alt="' + esc(m.alt || '') + '"></div>';
     }
 
     function projectCard(entry) {
-        // An entry is either 'projectKey' or { id, media, detail, ... }
-        var ref  = (typeof entry === 'string') ? { id: entry } : (entry || {});
+        var ref = (typeof entry === 'string') ? { id: entry } : (entry || {});
         var base = PROJECT_LIBRARY[ref.id];
-
-        if (!base) {
-            console.warn('[portfolio] No project named "' + ref.id + '" in PROJECT_LIBRARY');
-            return '';
-        }
-
-        // Per-page overrides win over the library entry
-        var p = {
-            title:  ref.title  || base.title,
-            badges: ref.badges || base.badges || [],
-            media:  ref.media  || base.media,
-            desc:   ref.desc   || base.desc,
-            detail: ref.detail !== undefined ? ref.detail : base.detail
-        };
-
-        var badges = p.badges.map(function (b) {
-            return '<span class="featured-badge">' + esc(b) + '</span>';
-        }).join('');
-
-        var inner =
-            mediaBlock(p.media) +
-            '<div class="featured-content">' +
-                '<h3 class="featured-title">' + esc(p.title) + '</h3>' +
-                '<div class="featured-meta">' + badges + '</div>' +
-                '<p class="featured-desc">' + esc(p.desc) + '</p>' +
-                (p.detail ? '<span class="view-project">View Project →</span>' : '') +
-            '</div>';
-
-        // Linked cards are <a>; cards with no detail page are plain <div>
+        if (!base) { console.warn('[portfolio] No project named "' + ref.id + '"'); return ''; }
+        var p = { title: ref.title||base.title, badges: ref.badges||base.badges||[],
+                  media: ref.media||base.media, desc: ref.desc||base.desc,
+                  detail: ref.detail!==undefined?ref.detail:base.detail };
+        var badges = p.badges.map(function(b){ return '<span class="featured-badge">'+esc(b)+'</span>'; }).join('');
+        var inner = mediaBlock(p.media) + '<div class="featured-content">' +
+            '<h3 class="featured-title">' + esc(p.title) + '</h3>' +
+            '<div class="featured-meta">' + badges + '</div>' +
+            '<p class="featured-desc">' + esc(p.desc) + '</p>' +
+            (p.detail ? '<span class="view-project">View Project →</span>' : '') + '</div>';
         return p.detail
             ? '<a href="' + url(p.detail) + '" class="featured-card" data-referrer="portfolio">' + inner + '</a>'
             : '<div class="featured-card">' + inner + '</div>';
@@ -172,110 +147,180 @@
     function projects() {
         var list = data.projects || [];
         if (!list.length) return '';
-
         var btn = pick('allProjectsButton', PORTFOLIO_SHARED.allProjectsButton);
-        var btnHTML = btn
-            ? '<a href="' + url(btn.href) + '" class="all-projects-btn">' + esc(btn.label) + '</a>'
-            : '';
-
-        return '' +
-        '<section class="featured-section">' +
-            '<div class="section-header">' +
-                '<h2 class="section-title">Featured Projects</h2>' +
-                '<p class="section-subtitle">' + esc(data.projectsSubtitle || '') + '</p>' +
-            '</div>' +
-            '<div class="featured-projects">' + list.map(projectCard).join('') + '</div>' +
-            btnHTML +
+        var btnHTML = btn ? '<a href="' + url(btn.href) + '" class="all-projects-btn">' + esc(btn.label) + '</a>' : '';
+        return '<section class="featured-section">' +
+            '<div class="section-header"><h2 class="section-title">Featured Projects</h2>' +
+            '<p class="section-subtitle">' + esc(data.projectsSubtitle || '') + '</p></div>' +
+            '<div class="featured-projects">' + list.map(projectCard).join('') + '</div>' + btnHTML +
         '</section>';
     }
 
-    function skillRow(entry) {
-        // An entry is either 'skillKey' or { id, level } to override the level.
-        // (An old-style ['skillKey', level] pair still works.)
-        var ref = (typeof entry === 'string') ? { id: entry }
-                : Array.isArray(entry)        ? { id: entry[0], level: entry[1] }
-                : (entry || {});
-
-        var s = SKILL_LIBRARY[ref.id];
-        if (!s) {
-            console.warn('[portfolio] No skill named "' + ref.id + '" in SKILL_LIBRARY');
-            return '';
+    // One bullet. A plain string is printed as-is; a string that names a
+    // SKILL_LIBRARY entry picks up that entry's label and icon; an object
+    // with `items` becomes a nested sub-list.
+    function skillItem(entry) {
+        if (entry && typeof entry === 'object') {
+            var subs = (entry.items || []).map(skillItem).join('');
+            return '<li class="sk-item sk-item--group">' + esc(entry.label || '') +
+                   (subs ? '<ul class="sk-sub">' + subs + '</ul>' : '') + '</li>';
         }
+        var s = SKILL_LIBRARY[entry];
+        if (!s) return '<li class="sk-item">' + esc(entry) + '</li>';
+        return '<li class="sk-item">' +
+               (s.icon ? '<img class="sk-icon sk-icon--' + (s.tone || 'dark') + '" src="' +
+                         url(s.icon) + '" alt="" aria-hidden="true">' : '') +
+               '<span>' + esc(s.name) + '</span></li>';
+    }
 
-        // Level comes from the library unless this page overrides it
-        var level = (ref.level !== undefined) ? ref.level : s.level;
-        if (level === undefined) {
-            console.warn('[portfolio] Skill "' + ref.id + '" has no level set');
-            return '';
-        }
-
-        var name = s.icon
-            ? '<span class="skill-name-wrapper">' +
-                  '<img src="' + url(s.icon) + '" alt="' + esc(s.name) +
-                  '" class="skill-icon skill-icon--' + (s.tone || 'dark') + '">' +
-                  '<span class="skill-name">' + esc(s.name) + '</span>' +
-              '</span>'
-            : '<span class="skill-name">' + esc(s.name) + '</span>';
-
-        return '<div class="skill-item">' +
-                   '<div class="skill-header">' + name +
-                       '<span class="skill-level">' + level + '/10</span>' +
-                   '</div>' +
-                   '<div class="skill-bar">' +
-                       '<div class="skill-progress" style="width: ' + (level * 10) + '%"></div>' +
-                   '</div>' +
+    function skillColumn(col) {
+        return '<div class="sk-col">' +
+               (col.heading ? '<h3 class="sk-col-title">' + esc(col.heading) + '</h3>' : '') +
+               '<ul class="sk-list">' + (col.items || []).map(skillItem).join('') + '</ul>' +
                '</div>';
+    }
+
+    // Each group is one band: a picture on one side, a titled set of
+    // columns on the other. Bands alternate sides down the page.
+    function skillGroup(g, i) {
+        var media = g.media
+            ? '<figure class="sk-media"><span class="sk-media-frame">' +
+                  '<img src="' + url(g.media) + '" alt="' + esc(g.mediaAlt || '') + '">' +
+              '</span></figure>'
+            : '';
+        return '<article class="sk-group' + (i % 2 ? ' sk-group--flip' : '') +
+                       (media ? '' : ' sk-group--nomedia') + '">' +
+            media +
+            '<div class="sk-body">' +
+                '<h2 class="sk-title">' + esc(g.title || '') + '</h2>' +
+                '<div class="sk-cols" style="--sk-count:' + (g.columns || []).length + '">' +
+                    (g.columns || []).map(skillColumn).join('') +
+                '</div>' +
+            '</div>' +
+        '</article>';
     }
 
     function skills() {
-        var list = data.skills || [];
-        if (!list.length) return '';
-
-        return '<div class="skills-section">' +
-                   '<h3 class="section-heading section-heading--main">' +
-                       esc(data.skillsHeading || 'Skills') + '</h3>' +
-                   '<div class="skills-container">' + list.map(skillRow).join('') + '</div>' +
+        var groups = data.skillGroups || [];
+        if (!groups.length) return '';
+        return '<div class="sk-section">' +
+               groups.map(skillGroup).join('') +
                '</div>';
     }
 
-    function quote() {
-        var q = pick('quote', PORTFOLIO_SHARED.quote);
-        if (!q) return '';
-
-        return '<div class="quote-section"><div class="quote-container">' +
-                   '<div class="quote-mark">"</div>' +
-                   '<p class="quote-text">' + esc(q.text) + '</p>' +
-                   '<div class="quote-author">' + esc(q.author) + '</div>' +
-               '</div></div>';
-    }
-
-    function thanks() {
-        var t = pick('thankYou', PORTFOLIO_SHARED.thankYou);
-        if (!t) return '';
-
-        return '<div class="thank-you-section">' +
-                   '<div class="thank-you-text">' + esc(t.title) + '</div>' +
-                   '<p class="thank-you-subtext">' + esc(t.text) + '</p>' +
-               '</div>';
-    }
-
-    var SECTIONS = {
-        reel:     reel,
-        hero:     hero,
-        stats:    stats,
-        projects: projects,
-        skills:   skills,
-        quote:    quote,
-        thanks:   thanks
+    // ── Footer ───────────────────────────────────────────────────────
+    // Small inline icon set, so no image files are needed for any of it.
+    var ICONS = {
+        pin:   '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+        mail:  '<rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m2.6 6.8 9.4 6.6 9.4-6.6"/>',
+        linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.3v.1M12 17v-3.6a2.4 2.4 0 0 1 4.8 0V17"/>',
+        github: '<path d="M9.2 20.3c-4 1.2-4-2.2-5.6-2.6m11.2 4.3v-3.3c0-.9.1-1.3-.4-1.8 2.3-.3 4.6-1.1 4.6-5a3.9 3.9 0 0 0-1.1-2.7 3.6 3.6 0 0 0-.1-2.7s-.9-.3-2.9 1.1a10 10 0 0 0-5.2 0C7.7 6.2 6.8 6.5 6.8 6.5a3.6 3.6 0 0 0-.1 2.7 3.9 3.9 0 0 0-1.1 2.8c0 3.8 2.3 4.6 4.6 4.9-.4.5-.4 1-.4 1.6v3.5"/>',
+        instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>',
+        itch: '<path d="M3.6 7.2 5.4 4h13.2l1.8 3.2v2A2 2 0 0 1 16.8 9a2 2 0 0 1-3.6 0 2 2 0 0 1-2.4 0 2 2 0 0 1-3.6 0 2 2 0 0 1-3.6.2z"/><path d="M5 10.4V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8.6"/><path d="M9.6 20v-4.3h4.8V20"/>'
     };
 
-    // ── Render ────────────────────────────────────────────────────────
+    function icon(name, cls) {
+        var d = ICONS[name];
+        if (!d) return '';
+        return '<svg class="' + cls + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+               'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+               d + '</svg>';
+    }
 
-    document.title = (data.title || data.subtitle || 'Portfolio') +
-                     ' — ' + PORTFOLIO_SHARED.name;
+    // "Latest works" accepts a PROJECT_LIBRARY key or an explicit
+    // { title, href } pair.
+    function workLink(entry) {
+        var e = (typeof entry === 'string') ? PROJECT_LIBRARY[entry] : entry;
+        if (!e) { console.warn('[portfolio] No project named "' + entry + '"'); return ''; }
+        var href = e.href || e.page;
+        if (!href) return '<li class="pf-link"><span>' + esc(e.title) + '</span></li>';
+        return '<li class="pf-link"><a href="' + url(href) + '">' + esc(e.title) + '</a></li>';
+    }
+
+    // Every portfolio except the one being viewed, worked out from
+    // PORTFOLIOS so a new portfolio appears in every other footer.
+    function otherPortfolios() {
+        return Object.keys(PORTFOLIOS).filter(function (k) { return k !== KEY; })
+            .map(function (k) {
+                var pf = PORTFOLIOS[k];
+                if (!pf.page) return '';
+                return '<li class="pf-link"><a href="' + url(pf.page) + '">' +
+                       esc(pf.label || pf.title || k) + '</a></li>';
+            }).join('');
+    }
+
+    function socialLinks(withNames) {
+        return (PORTFOLIO_SHARED.socials || []).map(function (s) {
+            return '<li class="pf-link"><a href="' + esc(s.href) + '" target="_blank" rel="noopener"' +
+                   (withNames ? '' : ' aria-label="' + esc(s.name) + '" title="' + esc(s.name) + '"') + '>' +
+                   icon(s.icon, 'pf-icon') +
+                   (withNames ? '<span>' + esc(s.name) + '</span>' : '') +
+                   '</a></li>';
+        }).join('');
+    }
+
+    function column(title, body) {
+        if (!body) return '';
+        return '<div class="pf-col"><h2 class="pf-col-title">' + esc(title) + '</h2>' + body + '</div>';
+    }
+
+    function footer() {
+        var c  = PORTFOLIO_SHARED.contact || {};
+        var q  = pick('quote', PORTFOLIO_SHARED.quote);
+        var cp = PORTFOLIO_SHARED.copyright || {};
+
+        var reach =
+            (c.location ? '<span class="pf-reach-item">' + icon('pin', 'pf-reach-icon') +
+                              '<span>' + esc(c.location) + '</span></span>' : '') +
+            (c.email ? '<a class="pf-reach-item pf-reach-item--link" href="mailto:' + esc(c.email) + '">' +
+                           icon('mail', 'pf-reach-icon') + '<span>' + esc(c.email) + '</span></a>' : '');
+
+        var about = (data.aboutMe || []).map(function (t) {
+            return '<p>' + t + '</p>';
+        }).join('');
+
+        var works = (data.latestWorks || []).map(workLink).join('');
+        var others = otherPortfolios();
+
+        var years = cp.from && cp.to ? esc(cp.from) + '–' + esc(cp.to)
+                  : esc(cp.from || cp.to || '');
+
+        return '<footer class="pf-footer">' +
+            (reach ? '<div class="pf-reach">' + reach + '</div>' : '') +
+
+            '<div class="pf-cols">' +
+                column('About Me', about ? '<div class="pf-about">' + about + '</div>' : '') +
+                column('Latest Works', works ? '<ul class="pf-links">' + works + '</ul>' : '') +
+                column('Other Portfolios', others ? '<ul class="pf-links">' + others + '</ul>' : '') +
+                column('Social Networks',
+                       '<ul class="pf-links pf-links--named">' + socialLinks(true) + '</ul>') +
+            '</div>' +
+
+            (q ? '<div class="pf-quote">' +
+                     '<p class="pf-quote-text">' + esc(q.text) + '</p>' +
+                     (q.author ? '<p class="pf-quote-author">' + esc(q.author) + '</p>' : '') +
+                 '</div>' : '') +
+
+            '<div class="pf-bottom"><div class="pf-bottom-inner">' +
+                '<p class="pf-copy">' +
+                    '<span class="pf-copy-mark">&copy;</span>' +
+                    '<span class="pf-copy-years">' + years + '</span>' +
+                    '<span class="pf-copy-name">' + esc(cp.name || PORTFOLIO_SHARED.name) + '</span>' +
+                '</p>' +
+                '<ul class="pf-social">' + socialLinks(false) + '</ul>' +
+            '</div></div>' +
+        '</footer>';
+    }
+
+    var SECTIONS = { reel:reel, hero:hero, projects:projects, skills:skills, footer:footer };
+
+    document.title = (data.title || data.subtitle || 'Portfolio') + ' — ' + PORTFOLIO_SHARED.name;
 
     var extras = data.extraSections || {};
 
+    // Each entry in solidPanels is ONE solid full-screen panel covering
+    // the reel, so attention shifts off the footage onto the content.
+    // Sections not listed stay see-through.
     var groups = data.solidPanels || PORTFOLIO_SHARED.solidPanels || [];
 
     function groupOf(name) {
@@ -363,12 +408,9 @@
         });
     })();
 
-    // Project cards remember which page to send the visitor back to
     main.querySelectorAll('[data-referrer]').forEach(function (card) {
         card.addEventListener('click', function () {
-            if (typeof setProjectReferrer === 'function') {
-                setProjectReferrer(card.dataset.referrer);   // js/core/layout.js
-            }
+            if (typeof setProjectReferrer === 'function') setProjectReferrer(card.dataset.referrer);
         });
     });
 })();

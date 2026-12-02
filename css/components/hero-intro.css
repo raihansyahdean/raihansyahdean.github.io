@@ -1,0 +1,410 @@
+/* ════════════════════════════════════════════════════════════════════════
+   components/hero-intro.css — the one-screen hero
+
+   Three columns:
+     .hi-stats     ~10%  the numbers, stacked vertically, as narrow as
+                         they can be
+     .hi-main      ~60%  eyebrow line, name drop, story, call to action
+     .hi-portrait  ~30%  the photo, cropped on a diagonal
+
+   Everything is sized so the whole thing fits one screen without
+   scrolling. The type scales with the viewport's HEIGHT as well as its
+   width (the `vmin`-ish clamps below), because a short, wide window is
+   what actually runs the panel out of room.
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    --hi-gap:        clamp(1.4rem, 2.6vw, 3.4rem);
+    --hi-max:        1480px;   /* the hero runs wider than .container */
+    /* The hero's real width, reused by the portrait to work out how far
+       it has to reach to touch the right edge of the screen. */
+    --hi-w:          min(var(--hi-max), calc(100vw - 4rem));
+
+    --hi-eyebrow:    clamp(0.68rem, 0.52vw + 0.42vh + 0.3rem, 1rem);
+    --hi-namedrop:   clamp(1.35rem, 1.5vw + 1.5vh + 0.2rem, 3.15rem);
+    --hi-body:       clamp(0.86rem, 0.36vw + 0.46vh + 0.38rem, 1.14rem);
+    --hi-stat-num:   clamp(1.9rem, 1.1vw + 1.9vh + 0.2rem, 3.4rem);
+    --hi-stat-icon:  clamp(34px, 3.8vh + 0.7vw, 62px);
+
+    /* The vertical rhythm of the middle column. All of it scales with
+       viewport height, so a short window tightens instead of spilling
+       off the screen. */
+    --hi-sp-top:     clamp(0.8rem, 5vh,   4rem);    /* above the eyebrow  */
+    --hi-sp-eyebrow: clamp(1rem,   4.6vh, 3.6rem);  /* eyebrow → name     */
+    --hi-sp-name:    clamp(1.1rem, 5vh,   4rem);    /* name → first para  */
+    --hi-sp-para:    clamp(0.7rem, 2.8vh, 2rem);    /* between paragraphs */
+    --hi-sp-story:   clamp(1.6rem, 8vh,   6rem);    /* paras → question   */
+    --hi-sp-prompt:  clamp(1rem,   3.8vh, 2.8rem);  /* question → button  */
+
+    --hi-rule:       rgba(88, 166, 255, 0.22);
+}
+
+/* The hero breaks out of .container's 1200px so a three-column layout
+   has room to breathe on a wide screen. */
+.hero-intro {
+    width: var(--hi-w);
+    margin-left: 50%;
+    transform: translateX(-50%);
+
+    display: grid;
+    /* A wider rail, a narrower story column, and a photo that then
+       reaches past its track to the edge of the screen. */
+    grid-template-columns:
+        minmax(108px, 15fr)
+        minmax(0, 48fr)
+        minmax(0, 37fr);
+    gap: var(--hi-gap);
+    align-items: center;
+
+    /* Exactly the panel's content box: one screen less the padding the
+       panel adds above and below. The content then has the whole screen
+       to spread into without ever making the page taller. */
+    min-height: calc(100svh - var(--solid-pad) * 2);
+}
+
+/* ── Left: the stats ────────────────────────────────────────────────
+   No box of its own — just the numbers running the full height of the
+   screen, with a divider line on the right separating them from the
+   story. Adding a fourth entry to `stats` in portfolio-data.js (awards,
+   say) adds another row and the spacing redistributes itself.
+   ──────────────────────────────────────────────────────────────────── */
+.hi-stats {
+    position: relative;
+    align-self: stretch;
+}
+
+/* Fills the row, which is the panel's whole content box — so the rail
+   and the photo start and end on exactly the same lines. */
+.hi-stats-inner {
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+
+    padding-right: clamp(0.7rem, 1.4vw, 1.6rem);
+    padding-block: clamp(1.5rem, 5vh, 4rem);
+    border-right: 1px solid var(--hi-rule);
+    transition: border-color .3s ease;
+}
+
+.hi-stats:hover .hi-stats-inner { border-color: rgba(255, 107, 53, 0.4); }
+
+.hi-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(0.35rem, 1vh, 0.7rem);
+    transition: transform .3s ease;
+}
+
+.hi-stat-icon {
+    width: var(--hi-stat-icon);
+    height: var(--hi-stat-icon);
+    object-fit: contain;
+    display: block;
+    transition: filter .3s ease, transform .3s ease;
+}
+
+/* Shown when a stat has no icon file yet. */
+.hi-stat-dot {
+    width: calc(var(--hi-stat-icon) * 0.42);
+    height: calc(var(--hi-stat-icon) * 0.42);
+    border: 2px solid #ff8a4c;
+    transform: rotate(45deg);
+    border-radius: 3px;
+}
+
+.hi-stat-number {
+    font-family: var(--reel-font, 'Chakra Petch', sans-serif);
+    font-size: var(--hi-stat-num);
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hi-stat-label {
+    font-size: clamp(0.58rem, 0.3vw + 0.3vh + 0.26rem, 0.78rem);
+    line-height: 1.35;
+    color: #9aa3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color .3s ease;
+}
+
+.hi-stat:hover { transform: translateY(-4px); }
+.hi-stat:hover .hi-stat-icon {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.55));
+}
+.hi-stat:hover .hi-stat-label { color: #ff6b35; }
+
+/* ── Middle: the story ───────────────────────────────────────────────── */
+.hi-main {
+    min-width: 0;
+    text-align: center;
+    padding-top: var(--hi-sp-top);
+}
+
+.hi-eyebrow {
+    font-size: var(--hi-eyebrow);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8b93a7;
+    margin: 0 0 var(--hi-sp-eyebrow);
+}
+
+/* One flat grey across the whole line — the specialty is still its own
+   span, so it can be picked out again later without touching the JS. */
+.hi-eyebrow .hi-specialty { color: inherit; }
+
+/* base.css paints every <h1> with a gradient and centres it. This is a
+   left-aligned heading with its own colours, so both are reset here. */
+.hi-namedrop {
+    font-family: var(--reel-font, 'Chakra Petch', sans-serif);
+    font-size: var(--hi-namedrop);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: 0.01em;
+    text-align: center;
+    background: none;
+    color: #f0f3fa;
+    -webkit-text-fill-color: #f0f3fa;
+    margin: 0 0 var(--hi-sp-name);
+    /* a long name in a narrower column breaks more evenly than it would
+       by filling each line to the edge */
+    text-wrap: balance;
+}
+
+/* "My name is" is set exactly like the name — one continuous line. */
+.hi-namedrop .hi-lead {
+    color: #f0f3fa;
+    -webkit-text-fill-color: #f0f3fa;
+}
+
+.hi-namedrop .hi-name {
+    color: #f0f3fa;
+    -webkit-text-fill-color: #f0f3fa;
+}
+
+/* the one word picked out by `nameHighlight` in portfolio-data.js */
+.hi-namedrop .hi-accent {
+    color: #58a6ff;
+    -webkit-text-fill-color: #58a6ff;
+}
+
+/* The role sits on its own line, so the gradient runs cleanly across it. */
+.hi-namedrop .hi-role {
+    background: linear-gradient(100deg, #ff6b35, #f7931e 45%, #9f70e1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hi-story { margin: 0 0 var(--hi-sp-story); }
+
+.hi-story p {
+    font-size: var(--hi-body);
+    line-height: 1.8;
+    color: #b0b8c9;
+    margin-inline: auto;
+    margin-block: 0;
+    max-width: 62ch;
+}
+
+.hi-story p + p { margin-top: var(--hi-sp-para); }
+
+/* ── The call to action ──────────────────────────────────────────────── */
+.hi-cta-prompt {
+    font-size: var(--hi-body);
+    color: #e0e5f0;
+    font-weight: 600;
+    margin: 0 0 var(--hi-sp-prompt);
+}
+
+.hi-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: clamp(0.6rem, 1.3vh, 0.9rem) clamp(1.1rem, 2vw, 1.9rem);
+    border: 2px solid rgba(255, 107, 53, 0.55);
+    border-radius: 10px;
+    background: rgba(255, 107, 53, 0.08);
+    color: #ffb48a;
+    font-family: var(--reel-font, 'Chakra Petch', sans-serif);
+    font-size: var(--hi-body);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: transform .3s ease, border-color .3s ease,
+                box-shadow .3s ease, background .3s ease, color .3s ease;
+}
+
+.hi-cta-icon {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+}
+
+.hi-cta-btn:hover {
+    transform: translateY(-3px);
+    border-color: #ff6b35;
+    background: rgba(255, 107, 53, 0.18);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(255, 107, 53, 0.35);
+}
+
+/* ── Right: the portrait ─────────────────────────────────────────────
+   Cropped on a diagonal rather than left as a rectangle. The frame is
+   the same shape, 3px bigger, filled with the accent gradient — a
+   clip-path removes a real border, so the "border" is the frame showing
+   through around the edge.
+
+   An offset copy of the shape sits behind it as a slab of colour, which
+   is what stops the crop reading as a mistake.
+   ──────────────────────────────────────────────────────────────────── */
+.hi-portrait {
+    /* Two opposite corners sliced off — deliberate, not a tilted photo. */
+    --hi-cut: polygon(16% 0, 100% 0, 100% 84%, 84% 100%, 0 100%, 0 16%);
+
+    position: relative;
+    margin: 0;
+    min-width: 0;
+    /* width is deliberately left auto: the grid stretches it, which is
+       what lets the negative right margin below widen it past its own
+       track. Setting width:100% would pin it and the bleed would do
+       nothing. */
+
+    /* Full height of the row — the same top and bottom lines as the
+       stats rail — so the whole cropped shape is on screen, corners and
+       all. It then reaches past its own track to sit flush against the
+       right edge of the window. */
+    align-self: stretch;
+    min-height: min(44vh, 420px);
+    margin-right: calc((var(--hi-w) - 100vw) / 2);
+
+    --hi-slab-x: clamp(-26px, -1.9vw, -12px);
+    --hi-slab-y: clamp(12px, 1.8vh, 26px);
+}
+
+/* the slab behind */
+.hi-portrait::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translate(var(--hi-slab-x), var(--hi-slab-y));
+    clip-path: var(--hi-cut);
+    background: linear-gradient(135deg,
+        rgba(159, 112, 225, 0.42),
+        rgba(88, 166, 255, 0.18) 55%,
+        rgba(255, 107, 53, 0.30));
+    transition: transform .4s ease, opacity .4s ease;
+}
+
+.hi-portrait-frame {
+    position: absolute;
+    inset: 0;
+    clip-path: var(--hi-cut);
+    padding: 3px;
+    background: linear-gradient(145deg, #ff6b35, #58a6ff 60%, #9f70e1);
+    transition: background .35s ease;
+}
+
+.hi-portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    clip-path: var(--hi-cut);
+    background: #11162c;
+}
+
+.hi-portrait:hover {
+    --hi-slab-x: clamp(-36px, -2.6vw, -18px);
+    --hi-slab-y: clamp(18px, 2.5vh, 34px);
+}
+
+.hi-portrait:hover .hi-portrait-frame {
+    background: linear-gradient(145deg, #ff6b35, #ff8a4c 55%, #f7931e);
+}
+
+/* ── Narrower screens ────────────────────────────────────────────────
+   One screen stops being realistic below ~1100px, so the panel is
+   allowed to grow. The stats move to a row across the top, which keeps
+   the photo and the story side by side for as long as possible.
+   ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+    .hero-intro {
+        min-height: 0;
+        grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+        grid-template-areas:
+            "stats    stats"
+            "main     portrait";
+        row-gap: clamp(1.2rem, 2.6vh, 2.2rem);
+        align-items: center;
+    }
+
+    /* The stats turn on their side: a row across the top, back in flow,
+       with the divider line underneath them instead of beside them. */
+    .hi-stats {
+        grid-area: stats;
+        align-self: auto;
+    }
+
+    .hi-stats-inner {
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: flex-start;
+        padding-right: 0;
+        padding-block: 0 clamp(0.9rem, 2.2vh, 1.6rem);
+        border-right: 0;
+        border-bottom: 1px solid var(--hi-rule);
+    }
+
+    .hi-stat { padding-inline: clamp(0.6rem, 2vw, 1.6rem); }
+
+    .hi-main { grid-area: main; padding-top: 0; }
+
+    .hi-portrait {
+        grid-area: portrait;
+        align-self: center;
+        aspect-ratio: 3 / 4;
+        min-height: 0;
+        width: 100%;
+        margin-right: 0;      /* no edge bleed once the layout stacks */
+    }
+}
+
+@media (max-width: 720px) {
+    .hero-intro {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "stats"
+            "portrait"
+            "main";
+        text-align: center;
+    }
+
+    .hi-stats-inner { gap: 0.5rem; }
+    .hi-namedrop { text-align: center; }
+    .hi-story p { max-width: none; }
+    .hi-portrait { width: min(300px, 74vw); justify-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hi-stat,
+    .hi-stats-inner,
+    .hi-stat-icon,
+    .hi-cta-btn,
+    .hi-portrait::before,
+    .hi-portrait-frame { transition: none; }
+    .hi-stat:hover,
+    .hi-cta-btn:hover { transform: none; }
+    .hi-portrait:hover { --hi-slab-x: -18px; --hi-slab-y: 18px; }
+}

@@ -1,0 +1,306 @@
+/* ════════════════════════════════════════════════════════════════════════
+   components/footer.css — the page footer
+
+   Four bands, top to bottom:
+     .pf-reach    location and an email button
+     .pf-cols     About Me · Latest Works · Other Portfolios · Socials
+     .pf-quote    a thin rule, then the quote, centred
+     .pf-bottom   copyright on the left, social buttons on the right,
+                  running the full width of the window
+
+   The footer is a solid panel like the others, so it covers the reel —
+   but unlike them it is only as tall as its contents, because it is
+   navigation rather than a screen of its own.
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    --pf-text:     #9ba3b5;
+    --pf-heading:  #e8ecf6;
+    --pf-rule:     rgba(88, 166, 255, 0.18);
+    --pf-accent:   #ff6b35;
+    --pf-bottom-bg: rgba(5, 8, 20, 0.85);
+
+    --pf-body:     clamp(0.82rem, 0.26vw + 0.3vh + 0.4rem, 0.96rem);
+
+    /* The quote band and the bottom bar share these, so they end up the
+       same thickness. */
+    --pf-band-pad:  clamp(1rem, 2.4vh, 1.6rem);
+    --pf-band-h:    calc(var(--pf-band-pad) * 2 + 36px);
+    --pf-band-size: clamp(0.8rem, 0.26vw + 0.3vh + 0.4rem, 1.04rem);
+    --pf-col-head: clamp(0.72rem, 0.2vw + 0.2vh + 0.42rem, 0.86rem);
+}
+
+/* Not a full screen: the panel shrinks to the footer it holds. */
+.over-solid:has(.pf-footer) {
+    min-height: 0;
+    display: block;
+    padding-block: 0;
+}
+
+.pf-footer {
+    width: 100%;
+    color: var(--pf-text);
+    font-size: var(--pf-body);
+}
+
+/* ── Location and email ──────────────────────────────────────────────── */
+.pf-reach {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(2rem, 8vw, 7rem);
+    padding-block: clamp(2.2rem, 5vh, 4rem);
+    border-bottom: 1px solid var(--pf-rule);
+}
+
+.pf-reach-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: var(--pf-body);
+    color: var(--pf-heading);
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.pf-reach-icon {
+    width: clamp(30px, 3.4vh, 44px);
+    height: clamp(30px, 3.4vh, 44px);
+    color: var(--pf-accent);
+    transition: transform .3s ease, filter .3s ease;
+}
+
+.pf-reach-item--link:hover { color: var(--pf-accent); }
+.pf-reach-item--link:hover .pf-reach-icon {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.55));
+}
+
+/* ── The four columns ────────────────────────────────────────────────
+   About Me is given roughly twice the width of the link lists, which is
+   what keeps its paragraphs readable.
+   ──────────────────────────────────────────────────────────────────── */
+.pf-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) repeat(3, minmax(0, 1fr));
+    gap: clamp(1.6rem, 3.4vw, 3.6rem);
+    padding-block: clamp(2.4rem, 6vh, 4.5rem);
+}
+
+.pf-col { min-width: 0; }
+
+.pf-col-title {
+    font-family: var(--reel-font, 'Chakra Petch', sans-serif);
+    font-size: var(--pf-col-head);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pf-heading);
+    margin: 0 0 clamp(0.9rem, 2vh, 1.4rem);
+}
+
+.pf-about p {
+    margin: 0 0 0.85rem;
+    line-height: 1.75;
+    max-width: 46ch;
+}
+.pf-about p:last-child { margin-bottom: 0; }
+
+.pf-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 1.2vh, 0.85rem);
+}
+
+.pf-link a,
+.pf-link > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--pf-text);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: calc(var(--pf-body) * 0.94);
+    line-height: 1.4;
+    transition: color .25s ease, transform .25s ease;
+}
+
+.pf-link a:hover {
+    color: var(--pf-accent);
+    transform: translateX(4px);
+}
+
+.pf-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+/* ── The quote ───────────────────────────────────────────────────────
+   A single line, sized and padded to match the bottom bar below it, so
+   the two read as a matched pair of thin bands closing the page.
+   ──────────────────────────────────────────────────────────────────── */
+.pf-quote {
+    border-top: 1px solid var(--pf-rule);
+    padding-block: var(--pf-band-pad);
+    /* +1px: the bottom bar's border sits outside its min-height, this
+       one's sits inside it, so the two bands come out identical. */
+    min-height: calc(var(--pf-band-h) + 1px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    align-content: center;
+    justify-content: center;
+    gap: 0.2rem 0.9rem;
+}
+
+.pf-quote-text {
+    margin: 0;
+    font-family: var(--reel-font, 'Chakra Petch', sans-serif);
+    font-size: var(--pf-band-size);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    background: linear-gradient(100deg, #ff8a4c, #f7931e 28%, #58a6ff 64%, #b98cf0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* the quotation marks are decoration, so they come from CSS */
+.pf-quote-text::before,
+.pf-quote-text::after {
+    color: var(--pf-accent);
+    -webkit-text-fill-color: var(--pf-accent);
+}
+.pf-quote-text::before { content: '\201C'; margin-right: 0.1em; }
+.pf-quote-text::after  { content: '\201D'; margin-left: 0.1em; }
+
+.pf-quote-author {
+    margin: 0;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: calc(var(--pf-band-size) * 0.76);
+    color: var(--pf-accent);
+    white-space: nowrap;
+}
+
+/* ── The bottom bar ──────────────────────────────────────────────────
+   Breaks out of .container to span the window, so it reads as the floor
+   of the page rather than another block of content.
+   ──────────────────────────────────────────────────────────────────── */
+.pf-bottom {
+    margin-left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    background: var(--pf-bottom-bg);
+    border-top: 1px solid var(--pf-rule);
+}
+
+.pf-bottom-inner {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: var(--pf-band-pad) 2rem;
+    min-height: var(--pf-band-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.pf-copy {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: calc(var(--pf-band-size) * 0.92);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.pf-copy-mark {
+    font-size: 1.15em;
+    color: var(--pf-accent);
+}
+
+.pf-copy-years {
+    font-variant-numeric: tabular-nums;
+    color: var(--pf-text);
+}
+
+.pf-copy-name {
+    font-family: var(--reel-font, 'Chakra Petch', sans-serif);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background: linear-gradient(100deg, #ff6b35, #f7931e 45%, #9f70e1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ── Social buttons in the bottom bar ────────────────────────────────── */
+.pf-social {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.6rem;
+}
+
+.pf-social .pf-link a {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    gap: 0;
+    border: 1px solid var(--pf-rule);
+    border-radius: 9px;
+    color: var(--pf-text);
+    transition: color .25s ease, border-color .25s ease,
+                background .25s ease, transform .25s ease;
+}
+
+.pf-social .pf-link a:hover {
+    color: #fff;
+    border-color: var(--pf-accent);
+    background: rgba(255, 107, 53, 0.16);
+    transform: translateY(-3px);
+}
+
+.pf-social .pf-icon { width: 18px; height: 18px; }
+
+/* ── Narrower screens ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .pf-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pf-col--wide,
+    .pf-cols > .pf-col:first-child { grid-column: 1 / -1; }
+    .pf-about p { max-width: none; }
+}
+
+@media (max-width: 560px) {
+    .pf-cols { grid-template-columns: 1fr; }
+    .pf-reach { gap: 2rem; }
+    .pf-bottom-inner { justify-content: center; text-align: center; }
+    .pf-copy { flex-wrap: wrap; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-reach-item,
+    .pf-reach-icon,
+    .pf-link a,
+    .pf-social .pf-link a { transition: none; }
+    .pf-link a:hover,
+    .pf-social .pf-link a:hover,
+    .pf-reach-item--link:hover .pf-reach-icon { transform: none; }
+}

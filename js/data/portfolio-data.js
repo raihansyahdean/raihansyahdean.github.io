@@ -44,35 +44,57 @@ const PORTFOLIO_SHARED = {
     },
 
     stats: [
-        { number: '7+',  label: 'Years Experience' },
-        { number: '10+', label: 'Projects Completed' },
-        { number: '3',   label: 'Shipped Games' }
-        // A 4th card wraps onto its own row — the grid is 3 wide.
+        { number:'7+',  label:'Years Experience',   icon:'images/stats/experience.svg' },
+        { number:'10+', label:'Projects Completed', icon:'images/stats/projects.svg' },
+        { number:'3',   label:'Shipped Games',      icon:'images/stats/shipped.svg' }
     ],
+
+    // The hero's fixed text. The specialty at the end of the eyebrow and
+    // the role at the end of the name drop come from each portfolio below.
+    heroIntro: {
+        eyebrow: 'Indonesian Game Developer Specialized in',
+        nameDropLead: 'My name is',
+        nameDropName: 'Raihansyah (Dean) Andrian',
+        nameHighlight: 'Dean',          // this word is picked out in blue
+        cta: {
+            prompt: 'Are you interested in my work?',
+            label: 'Contact Me!',
+            href: 'mailto:raihansyah.dean@gmail.com'
+        }
+    },
 
     quote: {
         text:   "It's not about ideas. It's about making ideas happen.",
         author: '— Dean'
     },
 
-    thankYou: {
-        title: 'Thank You for Visiting!',
-        text:  "Feel free to explore my projects and get in touch if you'd like to collaborate."
+    allProjectsButton: null,
+
+    // ── Footer ────────────────────────────────────────────────────────
+    contact: {
+        location: 'Los Angeles, California',
+        email: 'raihansyah.dean@gmail.com'
     },
 
-    // Button under the featured projects. null hides it everywhere.
-    // To bring it back:  { label: 'View All Projects', href: 'projects.html' }
-    // To show it on ONE page only, put that object in that page's entry.
-    allProjectsButton: null,
+    // `icon` picks one of the inline icons in portfolioPage.js:
+    // linkedin, itch, github, instagram.
+    socials: [
+        { name: 'LinkedIn',  icon: 'linkedin',  href: 'https://www.linkedin.com/in/your-handle' },
+        { name: 'itch.io',   icon: 'itch',      href: 'https://your-handle.itch.io' },
+        { name: 'GitHub',    icon: 'github',    href: 'https://github.com/your-handle' },
+        { name: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/your-handle' }
+    ],
+
+    copyright: { from: 2024, to: 2027, name: 'Raihansyah A. Andrian' },
 
     // Solid full-screen panels that cover the demo reel. Each inner array
     // is ONE panel, so hero + stats share a screen, skills gets its own,
     // and quote + thanks share the last. Any section not listed stays
     // see-through, with the reel playing behind it.
     solidPanels: [
-        ['hero', 'stats'],
+        ['hero'],
         ['skills'],
-        ['quote', 'thanks']
+        ['footer']
     ]
 };
 
@@ -132,6 +154,7 @@ const SKILL_LIBRARY = {
 const PROJECT_LIBRARY = {
     elementary: {
         title: 'Elementary',
+        page: '',
         badges: ['Unity 3D', 'Adventure', 'Roguelike', 'Windows PC'],
         media: { type: 'video', src: 'videos/Elementary/Polish - Casting.mp4', controls: true },
         desc: "As a mage who can manipulate the environment in various ways by harnessing the four elemental powers, explore an abandoned temple in order to discover it's deepest and darkest secrets."
@@ -139,6 +162,7 @@ const PROJECT_LIBRARY = {
 
     ikSkinning: {
         title: 'IK & Skinning',
+        page: '',
         badges: ['Kinematics', 'IK', 'FK', 'Skinning', 'Dual Quaternions'],
         media: { type: 'video', src: 'videos/IK Skinning/HandPose.mp4', controls: true, alt: 'Underwater Shader Cover' },
         desc: 'A C++ simulation of inverse kinematics with skinning based on object meshes and rigging. Uses various methods of skinning and IK.',
@@ -146,6 +170,7 @@ const PROJECT_LIBRARY = {
 
     covidColony: {
         title: 'Covid Colony',
+        page: '',
         badges: ['Unity 2D', 'Platformer', 'Shooter', 'Educational'],
         media: { type: 'image', src: 'images/projects/Covid Colony/World Exploration.png', alt: 'Covid Colony Cover' },
         desc: 'An action based platforming game combined with side-scroller mechanics and puzzles with the intention to tell people regarding the dangers of the COVID 19 virus.'
@@ -153,6 +178,7 @@ const PROJECT_LIBRARY = {
 
     reminiscence: {
         title: 'Reminiscence',
+        page: '',
         badges: ['Godot 2D', 'Puzzle', 'Story Driven', 'Multiple Endings'],
         media: { type: 'image', src: 'images/projects/Reminiscence/World Look 2.png', alt: 'Reminiscence Cover' },
         desc: 'A short, story-based puzzle game where a space explorer got lost in a distant alien planet. Players decisions in solving the puzzles will impact the outcome of the story.'
@@ -160,6 +186,7 @@ const PROJECT_LIBRARY = {
 
     underwaterShader: {
         title: 'Underwater Shader',
+        page: 'pages-projects/underwater-shader.html',
         badges: ['Unity 3D', 'C#', 'Procedural Generation', 'HLSL Shader'],
         media: { type: 'image', src: 'images/projects/Underwater Shader - Cover.png', alt: 'Underwater Shader Cover' },
         desc: 'An underwater scene shader that simulates light filtration through an aqueous medium by rendering caustics in the scene, both projected onto objects and as shafts of light filtering through the medium.',
@@ -168,6 +195,7 @@ const PROJECT_LIBRARY = {
 
     lightGrows: {
         title: 'Light Grows',
+        page: '',
         badges: ['Unity 2D', 'Platformer', 'Parkour', 'Hand-drawn'],
         media: { type: 'image', src: 'images/projects/Light Grows - Cover.png', alt: 'Light Grows Cover' },
         desc: 'A parkour-platformer game with various movement mechanics built in a hand-drawn visual world. Players follow Lumi, a small bunny, on the search for the cause of sudden destruction in her forest.'
@@ -175,6 +203,7 @@ const PROJECT_LIBRARY = {
 
     pitchIt: {
         title: 'Pitch It!',
+        page: '',
         badges: ['Board Game', 'Card Game', 'Social', '4 Players'],
         media: { type: 'image', src: 'images/projects/Pitch It - Cover.jpg', alt: 'Pitch It! Cover' },
         desc: 'A 4-player game where players scramble to sell the most ridiculous products they can dream up before time runs out. Each round, one player becomes the "Shark", deciding which idea actually lands.'
@@ -182,6 +211,7 @@ const PROJECT_LIBRARY = {
 
     formulaFaceoff: {
         title: 'Formula Faceoff',
+        page: '',
         badges: ['Board Game', '1v1', 'Strategy', 'Memory'],
         media: { type: 'image', src: 'images/projects/Formula FaceOff - Cover.jpg', alt: 'Formula Faceoff Cover' },
         desc: 'A 1v1 strategy and memory game where players play as rival scientists looking to steal the other half of a new monster formula, each setting up their own maze to defend their half.'
@@ -189,6 +219,7 @@ const PROJECT_LIBRARY = {
 
     unrealLogic: {
         title: 'Unreal Logic',
+        page: '',
         badges: ['Godot 2D', 'Puzzle', 'Solo Developer'],
         media: { type: 'image', src: 'images/projects/Unreal Logic - Cover.png', alt: 'Unreal Logic Cover' },
         desc: 'A grid based puzzle game where you can change the foundational rules of the world. Change how the game works, repurpose things you find, and find surprising interactions.'
@@ -196,6 +227,7 @@ const PROJECT_LIBRARY = {
 
     pulsePole: {
         title: 'Pulse & Pole',
+        page: '',
         badges: ['Unreal Engine', 'Rhythm', '3D'],
         media: { type: 'image', src: 'images/projects/Pulse and Pole - Cover.png', alt: 'Pulse & Pole Cover' },
         desc: 'A rhythm-based combat game where you control two magnetic forces, one positive and one negative, defeating an enemy between them by matching your inputs to the beat of the music.'
@@ -203,6 +235,7 @@ const PROJECT_LIBRARY = {
 
     rubeGoldberg: {
         title: 'Rube Goldberg Animation',
+        page: '',
         badges: ['Maya', 'Animation', '3D Modelling', 'Cinematics'],
         media: { type: 'image', src: 'images/projects/Rube Goldberg - Cover.png', alt: 'Rube Goldberg Cover' },
         desc: 'A personalized Rube-Goldberg machine made in Maya using basic animation principles, with custom 3D models and a final cinematic clip using fundamentals of cinematography and lighting.'
@@ -237,6 +270,8 @@ const PORTFOLIOS = {
 
     producer: {
         title:    'Producer Portfolio',       // browser tab
+        label: 'Game Production',
+        page: 'portfolios/producer.html',
         subtitle: 'Game Producer',
 
         reel: {
@@ -244,21 +279,30 @@ const PORTFOLIOS = {
             suffix: 'Producer'
         },
 
-        story: `
-            Hello there! My name is Raihansyah but you can call me <span class="highlight-purple">Dean</span>.
-            I am a passionate <span class="highlight-orange">game producer</span> from Indonesia!
-            Currently I am pursuing my Master's in Computer Science of game development at University of Southern California (USC).
+        specialty: 'Game Production',
 
-            My expertise in game production lies in my <span class="highlight">understanding across multiple disciplines</span>
-            and how they need to work together in order to create a single unit that is both
-            <span class="highlight-orange">efficient</span> and able to produce <span class="highlight-orange">excellent results.</span>
+        story: [
+            `Expertise in <span class="highlight-purple">understanding of multiple disciplines</span> 
+            and how they need to communicate together in order to function as a single unit aiming towards the same goal. 
+            Worked on a variety of game projects in both Unreal Engine and Unity with my main focus to ensure development is 
+            <span class="highlight-orange">efficient</span> and able to produce <span class="highlight-orange">excellent results.</span>`,
 
-            As a producer, I value being able to <span class="highlight">communicate well</span> with different parts of the team
-            in their own <span class="highlight">preferred languages and terms</span>
-            so it is easier for them to understand what's needed to be done.
+            `Currently I am pursuing my <span class="highlight-purple">Master's in Computer Science</span> 
+            of Game Development at University of Southern California (USC),  
+            <span class="highlight-orange">Lead Producer</span> for a student led 
+            roguelite auto-battler coordinating 50+ developers starting from ideation to a planned May 2027 release.`
+        ],
 
-            My goal as a developer is to create <span class="highlight-purple">engaging and innovative experiences.</span>
-        `,
+        aboutMe: [
+            `Game Producer with <span class="highlight-orange">7 years</span> of training in game
+             development and in the use of game engines, specialized in Unreal Engine 5.`,
+            `Passionate about the video game industry, Masters in CS Game Development at
+             <span class="highlight">USC</span>.`,
+            `I am looking for a position where I can combine my skills as a programmer and my
+             knowledge as a producer in a team project.`
+        ],
+
+        latestWorks: ['elementary', 'reminiscence'],
 
         projectsSubtitle: 'My Best Production Work',
         projects: [
@@ -266,25 +310,50 @@ const PORTFOLIOS = {
             'reminiscence'
         ],
 
-        skillsHeading: 'Production Skills',
-        skills: [
-            'unity',
-            'unreal',
-            'jira',
-            'scrum',
-            'perforce',
-            'git',
-            'engineering',
-            'design'
-            // 'techArtAnim',
-            // 'gameArt',
-            // 'audio',
-            // 'narrative'
+        skillGroups: [
+            {
+                title: 'Technical Skills',
+                media: 'images/skills/technical.png',
+                mediaAlt: 'Gameplay from a shipped project',
+                columns: [
+                    { heading: 'Software & Languages', items: [
+                        'Jira & Confluence',
+                        'Google Suite',
+                        'Blueprints Visual Scripting & C++',
+                        'Unity C# (HDRP & URP)',
+                        'Visual Studio, Rider, VS Code',
+                        'Perforce & Git'
+                    ]},
+                    { heading: 'Engines', items: [
+                        'unreal',
+                        'unity',
+                        { label: 'Other', items: ['Godot'] }
+                    ]}
+                ]
+            },
+
+            {
+                title: 'Production Skills',
+                media: 'images/skills/production.png',
+                columns: [
+                    { heading: 'Game Design', items: [
+                        'Certified Scrum Master',
+                        'Certified Product Manager',
+                        'Agile Development',
+                        'Full Production Cycle',
+                        'Production Milestones',
+                        'Cross-Functional Collaboration',
+                        'Time & Scope Management'
+                    ]}
+                ]
+            }
         ]
     },
 
     designer: {
         title:    'Designer Portfolio',
+        label: 'Game Design',
+        page: 'portfolios/designer.html',
         subtitle: 'Game Designer',
 
         reel: {
@@ -292,27 +361,32 @@ const PORTFOLIOS = {
             suffix: 'Designer'
         },
 
-        story: `
-            Hello there! My name is Raihansyah but you can call me <span class="highlight-purple">Dean</span>.
-            I am a passionate <span class="highlight-orange">game designer</span> from Indonesia!
-            Currently I am pursuing my Master's in Computer Science of game development at University of Southern California (USC).
+        specialty: 'Game Design',
 
-            I am particularly interested in game design because there is <span class="highlight">unlimited potential</span>
-            in how we can create games, and what we create are the <span class="highlight-orange">"Aha!"</span> and
-            <span class="highlight-orange">jaw-dropping</span> moments that players get excited about.
+        story: [
+            `Expertise in <span class="highlight-purple">gameplay and systems</span> design. 
+            Since 2019, I approached game design with finding key <span class="highlight-orange">"Aha!"</span> and
+            <span class="highlight-orange">jaw-dropping</span> moments that players get excited about. 
+            Passionate especially how to deliver <span class="highlight-purple">fragmented storytelling</span>
+             to drive players forward without a handheld experience.`,
 
-            I start design development by staking out the foundation of the narrative world-building
-            and experience goal of the game.
+            `Currently I am pursuing my <span class="highlight-orange">Master's in Computer Science</span> of Game Development 
+            at University of Southern California (USC),  
+            <span class="highlight-purple">Lead Designer</span> for a student led 
+            microscopic JRPG experience coordinating with 30+ developers 
+            starting from ideation to a planned May 2027 release.`
+        ],
 
-            After a base is set in stone, I would <span class="highlight-purple">collaboratively iterate</span> on the particular
-            systems that would support that foundation through <span class="highlight-orange">prototyping</span>
-            and <span class="highlight-orange">balancing</span>.
+        aboutMe: [
+            `Game Designer with <span class="highlight-orange">7 years</span> of training in game
+             development and in the use of game engines, specialized in Unreal Engine 5.`,
+            `Passionate about the video game industry, Masters in CS Game Development at
+             <span class="highlight">USC</span>.`,
+            `I am looking for a position where I can combine my skills as a programmer and my
+             knowledge as a designer in a team project.`
+        ],
 
-            As a designer, I value being able to <span class="highlight">document</span> my design decisions well
-            so that the game can be implemented and visualized as intended.
-
-            My goal as a developer is to create <span class="highlight-purple">engaging and innovative experiences.</span>
-        `,
+        latestWorks: ['elementary', 'reminiscence'],
 
         projectsSubtitle: "Games I've Designed",
         projects: [
@@ -321,21 +395,51 @@ const PORTFOLIOS = {
             'reminiscence'
         ],
 
-        skillsHeading: 'Design Skills',
-        skills: [
-            'unity',
-            'unreal',
-            'levelDesign',
-            'systemsDesign',
-            'csharp',
-            'cpp',
-            'perforce',
-            'git'
+        skillGroups: [
+            {
+                title: 'Technical Skills',
+                media: 'images/skills/technical.png',
+                mediaAlt: 'Gameplay from a shipped project',
+                columns: [
+                    { heading: 'Software & Languages', items: [
+                        'Blueprints Visual Scripting & C++',
+                        'Unity C# (HDRP & URP)',
+                        'Visual Studio, Rider, VS Code',
+                        'Perforce & Git'
+                    ]},
+                    { heading: 'Engines', items: [
+                        'unreal',
+                        'unity',
+                        { label: 'Other', items: ['Godot'] }
+                    ]}
+                ]
+            },
+
+            {
+                title: 'Design Skills',
+                media: 'images/skills/design.jpg',
+                columns: [
+                    { heading: 'Game Design', items: [
+                        'Mechanics and gameplay design',
+                        'Combat Systems',
+                        'Enemy AI Design',
+                        'Level design, enemy encounters and progression',
+                        'Systems design and game balancing',
+                        'Menu layout designs',
+                        'Dialogue Systems and Cinematics',
+                        'Prototyping',
+                        'Detailed Documentation and Mockups',
+                        'Fragmented Storytelling Design'
+                    ]}
+                ]
+            }
         ]
     },
 
     'technical-artist': {
         title:    'Technical Art Portfolio',
+        label: 'Technical Artist',
+        page: 'portfolios/technical-artist.html',
         subtitle: 'Technical Artist',
 
         reel: {
@@ -343,32 +447,31 @@ const PORTFOLIOS = {
             suffix: 'Artist'
         },
 
-        story: `
-            Hello there! My name is Raihansyah but you can call me <span class="highlight-purple">Dean</span>.
-            I am a passionate <span class="highlight-orange">technical artist</span> from Indonesia!
-            Currently I am pursuing my Master's in Computer Science of game development at University of Southern California (USC).
+        specialty: 'Technical Artist',
 
-            Technical art is a field that I feel a lot of people don't fully understand, yet you can do 
-            so many things in it such as <span class="highlight">modeling, rigging, animation, and VFX</span>.
+        story: [
+            `Expertise in <span class="highlight-purple">simulation animations</span>. 
+            Since 2022, I have been learning different methods of animation using both 
+            a <span class="highlight-orange">3D software</span> such as <span class="highlight-orange">Maya</span> or 
+            <span class="highlight-orange">computer generated</span> based as well. Examples are 
+            <span class="highlight">motion capture interpolation, skinning, and inverse-kinematics</span> (IK).`,
 
-            Having a strong background in <span class="highlight-purple">mathematics</span> 
-            and <span class="highlight-purple">computer science</span>, 
-            I have always loved how we can use 
-            them to create extraordinary things. 
+            `Currently I am pursuing my <span class="highlight-purple">Master's in Computer Science</span> 
+            of Game Development at University of Southern California (USC),  
+            where I am a part of different student led game projects actively implementing different 
+            <span class="highlight-orange">animations and VFX.</span>`
+        ],
 
-            This field is a direct application of it since 
-            I can <span class="highlight-orange">clearly show</span> what I am creating and be proud of it.
-            
-            I have first-hand experience in applying several <span class="highlight">methods of rendering</span> 
-            including applying it in game engines.
+        aboutMe: [
+            `Technical Artist with <span class="highlight-orange">7 years</span> of training in game
+             development and in the use of game engines, specialized in Unreal Engine 5.`,
+            `Passionate about the video game industry, Masters in CS Game Development at
+             <span class="highlight">USC</span>.`,
+            `I am looking for a position where I can combine my skills as a programmer and my
+             knowledge as a technical artist in a team project.`
+        ],
 
-            I also have knowledge of how to create animation using 
-            both a <span class="highlight-orange">3D software</span> such as <span class="highlight-orange">Maya</span> or 
-            <span class="highlight-orange">computer generated</span> based as well. These include basic methods of
-            <span class="highlight">motion capture interpolation, skinning, and inverse-kinematics</span> (IK).
-
-            My goal as a developer is to create <span class="highlight-purple">engaging and innovative experiences.</span>
-        `,
+        latestWorks: ['elementary', 'reminiscence'],
 
         projectsSubtitle: 'Shaders and Animation Work',
         projects: [
@@ -376,23 +479,56 @@ const PORTFOLIOS = {
             'underwaterShader'
         ],
 
-        skillsHeading: 'Technical Art Skills',
-        skills: [
-            'unity',
-            'unreal',
-            'opengl',
-            'cpp',
-            'csharp',
-            'maya',
-            'techArtAnim',
-            'techArtVFX',
-            'perforce',
-            'git',
+        skillGroups: [
+            {
+                title: 'Technical Skills',
+                media: 'images/skills/technical.png',
+                mediaAlt: 'Gameplay from a shipped project',
+                columns: [
+                    { heading: 'Software & Languages', items: [
+                        'Maya',
+                        'Houdini',
+                        'Photoshop',
+                        'OpenGL',
+                        'Blueprints Visual Scripting & C++',
+                        'Unity C# (HDRP & URP)',
+                        'Visual Studio, Rider, VS Code',
+                        'Perforce & Git'
+                    ]},
+                    { heading: 'Engines', items: [
+                        'unreal',
+                        'unity',
+                        { label: 'Other', items: ['Godot'] }
+                    ]}
+                ]
+            },
+            {
+                title: 'Technical Art Skills',              // ← the custom category
+                media: 'images/skills/techart.png',
+                columns: [
+                    { heading: 'Animation', items: [
+                        'Unreal Engine Sequencer',
+                        'Maya Keyframing',
+                        'Motion Capture Animation',
+                        'Physics Based Animation',
+                        'Inverse Kinematics',
+                        'Simulation Based Animation'
+                    ]},
+
+                    { heading: 'VFX', items: [
+                        'Houdini',
+                        'Unreal Engine Niagara System',
+                        'Unity Shader Graph'
+                    ]}
+                ]
+            }
         ]
     },
 
     audio: {
         title:    'Audio Portfolio',       // browser tab
+        label: 'Game Audio',
+        page: 'portfolios/audio.html',
         subtitle: 'Audio Designer',
 
         reel: {
@@ -400,21 +536,33 @@ const PORTFOLIOS = {
             suffix: 'Designer'
         },
 
-        story: `
-            Hello there! My name is Raihansyah but you can call me <span class="highlight-purple">Dean</span>.
-            I am a passionate <span class="highlight-orange">audio designer</span> from Indonesia!
-            Currently I am pursuing my Master's in Computer Science in game development at University of Southern California (USC).
+        specialty: 'Game Audio',
 
-            My expertise in audio design lies in my <span class="highlight">understanding of gameplay design and engineering </span>
-            and how audio can push the delivery of the mechanics and gameplay further for creating an
-            <span class="highlight-orange">immersive experience </span>.
-
-            As an audio designer, I value being able to <span class="highlight">communicate on the intended design</span> 
+        story: [
+            `Expertise in <span class="highlight-purple">soundscape design and implemention</span>. 
+            Focus on how audio can push the delivery of the mechanics and gameplay further for creating an
+            <span class="highlight-orange">immersive experience </span>. 
+            I value being able to <span class="highlight">communicate on the intended design</span> 
             as well as work directly in <span class="highlight">both engine and middleware </span>
-            so it is easier to see and feel what I am actually creating.
+            so it is easier to see and feel what I am actually creating.`,
 
-            My goal as a developer is to create <span class="highlight-purple">engaging and innovative experiences.</span>
-        `,
+            `Currently I am pursuing my <span class="highlight-purple">Master's in Computer Science</span>
+             of Game Development at University of Southern California (USC), 
+            collaborated with composers and sound designers on multiple student led projects 
+            on creating and implementing and <span class="highlight-orange">immersive soundscapes</span> 
+            as well as integrating it into engine with <span class="highlight-purple">Wwise</span> planned for a May 2027 release.`
+        ],
+
+        aboutMe: [
+            `Audio Designer with <span class="highlight-orange">7 years</span> of training in game
+             development and in the use of game engines, specialized in Unreal Engine 5.`,
+            `Passionate about the video game industry, Masters in CS Game Development at
+             <span class="highlight">USC</span>.`,
+            `I am looking for a position where I can combine my skills as a programmer and my
+             knowledge as an audio designer in a team project.`
+        ],
+
+        latestWorks: ['elementary', 'reminiscence'],
 
         projectsSubtitle: 'My Best Audio Design Work',
         projects: [
@@ -422,14 +570,39 @@ const PORTFOLIOS = {
             'reminiscence'
         ],
 
-        skillsHeading: 'Production Skills',
-        skills: [
-            'unity',
-            'unreal',
-            'perforce',
-            'git',
-            'wwise',
-            'reaper'
-        ]
+        skillGroups: [
+            {
+                title: 'Technical Skills',
+                media: 'images/skills/technical.png',
+                mediaAlt: 'Gameplay from a shipped project',
+                columns: [
+                    { heading: 'Software & Languages', items: [
+                        'Wwise',
+                        'Reaper',
+                        'Blueprints Visual Scripting & C++',
+                        'Unity C# (HDRP & URP)',
+                        'Visual Studio, Rider, VS Code',
+                        'Perforce & Git'
+                    ]},
+                    { heading: 'Engines', items: [
+                        'unreal',
+                        'unity',
+                        { label: 'Other', items: ['Godot'] }
+                    ]}
+                ]
+            },
+            {
+                title: 'Audio Design Skills',              // ← the custom category
+                media: 'images/skills/audio.jpg',
+                columns: [
+                    { heading: 'Audio Design', items: [
+                        'Terrain Based Foley',
+                        'Ambience Zones',
+                        'Interractive and Dynamic Music',
+                        'Immersive Audio World'
+                    ]}
+                ]
+            }
+        ],
     }
 };

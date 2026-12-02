@@ -577,10 +577,11 @@
 }
 
 /* The last panel runs to the foot of the page — nothing below it to
-   dissolve into. */
+   dissolve into. The sheet stops exactly at the panel's edge: any
+   overhang would be visible under the footer's bottom bar. */
 .over-section:last-of-type.over-solid::before {
     --feather-bottom: 0px;
-    bottom: -2px;
+    bottom: 0;
 }
 
 .over-solid > .over-inner { width: 100%; }
@@ -589,12 +590,8 @@
    that job here, so they are flattened. */
 .over-inner > *:first-child { margin-top: 0; }
 .over-inner > *:last-child  { margin-bottom: 0; }
-.over-inner > .hero          { padding-top: 0; padding-bottom: 2rem; }
 .over-inner > .featured-section,
-.over-inner > .skills-section { margin-top: 0; }
-.over-inner > .quote-section,
-.over-inner > .thank-you-section { margin-block: 0; }
-.over-inner > .stats-section { margin-bottom: 0; }
+.over-inner > .sk-section { margin-top: 0; }
 
 /* ── Content rising into place ────────────────────────────────────────
    Only the content moves — a panel's sheet never does, or the reel would

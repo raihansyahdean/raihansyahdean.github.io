@@ -1,0 +1,243 @@
+/* ════════════════════════════════════════════════════════════════════════
+   components/skills.css — the skills section
+
+   One <article class="sk-group"> per category. Each is a band: a picture
+   on one side, a titled set of columns on the other, alternating sides
+   down the page. No levels, no progress bars — just the lists.
+
+   Which categories exist, what they are called and what is in them all
+   come from `skillGroups` in js/data/portfolio-data.js. Nothing here
+   needs changing to add a category.
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    --sk-gap:        clamp(1.6rem, 3vw, 4rem);   /* picture ↔ lists       */
+    --sk-band-gap:   clamp(3rem, 7vh, 6rem);     /* between categories    */
+    --sk-col-gap:    clamp(1.4rem, 3vw, 3.2rem); /* between list columns  */
+
+    --sk-title:      clamp(1.4rem, 1vw + 1.1vh + 0.5rem, 2.4rem);
+    --sk-col-head:   clamp(0.92rem, 0.3vw + 0.3vh + 0.5rem, 1.1rem);
+    --sk-body:       clamp(0.84rem, 0.3vw + 0.35vh + 0.4rem, 1.02rem);
+
+    --sk-rule:       rgba(88, 166, 255, 0.22);
+    --sk-bullet:     #ff6b35;
+    --sk-text:       #b6bdcd;
+    --sk-heading:    #e8ecf6;
+}
+
+.sk-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sk-band-gap);
+    width: 100%;
+}
+
+/* ── One category ────────────────────────────────────────────────────
+   Picture left, lists right. Every second band swaps them, which is
+   what `sk-group--flip` does. A band with no picture uses the full
+   width instead.
+   ──────────────────────────────────────────────────────────────────── */
+.sk-group {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    gap: var(--sk-gap);
+    align-items: center;
+}
+
+.sk-group--flip { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
+.sk-group--flip .sk-media { order: 2; }
+.sk-group--flip .sk-body  { order: 1; }
+
+.sk-group--nomedia { grid-template-columns: 1fr; }
+
+/* ── The picture ─────────────────────────────────────────────────────
+   Same corner-cut shape as the hero portrait, so the two read as one
+   visual language.
+   ──────────────────────────────────────────────────────────────────── */
+.sk-media {
+    --sk-cut: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    min-width: 0;
+}
+
+.sk-media::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translate(clamp(-20px, -1.4vw, -10px), clamp(10px, 1.4vh, 20px));
+    clip-path: var(--sk-cut);
+    background: linear-gradient(135deg,
+        rgba(159, 112, 225, 0.38),
+        rgba(88, 166, 255, 0.16) 55%,
+        rgba(255, 107, 53, 0.28));
+    transition: transform .4s ease;
+}
+
+.sk-group--flip .sk-media::before {
+    transform: translate(clamp(10px, 1.4vw, 20px), clamp(10px, 1.4vh, 20px));
+}
+
+.sk-media-frame {
+    position: absolute;
+    inset: 0;
+    clip-path: var(--sk-cut);
+    padding: 3px;
+    background: linear-gradient(145deg, #ff6b35, #58a6ff 60%, #9f70e1);
+    transition: background .35s ease;
+}
+
+.sk-media-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    clip-path: var(--sk-cut);
+    background: #11162c;
+}
+
+.sk-media:hover .sk-media-frame {
+    background: linear-gradient(145deg, #ff6b35, #ff8a4c 55%, #f7931e);
+}
+
+/* ── Title ───────────────────────────────────────────────────────────── */
+.sk-body { min-width: 0; }
+
+.sk-title {
+    font-family: var(--reel-font, 'Chakra Petch', sans-serif);
+    font-size: var(--sk-title);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sk-heading);
+    margin: 0 0 clamp(0.9rem, 2.2vh, 1.6rem);
+    padding-bottom: clamp(0.6rem, 1.4vh, 1rem);
+    border-bottom: 1px solid var(--sk-rule);
+}
+
+/* ── Columns of lists ───────────────────────────────────────────────
+   One column per entry in the group's `columns`, so a category with a
+   single list fills the width and one with two splits it.
+   ──────────────────────────────────────────────────────────────────── */
+.sk-cols {
+    display: grid;
+    grid-template-columns: repeat(var(--sk-count, 1), minmax(0, 1fr));
+    gap: var(--sk-col-gap);
+}
+
+.sk-col { min-width: 0; }
+
+.sk-col-title {
+    font-size: var(--sk-col-head);
+    font-weight: 700;
+    color: #ffb48a;
+    letter-spacing: 0.02em;
+    margin: 0 0 clamp(0.5rem, 1.2vh, 0.9rem);
+}
+
+.sk-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.34rem, 0.9vh, 0.7rem);
+}
+
+/* A small diamond instead of a disc, to match the rest of the page. */
+.sk-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-left: 1.1rem;
+    font-size: var(--sk-body);
+    line-height: 1.5;
+    color: var(--sk-text);
+    transition: color .25s ease;
+}
+
+.sk-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.52em;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--sk-bullet);
+    transform: rotate(45deg);
+    transition: transform .25s ease, background .25s ease;
+}
+
+.sk-item:hover { color: #e8ecf6; }
+.sk-item:hover::before { transform: rotate(45deg) scale(1.35); }
+
+/* Icons come from SKILL_LIBRARY when a bullet names one of its keys. */
+.sk-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 5px;
+    padding: 2px;
+    border: 1px solid var(--sk-rule);
+    transition: border-color .25s ease, background .25s ease;
+}
+
+.sk-item:hover .sk-icon { border-color: #ff6b35; }
+.sk-item:hover .sk-icon--light { background: rgba(255, 255, 255, 0.16); }
+.sk-item:hover .sk-icon--dark  { background: rgba(88, 166, 255, 0.16); }
+
+/* ── A bullet with a nested list under it ───────────────────────────── */
+.sk-item--group {
+    display: block;
+    color: var(--sk-heading);
+}
+
+.sk-sub {
+    list-style: none;
+    margin: clamp(0.3rem, 0.8vh, 0.55rem) 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.25rem, 0.7vh, 0.5rem);
+}
+
+.sk-sub .sk-item {
+    font-style: italic;
+    font-size: 0.94em;
+    color: #98a1b5;
+}
+
+.sk-sub .sk-item::before {
+    width: 5px;
+    height: 5px;
+    background: var(--sk-rule);
+    border: 1px solid var(--sk-bullet);
+}
+
+/* ── Narrower screens ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .sk-group,
+    .sk-group--flip {
+        grid-template-columns: 1fr;
+    }
+    .sk-group--flip .sk-media,
+    .sk-group--flip .sk-body { order: 0; }
+    .sk-media { max-width: 520px; width: 100%; }
+}
+
+@media (max-width: 560px) {
+    .sk-cols { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-media::before,
+    .sk-media-frame,
+    .sk-item,
+    .sk-item::before,
+    .sk-icon { transition: none; }
+    .sk-item:hover::before { transform: rotate(45deg); }
+}
