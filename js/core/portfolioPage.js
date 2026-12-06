@@ -156,21 +156,43 @@
         '</section>';
     }
 
-    // One bullet. A plain string is printed as-is; a string that names a
-    // SKILL_LIBRARY entry picks up that entry's label and icon; an object
-    // with `items` becomes a nested sub-list.
+    // One icon, by SKILL_LIBRARY key.
+    function skillIcon(key) {
+        var e = SKILL_LIBRARY[key];
+        if (!e) { console.warn('[portfolio] No skill named "' + key + '"'); return ''; }
+        if (!e.icon) return '';
+        return '<img class="sk-icon sk-icon--' + (e.tone || 'dark') + '" src="' + url(e.icon) +
+               '" alt="" title="' + esc(e.name) + '" aria-hidden="true">';
+    }
+
+    // One bullet. Three shapes:
+    //   'Plain text'                     printed as written, no icon
+    //   'unity'                          a SKILL_LIBRARY key: its name + icon
+    //   { label, icons: [...], items: [...] }
+    //                                    your own wording, any number of
+    //                                    icons by key, and an optional
+    //                                    nested sub-list
     function skillItem(entry) {
+        var label = '', icons = '', subs = '';
+
         if (entry && typeof entry === 'object') {
-            var subs = (entry.items || []).map(skillItem).join('');
-            return '<li class="sk-item sk-item--group">' + esc(entry.label || '') +
-                   (subs ? '<ul class="sk-sub">' + subs + '</ul>' : '') + '</li>';
+            label = entry.label || '';
+            icons = (entry.icons || []).map(skillIcon).join('');
+            subs  = (entry.items || []).map(skillItem).join('');
+        } else if (SKILL_LIBRARY[entry]) {
+            label = SKILL_LIBRARY[entry].name;
+            icons = skillIcon(entry);
+        } else {
+            label = entry;
         }
-        var s = SKILL_LIBRARY[entry];
-        if (!s) return '<li class="sk-item">' + esc(entry) + '</li>';
+
         return '<li class="sk-item">' +
-               (s.icon ? '<img class="sk-icon sk-icon--' + (s.tone || 'dark') + '" src="' +
-                         url(s.icon) + '" alt="" aria-hidden="true">' : '') +
-               '<span>' + esc(s.name) + '</span></li>';
+                   '<span class="sk-item-head">' +
+                       (icons ? '<span class="sk-icons">' + icons + '</span>' : '') +
+                       '<span class="sk-item-label">' + esc(label) + '</span>' +
+                   '</span>' +
+                   (subs ? '<ul class="sk-sub">' + subs + '</ul>' : '') +
+               '</li>';
     }
 
     function skillColumn(col) {
@@ -192,7 +214,7 @@
                        (media ? '' : ' sk-group--nomedia') + '">' +
             media +
             '<div class="sk-body">' +
-                '<h2 class="sk-title">' + esc(g.title || '') + '</h2>' +
+                '<h2 class="sk-title"><span>' + esc(g.title || '') + '</span></h2>' +
                 '<div class="sk-cols" style="--sk-count:' + (g.columns || []).length + '">' +
                     (g.columns || []).map(skillColumn).join('') +
                 '</div>' +
@@ -285,7 +307,15 @@
         var years = cp.from && cp.to ? esc(cp.from) + '–' + esc(cp.to)
                   : esc(cp.from || cp.to || '');
 
-        return '<footer class="pf-footer">' +
+        // A copy of the social buttons that rides along the right edge of
+        // the screen. It is lifted out to <body> below so nothing on the
+        // page can clip it, and hides once the footer's own copy appears.
+        var rail = '<aside class="pf-rail" aria-label="Social links">' +
+                       '<ul class="pf-social">' + socialLinks(false) + '</ul>' +
+                   '</aside>';
+
+        return rail +
+        '<footer class="pf-footer">' +
             (reach ? '<div class="pf-reach">' + reach + '</div>' : '') +
 
             '<div class="pf-cols">' +
@@ -296,17 +326,19 @@
                        '<ul class="pf-links pf-links--named">' + socialLinks(true) + '</ul>') +
             '</div>' +
 
-            (q ? '<div class="pf-quote">' +
-                     '<p class="pf-quote-text">' + esc(q.text) + '</p>' +
-                     (q.author ? '<p class="pf-quote-author">' + esc(q.author) + '</p>' : '') +
-                 '</div>' : '') +
-
+            // The quote lives in the bottom bar rather than in a strip of
+            // its own: copyright, quote and socials close the page on one
+            // line.
             '<div class="pf-bottom"><div class="pf-bottom-inner">' +
                 '<p class="pf-copy">' +
                     '<span class="pf-copy-mark">&copy;</span>' +
                     '<span class="pf-copy-years">' + years + '</span>' +
                     '<span class="pf-copy-name">' + esc(cp.name || PORTFOLIO_SHARED.name) + '</span>' +
                 '</p>' +
+                (q ? '<p class="pf-quote">' +
+                         '<span class="pf-quote-text">' + esc(q.text) + '</span>' +
+                         (q.author ? '<span class="pf-quote-author">' + esc(q.author) + '</span>' : '') +
+                     '</p>' : '') +
                 '<ul class="pf-social">' + socialLinks(false) + '</ul>' +
             '</div></div>' +
         '</footer>';
@@ -378,6 +410,10 @@
     // behind it rather than over it.
     var reelBg = main.querySelector('.reel-bg');
     var reelEl = main.querySelector('.reel-hero');
+    var rail   = main.querySelector('.pf-rail');
+
+    // Fixed to the window, so it cannot live inside a panel.
+    if (rail) document.body.appendChild(rail);
 
     if (reelBg) document.body.insertBefore(reelBg, document.body.firstChild);
 
@@ -385,6 +421,23 @@
         main.parentNode.insertBefore(reelEl, main);
         main.id = 'portfolio-body';   // what the scroll cue points at
     }
+
+    // ── Hide the floating social rail once the footer arrives ───────
+    // The footer carries the same buttons, so two sets on screen at once
+    // would just be clutter.
+    (function railVisibility() {
+        var railEl = document.querySelector('.pf-rail');
+        var foot = main.querySelector('.pf-footer');
+        if (!railEl || !foot) return;
+
+        // Without an observer the rail simply stays put, which is still
+        // usable — better than hiding it and never bringing it back.
+        if (!('IntersectionObserver' in window)) return;
+
+        new IntersectionObserver(function (entries) {
+            railEl.classList.toggle('is-hidden', entries[0].isIntersecting);
+        }, { threshold: 0 }).observe(foot);
+    })();
 
     // ── Reveal each section's content as it scrolls into view ────────
     (function revealPanels() {

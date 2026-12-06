@@ -79,10 +79,10 @@ const PORTFOLIO_SHARED = {
     // `icon` picks one of the inline icons in portfolioPage.js:
     // linkedin, itch, github, instagram.
     socials: [
-        { name: 'LinkedIn',  icon: 'linkedin',  href: 'https://www.linkedin.com/in/your-handle' },
-        { name: 'itch.io',   icon: 'itch',      href: 'https://your-handle.itch.io' },
-        { name: 'GitHub',    icon: 'github',    href: 'https://github.com/your-handle' },
-        { name: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/your-handle' }
+        { name: 'LinkedIn',  icon: 'linkedin',  href: 'https://linkedin.com/in/raihansyah-attallah-andrian/' },
+        { name: 'itch.io',   icon: 'itch',      href: 'https://raihansyah-dean.itch.io/' },
+        { name: 'GitHub',    icon: 'github',    href: 'https://github.com/raihansyahdean' },
+        { name: 'Instagram', icon: 'instagram', href: 'https://instagram.com/raa.dean' }
     ],
 
     copyright: { from: 2024, to: 2027, name: 'Raihansyah A. Andrian' },
@@ -109,17 +109,19 @@ const PORTFOLIO_SHARED = {
 // ─────────────────────────────────────────────────────────────────────────
 const SKILL_LIBRARY = {
     // Engines & languages
-    unity:        { name: 'Unity',              level: 10, icon: 'images/tools/Unity.svg',         tone: 'light' },
-    unreal:       { name: 'Unreal Engine',      level:  8, icon: 'images/tools/Unreal Engine.svg', tone: 'light' },
-    godot:        { name: 'Godot Engine',       level:  9, icon: 'images/tools/Godot Engine.svg',  tone: 'light' },
-    csharp:       { name: 'C#',                 level:  10, icon: 'images/tools/CSharp.svg',        tone: 'dark'  },
-    cpp:          { name: 'C++',                level:  9, icon: 'images/tools/CPP.svg',           tone: 'dark'  },
-    opengl:       { name: 'Computer Graphics',  level:  8, icon: 'images/tools/OpenGL.svg',        tone: 'light' },
+    unity:        { name: 'Unity',              level: 10, icon: 'images/tools/Unity.svg',         tone: 'dark' },
+    unreal:       { name: 'Unreal Engine',      level:  8, icon: 'images/tools/Unreal Engine.svg', tone: 'dark' },
+    godot:        { name: 'Godot',              level:  9, icon: 'images/tools/Godot Engine.svg',  tone: 'light' },
+    csharp:       { name: 'C#',                 level:  10, icon: 'images/tools/CSharp.svg',        tone: 'light'  },
+    cpp:          { name: 'C++',                level:  9, icon: 'images/tools/CPP.svg',           tone: 'light'  },
+    opengl:       { name: 'OpenGL',             level:  8, icon: 'images/tools/OpenGL.svg',        tone: 'dark' },
 
     // Tools
-    maya:         { name: '3D Art & Animation', level:  7, icon: 'images/tools/Maya.png',          tone: 'dark'  },
-    perforce:     { name: 'Perforce',           level:  8, icon: 'images/tools/Perforce.png',      tone: 'light' },
-    git:          { name: 'Git',                level:  10, icon: 'images/tools/Git.svg',           tone: 'dark'  },
+    maya:         { name: 'Maya',               level:  7, icon: 'images/tools/Maya.png',          tone: 'light'  },
+    houdini:      { name: 'Houdini',            level:  7, icon: 'images/tools/houdini.png',        tone: 'light' },
+    photoshop:    { name: 'Photoshop',          level:  8, icon: 'images/tools/Photoshop.png',        tone: 'light' },
+    perforce:     { name: 'Perforce',           level:  8, icon: 'images/tools/Perforce.png',      tone: 'dark' },
+    git:          { name: 'Git',                level:  10, icon: 'images/tools/Git.svg',           tone: 'light'  },
     wwise:        { name: 'Wwise',              level:  8, icon: 'images/tools/wwise.png',         tone: 'dark'  },
     reaper:       { name: 'Reaper',             level:  7, icon: 'images/tools/Reaper.png',        tone: 'light' },
 
@@ -319,15 +321,16 @@ const PORTFOLIOS = {
                     { heading: 'Software & Languages', items: [
                         'Jira & Confluence',
                         'Google Suite',
-                        'Blueprints Visual Scripting & C++',
-                        'Unity C# (HDRP & URP)',
+                        { label: 'Blueprints Visual Scripting & C++', icons: ['cpp'] },
+                        { label: 'Unity C# (HDRP & URP)', icons: ['csharp'] },
                         'Visual Studio, Rider, VS Code',
-                        'Perforce & Git'
+                        'perforce',
+                        'git'
                     ]},
                     { heading: 'Engines', items: [
                         'unreal',
                         'unity',
-                        { label: 'Other', items: ['Godot'] }
+                        { label: 'Other', items: ['godot'] }
                     ]}
                 ]
             },
@@ -402,15 +405,16 @@ const PORTFOLIOS = {
                 mediaAlt: 'Gameplay from a shipped project',
                 columns: [
                     { heading: 'Software & Languages', items: [
-                        'Blueprints Visual Scripting & C++',
-                        'Unity C# (HDRP & URP)',
+                        { label: 'Blueprints Visual Scripting & C++', icons: ['cpp'] },
+                        { label: 'Unity C# (HDRP & URP)', icons: ['csharp'] },
                         'Visual Studio, Rider, VS Code',
-                        'Perforce & Git'
+                        'perforce',
+                        'git'
                     ]},
                     { heading: 'Engines', items: [
                         'unreal',
                         'unity',
-                        { label: 'Other', items: ['Godot'] }
+                        { label: 'Other', items: ['godot'] }
                     ]}
                 ]
             },
@@ -486,19 +490,20 @@ const PORTFOLIOS = {
                 mediaAlt: 'Gameplay from a shipped project',
                 columns: [
                     { heading: 'Software & Languages', items: [
-                        'Maya',
-                        'Houdini',
-                        'Photoshop',
-                        'OpenGL',
-                        'Blueprints Visual Scripting & C++',
-                        'Unity C# (HDRP & URP)',
+                        'maya',
+                        'houdini',
+                        'photoshop',
+                        'opengl',
+                        { label: 'Blueprints Visual Scripting & C++', icons: ['cpp'] },
+                        { label: 'Unity C# (HDRP & URP)', icons: ['csharp'] },
                         'Visual Studio, Rider, VS Code',
-                        'Perforce & Git'
+                        'perforce',
+                        'git'
                     ]},
                     { heading: 'Engines', items: [
                         'unreal',
                         'unity',
-                        { label: 'Other', items: ['Godot'] }
+                        { label: 'Other', items: ['godot'] }
                     ]}
                 ]
             },
@@ -577,17 +582,18 @@ const PORTFOLIOS = {
                 mediaAlt: 'Gameplay from a shipped project',
                 columns: [
                     { heading: 'Software & Languages', items: [
-                        'Wwise',
-                        'Reaper',
-                        'Blueprints Visual Scripting & C++',
-                        'Unity C# (HDRP & URP)',
+                        'wwise',
+                        'reaper',
+                        { label: 'Blueprints Visual Scripting & C++', icons: ['cpp'] },
+                        { label: 'Unity C# (HDRP & URP)', icons: ['csharp'] },
                         'Visual Studio, Rider, VS Code',
-                        'Perforce & Git'
+                        'perforce',
+                        'git'
                     ]},
                     { heading: 'Engines', items: [
                         'unreal',
                         'unity',
-                        { label: 'Other', items: ['Godot'] }
+                        { label: 'Other', items: ['godot'] }
                     ]}
                 ]
             },

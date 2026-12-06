@@ -13,23 +13,38 @@
 :root {
     --sk-gap:        clamp(1.6rem, 3vw, 4rem);   /* picture ↔ lists       */
     --sk-band-gap:   clamp(3rem, 7vh, 6rem);     /* between categories    */
-    --sk-col-gap:    clamp(1.4rem, 3vw, 3.2rem); /* between list columns  */
+    --sk-col-gap:    clamp(1.6rem, 3.4vw, 4rem); /* between list columns  */
+    --sk-gutter:     clamp(1.5rem, 4vw, 5rem);   /* screen edge ↔ text    */
 
-    --sk-title:      clamp(1.4rem, 1vw + 1.1vh + 0.5rem, 2.4rem);
-    --sk-col-head:   clamp(0.92rem, 0.3vw + 0.3vh + 0.5rem, 1.1rem);
-    --sk-body:       clamp(0.84rem, 0.3vw + 0.35vh + 0.4rem, 1.02rem);
+    --sk-title:      clamp(1.5rem, 1.1vw + 1.2vh + 0.5rem, 2.7rem);
+    --sk-col-head:   clamp(0.98rem, 0.32vw + 0.32vh + 0.52rem, 1.22rem);
+    --sk-body:       clamp(0.95rem, 0.3vw + 0.4vh + 0.45rem, 1.26rem);
 
     --sk-rule:       rgba(88, 166, 255, 0.22);
-    --sk-bullet:     #ff6b35;
-    --sk-text:       #b6bdcd;
+
+    /* Backdrops behind tool icons. Light artwork sits on the dark one,
+       dark artwork on the pale one — a pale BLUE rather than pure white,
+       which reads as a hole punched in the page. Swap it for the orange
+       below if you prefer the warmer tint. */
+    /* --sk-icon-pale:  #dfe8fb;        light blue  */
+    --sk-icon-pale:  #ffe9d8;     /* light orange */
+    --sk-icon-deep:  #0a0e27;
+    --sk-bullet:     #ff6b35;          /* bullet at rest                  */
+    --sk-bullet-hot: #9f70e1;          /* bullet on hover                 */
+    --sk-hot:        #ff6b35;          /* skill text on hover             */
+    --sk-text:       #c3cada;
     --sk-heading:    #e8ecf6;
 }
 
+/* Breaks out of .container so every band spans the window: the pictures
+   run right off the left and right edges and nothing is left over. */
 .sk-section {
     display: flex;
     flex-direction: column;
     gap: var(--sk-band-gap);
-    width: 100%;
+    width: 100vw;
+    margin-left: 50%;
+    transform: translateX(-50%);
 }
 
 /* ── One category ────────────────────────────────────────────────────
@@ -39,34 +54,50 @@
    ──────────────────────────────────────────────────────────────────── */
 .sk-group {
     display: grid;
-    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    grid-template-columns: minmax(0, 50fr) minmax(0, 50fr);
     gap: var(--sk-gap);
     align-items: center;
 }
 
-.sk-group--flip { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
+.sk-group--flip { grid-template-columns: minmax(0, 50fr) minmax(0, 50fr); }
 .sk-group--flip .sk-media { order: 2; }
 .sk-group--flip .sk-body  { order: 1; }
 
-.sk-group--nomedia { grid-template-columns: 1fr; }
+.sk-group--nomedia {
+    grid-template-columns: 1fr;
+    padding-inline: var(--sk-gutter);
+}
+
+/* Only the side away from the picture is inset, so the picture itself
+   stays flush against the edge of the screen. */
+.sk-group .sk-body       { padding-right: var(--sk-gutter); }
+.sk-group--flip .sk-body { padding-right: 0; padding-left: var(--sk-gutter); }
 
 /* ── The picture ─────────────────────────────────────────────────────
    Same corner-cut shape as the hero portrait, so the two read as one
    visual language.
    ──────────────────────────────────────────────────────────────────── */
 .sk-media {
-    --sk-cut: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+    /* Straight against the screen edge, slanted on the side facing the
+       text — a corner cut out here would just show the page behind it. */
+    --sk-cut: polygon(0 0, 100% 0, 88% 100%, 0 100%);
     position: relative;
     margin: 0;
-    aspect-ratio: 4 / 3;
     min-width: 0;
+    /* Height follows the lists beside it rather than a fixed ratio: at
+       half the screen wide, a 4:3 box would tower over the text and
+       leave the column half empty. */
+    align-self: stretch;
+    min-height: min(46vh, 460px);
 }
 
 .sk-media::before {
     content: '';
     position: absolute;
     inset: 0;
-    transform: translate(clamp(-20px, -1.4vw, -10px), clamp(10px, 1.4vh, 20px));
+    /* Offset INWARD, toward the text. Pushing it outward would send it
+       off the edge of the screen and add a scrollbar. */
+    transform: translate(clamp(10px, 1.4vw, 20px), clamp(10px, 1.4vh, 20px));
     clip-path: var(--sk-cut);
     background: linear-gradient(135deg,
         rgba(159, 112, 225, 0.38),
@@ -75,8 +106,12 @@
     transition: transform .4s ease;
 }
 
+.sk-group--flip .sk-media {
+    --sk-cut: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+}
+
 .sk-group--flip .sk-media::before {
-    transform: translate(clamp(10px, 1.4vw, 20px), clamp(10px, 1.4vh, 20px));
+    transform: translate(clamp(-20px, -1.4vw, -10px), clamp(10px, 1.4vh, 20px));
 }
 
 .sk-media-frame {
@@ -110,10 +145,27 @@
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--sk-heading);
     margin: 0 0 clamp(0.9rem, 2.2vh, 1.6rem);
     padding-bottom: clamp(0.6rem, 1.4vh, 1rem);
     border-bottom: 1px solid var(--sk-rule);
+
+    /* base.css paints every heading with its own gradient; this one is
+       reset so the rule below can span the column while the gradient is
+       applied to the inner span instead. */
+    background: none;
+    color: var(--sk-heading);
+    -webkit-text-fill-color: var(--sk-heading);
+}
+
+/* The gradient goes on the span, not the heading: the heading is as wide
+   as the column, so a gradient on it would only show its first few
+   per cent across the much shorter title. */
+.sk-title span {
+    display: inline-block;
+    background: linear-gradient(100deg, #ff6b35, #f7931e 42%, #9f70e1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 /* ── Columns of lists ───────────────────────────────────────────────
@@ -148,14 +200,29 @@
 /* A small diamond instead of a disc, to match the rest of the page. */
 .sk-item {
     position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
+    display: block;
     padding-left: 1.1rem;
     font-size: var(--sk-body);
     line-height: 1.5;
     color: var(--sk-text);
     transition: color .25s ease;
+}
+
+/* The bullet's own line: icons then wording. Kept separate from the
+   <li> so a nested sub-list can sit underneath it. */
+.sk-item-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.55rem;
+}
+
+/* Several icons on one bullet — Perforce and Git together, say. */
+.sk-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-shrink: 0;
 }
 
 .sk-item::before {
@@ -171,30 +238,35 @@
     transition: transform .25s ease, background .25s ease;
 }
 
-.sk-item:hover { color: #e8ecf6; }
-.sk-item:hover::before { transform: rotate(45deg) scale(1.35); }
+.sk-item:hover { color: var(--sk-hot); }
+.sk-item:hover::before {
+    background: var(--sk-bullet-hot);
+    transform: rotate(45deg) scale(1.35);
+}
 
-/* Icons come from SKILL_LIBRARY when a bullet names one of its keys. */
+/* Icons come from SKILL_LIBRARY when a bullet names one of its keys.
+   The backdrop is set per icon by that entry's `tone`:
+     tone: 'dark'   dark artwork  → white backdrop
+     tone: 'light'  light artwork → the dark blue backdrop
+   Entries with no `tone` are treated as dark artwork. */
 .sk-icon {
-    width: 22px;
-    height: 22px;
+    width: calc(var(--sk-body) * 1.5);
+    height: calc(var(--sk-body) * 1.5);
     object-fit: contain;
     flex-shrink: 0;
-    border-radius: 5px;
-    padding: 2px;
+    border-radius: 6px;
+    padding: 3px;
     border: 1px solid var(--sk-rule);
     transition: border-color .25s ease, background .25s ease;
 }
 
-.sk-item:hover .sk-icon { border-color: #ff6b35; }
-.sk-item:hover .sk-icon--light { background: rgba(255, 255, 255, 0.16); }
-.sk-item:hover .sk-icon--dark  { background: rgba(88, 166, 255, 0.16); }
+.sk-icon--dark  { background: var(--sk-icon-pale); }
+.sk-icon--light { background: var(--sk-icon-deep); }
+
+.sk-item:hover .sk-icon { border-color: var(--sk-bullet-hot); }
 
 /* ── A bullet with a nested list under it ───────────────────────────── */
-.sk-item--group {
-    display: block;
-    color: var(--sk-heading);
-}
+.sk-item:has(.sk-sub) > .sk-item-head { color: var(--sk-heading); }
 
 .sk-sub {
     list-style: none;
@@ -218,7 +290,13 @@
     border: 1px solid var(--sk-bullet);
 }
 
-/* ── Narrower screens ───────────────────────────────────────────────── */
+.sk-sub .sk-item:hover { color: var(--sk-hot); }
+.sk-sub .sk-item:hover::before { border-color: var(--sk-bullet-hot); }
+
+/* ── Narrower screens ───────────────────────────────────────────────
+   Once the picture and the lists stop fitting side by side, the band
+   stacks and everything takes the same gutter.
+   ──────────────────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
     .sk-group,
     .sk-group--flip {
@@ -226,7 +304,28 @@
     }
     .sk-group--flip .sk-media,
     .sk-group--flip .sk-body { order: 0; }
-    .sk-media { max-width: 520px; width: 100%; }
+
+    .sk-group .sk-body,
+    .sk-group--flip .sk-body {
+        padding-inline: var(--sk-gutter);
+    }
+
+    /* Stacked, so the picture spans the window and keeps a straight top
+       and bottom with one slanted corner.
+
+       align-self and min-height are cleared: with a stretched height AND
+       an aspect-ratio the browser works the WIDTH out from the height,
+       which blew the picture far past the screen on a phone. */
+    .sk-media,
+    .sk-group--flip .sk-media {
+        --sk-cut: polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%);
+        align-self: auto;
+        min-height: 0;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+    .sk-media::before,
+    .sk-group--flip .sk-media::before { transform: translate(0, 12px); }
 }
 
 @media (max-width: 560px) {

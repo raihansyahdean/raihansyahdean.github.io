@@ -20,10 +20,10 @@
     --pf-accent:   #ff6b35;
     --pf-bottom-bg: rgba(5, 8, 20, 0.85);
 
+    --pf-gutter:   clamp(1.5rem, 4vw, 5rem);   /* screen edge ↔ content */
     --pf-body:     clamp(0.82rem, 0.26vw + 0.3vh + 0.4rem, 0.96rem);
 
-    /* The quote band and the bottom bar share these, so they end up the
-       same thickness. */
+    /* Sizing for the bar that closes the page. */
     --pf-band-pad:  clamp(1rem, 2.4vh, 1.6rem);
     --pf-band-h:    calc(var(--pf-band-pad) * 2 + 36px);
     --pf-band-size: clamp(0.8rem, 0.26vw + 0.3vh + 0.4rem, 1.04rem);
@@ -37,8 +37,12 @@
     padding-block: 0;
 }
 
+/* Breaks out of .container to span the window — each band then takes its
+   own gutter, so nothing is left sitting in dead space at the edges. */
 .pf-footer {
-    width: 100%;
+    width: 100vw;
+    margin-left: 50%;
+    transform: translateX(-50%);
     color: var(--pf-text);
     font-size: var(--pf-body);
 }
@@ -47,9 +51,9 @@
 .pf-reach {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: space-evenly;
     gap: clamp(2rem, 8vw, 7rem);
-    padding-block: clamp(2.2rem, 5vh, 4rem);
+    padding: clamp(2.2rem, 5vh, 4rem) var(--pf-gutter);
     border-bottom: 1px solid var(--pf-rule);
 }
 
@@ -85,10 +89,12 @@
    ──────────────────────────────────────────────────────────────────── */
 .pf-cols {
     display: grid;
-    grid-template-columns: minmax(0, 2.1fr) repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1fr));
     gap: clamp(1.6rem, 3.4vw, 3.6rem);
-    padding-block: clamp(2.4rem, 6vh, 4.5rem);
+    padding: clamp(2.4rem, 6vh, 4.5rem) var(--pf-gutter);
 }
+
+.pf-cols + .pf-bottom { border-top: 1px solid var(--pf-rule); }
 
 .pf-col { min-width: 0; }
 
@@ -102,10 +108,11 @@
     margin: 0 0 clamp(0.9rem, 2vh, 1.4rem);
 }
 
+/* No max-width: the grid column already sets the measure, and capping
+   it again would leave dead space at the right of the column. */
 .pf-about p {
     margin: 0 0 0.85rem;
     line-height: 1.75;
-    max-width: 46ch;
 }
 .pf-about p:last-child { margin-bottom: 0; }
 
@@ -144,25 +151,24 @@
 }
 
 /* ── The quote ───────────────────────────────────────────────────────
-   A single line, sized and padded to match the bottom bar below it, so
-   the two read as a matched pair of thin bands closing the page.
+   It sits inside the bottom bar, between the copyright and the social
+   buttons, so the page closes on one band instead of two.
    ──────────────────────────────────────────────────────────────────── */
 .pf-quote {
-    border-top: 1px solid var(--pf-rule);
-    padding-block: var(--pf-band-pad);
-    /* +1px: the bottom bar's border sits outside its min-height, this
-       one's sits inside it, so the two bands come out identical. */
-    min-height: calc(var(--pf-band-h) + 1px);
+    margin: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    align-content: center;
     justify-content: center;
-    gap: 0.2rem 0.9rem;
+    gap: 0.2rem 0.8rem;
+    min-width: 0;
+    /* The copyright and the buttons each claim an equal share of what is
+       left, so the quote lands dead centre of the bar rather than in the
+       middle of whatever space those two happen to leave. */
+    flex: 0 1 auto;
 }
 
 .pf-quote-text {
-    margin: 0;
     font-family: var(--reel-font, 'Chakra Petch', sans-serif);
     font-size: var(--pf-band-size);
     font-style: italic;
@@ -185,7 +191,6 @@
 .pf-quote-text::after  { content: '\201D'; margin-left: 0.1em; }
 
 .pf-quote-author {
-    margin: 0;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     font-size: calc(var(--pf-band-size) * 0.76);
@@ -198,27 +203,24 @@
    of the page rather than another block of content.
    ──────────────────────────────────────────────────────────────────── */
 .pf-bottom {
-    margin-left: 50%;
-    transform: translateX(-50%);
-    width: 100vw;
+    width: 100%;
     background: var(--pf-bottom-bg);
     border-top: 1px solid var(--pf-rule);
 }
 
 .pf-bottom-inner {
-    max-width: 1200px;
-    margin-inline: auto;
-    padding: var(--pf-band-pad) 2rem;
+    padding: var(--pf-band-pad) var(--pf-gutter);
     min-height: var(--pf-band-h);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.2rem;
+    gap: 0.8rem clamp(1rem, 3vw, 3rem);
     flex-wrap: wrap;
 }
 
 .pf-copy {
     margin: 0;
+    flex: 1 1 0;
     display: flex;
     align-items: baseline;
     gap: 0.6rem;
@@ -241,10 +243,7 @@
     font-family: var(--reel-font, 'Chakra Petch', sans-serif);
     font-weight: 700;
     letter-spacing: 0.08em;
-    background: linear-gradient(100deg, #ff6b35, #f7931e 45%, #9f70e1);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--pf-text);
 }
 
 /* ── Social buttons in the bottom bar ────────────────────────────────── */
@@ -252,7 +251,9 @@
     list-style: none;
     margin: 0;
     padding: 0;
+    flex: 1 1 0;
     display: flex;
+    justify-content: flex-end;
     gap: 0.6rem;
 }
 
@@ -288,11 +289,22 @@
     .pf-about p { max-width: none; }
 }
 
+/* Three things across one line stop fitting here, so the bar stacks
+   them: quote first, then copyright, then the buttons. */
+@media (max-width: 1100px) {
+    .pf-bottom-inner {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+    .pf-quote  { order: -1; flex: 0 1 auto; }
+    .pf-copy   { flex: 0 1 auto; flex-wrap: wrap; justify-content: center; }
+    .pf-social { flex: 0 1 auto; justify-content: center; }
+}
+
 @media (max-width: 560px) {
     .pf-cols { grid-template-columns: 1fr; }
     .pf-reach { gap: 2rem; }
-    .pf-bottom-inner { justify-content: center; text-align: center; }
-    .pf-copy { flex-wrap: wrap; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -303,4 +315,75 @@
     .pf-link a:hover,
     .pf-social .pf-link a:hover,
     .pf-reach-item--link:hover .pf-reach-icon { transform: none; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   THE FLOATING SOCIAL RAIL
+
+   The same buttons as the footer's, pinned to the right edge of the
+   window. Visible from the top of the page and hidden the moment the
+   footer scrolls in, since the footer carries its own copy.
+
+   js/core/portfolioPage.js moves it to <body> and toggles .is-hidden.
+   ════════════════════════════════════════════════════════════════════════ */
+.pf-rail {
+    position: fixed;
+    /* A column, but anchored to the bottom-right corner rather than the
+       middle of the right edge, where it crossed the content. */
+    right: clamp(0.8rem, 1.6vw, 1.8rem);
+    bottom: clamp(0.8rem, 2vh, 1.8rem);
+    /* under the nav (1000) and its dropdown, over everything else */
+    z-index: 500;
+    transition: opacity .35s ease, transform .35s ease, visibility .35s;
+}
+
+.pf-rail .pf-social {
+    flex: 0 0 auto;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.55rem;
+}
+
+/* The rail sits over the demo reel, so unlike the footer's buttons these
+   carry their own backdrop or they would vanish into bright footage.
+   They are a touch larger too, being the only way to reach these links
+   until the footer arrives. */
+.pf-rail .pf-link a {
+    width: 42px;
+    height: 42px;
+    background: rgba(10, 14, 39, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #c3cada;
+}
+
+.pf-rail .pf-link a:hover {
+    background: rgba(255, 107, 53, 0.85);
+    border-color: #ff6b35;
+    color: #fff;
+    transform: translateX(-3px);
+}
+
+.pf-rail .pf-icon { width: 20px; height: 20px; }
+
+/* Drops away as the footer takes over. */
+.pf-rail.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(22px);
+    pointer-events: none;
+}
+
+/* On a phone a fixed rail covers content that is already tight, and the
+   footer's own buttons are only a scroll away. */
+@media (max-width: 700px) {
+    .pf-rail { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-rail { transition: opacity .35s ease, visibility .35s; }
+    .pf-rail .pf-icon { width: 20px; height: 20px; }
+
+.pf-rail.is-hidden { transform: translateY(-50%); }
+    .pf-rail .pf-link a:hover { transform: none; }
 }
