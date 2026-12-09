@@ -274,6 +274,8 @@ const PORTFOLIOS = {
         title:    'Producer Portfolio',       // browser tab
         label: 'Game Production',
         page: 'portfolios/producer.html',
+        projectRole: 'producer',                 // a Filter by Role value in projects.html
+        resumeLabel: 'Game Production',              // a resume option's data-label
         subtitle: 'Game Producer',
 
         reel: {
@@ -357,6 +359,8 @@ const PORTFOLIOS = {
         title:    'Designer Portfolio',
         label: 'Game Design',
         page: 'portfolios/designer.html',
+        projectRole: 'designer',                 // a Filter by Role value in projects.html
+        resumeLabel: 'Game Design',              // a resume option's data-label
         subtitle: 'Game Designer',
 
         reel: {
@@ -444,6 +448,8 @@ const PORTFOLIOS = {
         title:    'Technical Art Portfolio',
         label: 'Technical Artist',
         page: 'portfolios/technical-artist.html',
+        projectRole: 'technical-artist',                 // a Filter by Role value in projects.html
+        resumeLabel: 'Technical Artist',              // a resume option's data-label
         subtitle: 'Technical Artist',
 
         reel: {
@@ -534,6 +540,8 @@ const PORTFOLIOS = {
         title:    'Audio Portfolio',       // browser tab
         label: 'Game Audio',
         page: 'portfolios/audio.html',
+        projectRole: 'audio',                 // a Filter by Role value in projects.html
+        resumeLabel: 'Audio Design',              // a resume option's data-label
         subtitle: 'Audio Designer',
 
         reel: {

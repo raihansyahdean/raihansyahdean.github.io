@@ -250,11 +250,13 @@
     }
 
     // "Latest works" accepts a PROJECT_LIBRARY key or an explicit
-    // { title, href } pair.
+    // { title, href } pair. For a library key it reuses `detail` — the
+    // same path the Featured Projects cards link to — so there is only
+    // ever one place a detail page's location is written down.
     function workLink(entry) {
         var e = (typeof entry === 'string') ? PROJECT_LIBRARY[entry] : entry;
         if (!e) { console.warn('[portfolio] No project named "' + entry + '"'); return ''; }
-        var href = e.href || e.page;
+        var href = e.href || e.detail || e.page;
         if (!href) return '<li class="pf-link"><span>' + esc(e.title) + '</span></li>';
         return '<li class="pf-link"><a href="' + url(href) + '">' + esc(e.title) + '</a></li>';
     }
@@ -408,6 +410,16 @@
     // full-bleed, so neither can stay inside .container's max-width.
     // The backdrop goes first in <body> so the page background sits
     // behind it rather than over it.
+    // Tell the rest of the site which filters this portfolio implies, so
+    // Projects and Resume can open on the right one. See layout.js.
+    if (window.PortfolioContext) {
+        window.PortfolioContext.set({
+            key: KEY,
+            projectRole: data.projectRole || '',
+            resumeLabel: data.resumeLabel || ''
+        });
+    }
+
     var reelBg = main.querySelector('.reel-bg');
     var reelEl = main.querySelector('.reel-hero');
     var rail   = main.querySelector('.pf-rail');

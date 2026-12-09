@@ -101,6 +101,26 @@ function setupFilters() {
     });
 
     applyFilters();
+    preselectPortfolioRole();
+}
+
+// ── 3. Opening filter from the visitor's portfolio ─────────────────────
+// A recruiter sent the production portfolio lands here already filtered to
+// Producer. Every other project is still one click away — this only moves
+// the starting point.
+//
+// Which role each portfolio maps to is set by `projectRole` in
+// js/data/portfolio-data.js, and carried across pages by js/core/layout.js.
+function preselectPortfolioRole() {
+    var ctx = window.PORTFOLIO_CONTEXT || {};
+    if (!ctx.projectRole) return;
+
+    var btn = document.querySelector(
+        '.filter-btn[data-group="role"][data-filter="' + ctx.projectRole + '"]');
+
+    // Clicking it rather than setting the state by hand, so the button
+    // highlight, the counts and the cards all go through the same path.
+    if (btn && !btn.classList.contains('active')) btn.click();
 }
 
 // ── Init ────────────────────────────────────────────────────────────────

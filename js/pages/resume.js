@@ -56,6 +56,27 @@
         });
     });
 
+    // ── Opening resume from the visitor's portfolio ────────────────────
+    // A recruiter sent the production portfolio sees the production resume
+    // first. The dropdown still works exactly as before.
+    //
+    // Which resume each portfolio maps to is set by `resumeLabel` in
+    // js/data/portfolio-data.js, and carried across pages by
+    // js/core/layout.js. It is matched against each option's data-label.
+    (function preselectPortfolioResume() {
+        var ctx = window.PORTFOLIO_CONTEXT || {};
+        if (!ctx.resumeLabel) return;
+
+        var options = menu.querySelectorAll('.resume-option');
+        for (var i = 0; i < options.length; i++) {
+            if (options[i].dataset.label !== ctx.resumeLabel) continue;
+            // Clicking goes through the same path as a real choice, so the
+            // iframe, download link, title and highlight all stay in step.
+            if (!options[i].classList.contains('active')) options[i].click();
+            return;
+        }
+    })();
+
     // Hide the fallback message once the PDF loads
     if (iframe) {
         iframe.addEventListener('load', function () {
