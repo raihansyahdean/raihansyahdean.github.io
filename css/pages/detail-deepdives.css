@@ -1,0 +1,604 @@
+/* ════════════════════════════════════════════════════════════════════════
+   css/pages/detail-deepdives.css — the in-depth sections after
+   "My Contributions" (deepDives in project-pages.js)
+
+   Seven formats: list · proof · showcase · challenge · systems ·
+   timeline · flow
+   They share one heading, one media frame and one text style, so any
+   mix of them reads as one page. Colours come from detail-hero.css.
+   ════════════════════════════════════════════════════════════════════════ */
+
+.dd-wrap {
+    --dd-gap: clamp(1.4rem, 3vw, 3rem);
+    --dd-cut: 12px;
+}
+
+.dd {
+    position: relative;
+    padding: clamp(2.6rem, 5vw, 4.5rem) var(--dp-pad);
+}
+
+/* a thin gradient rule between sections */
+.dd + .dd::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--dp-pad);
+    right: var(--dp-pad);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(88, 166, 255, 0.35), rgba(159, 112, 225, 0.35), transparent);
+}
+
+/* ── Shared heading ──────────────────────────────────────────────────── */
+.dd-head { margin-bottom: clamp(1.2rem, 2.4vw, 2rem); max-width: 80ch; }
+.dd-head.is-center { margin-inline: auto; text-align: center; }
+
+.dd-eyebrow {
+    display: block;
+    margin-bottom: .55rem;
+    font-family: var(--dp-font);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--dp-amber);
+}
+
+.dd-title {
+    margin: 0;
+    font-family: var(--dp-font);
+    font-weight: 700;
+    font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+    line-height: 1.08;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.dd-lead {
+    margin: .8rem 0 0;
+    font-size: clamp(1.02rem, 1.2vw, 1.2rem);
+    line-height: 1.6;
+    font-style: italic;
+    color: #c9cfe2;
+}
+
+.dd-text {
+    margin: 0 0 1rem;
+    font-size: clamp(.98rem, 1.02vw, 1.08rem);
+    line-height: 1.8;
+    color: #cdd3e3;
+}
+
+.dd-points {
+    list-style: none;
+    margin: .4rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: .75rem;
+}
+.dd-points li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: clamp(.98rem, 1.02vw, 1.06rem);
+    line-height: 1.65;
+    color: #cdd3e3;
+}
+.dd-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: .55em;
+    width: 8px;
+    height: 8px;
+    background: var(--dp-orange);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.dd-quote {
+    position: relative;
+    margin: 0 0 1.2rem;
+    padding: .2rem 0 .2rem 1.3rem;
+    font-size: clamp(1.05rem, 1.3vw, 1.3rem);
+    line-height: 1.6;
+    font-style: italic;
+    color: #fff;
+}
+.dd-quote::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--dp-orange), var(--dp-purple));
+}
+
+/* ── Shared media frame: cut corners, blue edge, orange on hover ─────── */
+.dd-frame {
+    --cut: polygon(var(--dd-cut) 0, 100% 0, 100% calc(100% - var(--dd-cut)), calc(100% - var(--dd-cut)) 100%, 0 100%, 0 var(--dd-cut));
+    position: relative;
+    padding: 3px;
+    clip-path: var(--cut);
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.9), rgba(159, 112, 225, 0.9));
+    transition: background .3s, transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+.dd-frame img,
+.dd-frame video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    clip-path: var(--cut);
+    background: #11162c;
+}
+.dd-frame img[data-zoom] { cursor: zoom-in; }
+.dd-frame:hover {
+    background: linear-gradient(135deg, var(--dp-orange), var(--dp-amber));
+    transform: translateY(-3px) scale(1.015);
+}
+
+/* captioned image card (proof + timeline) */
+.dd-card { margin: 0; }
+.dd-card figcaption {
+    margin-top: .65rem;
+    font-size: .92rem;
+    line-height: 1.5;
+    color: #a3abc4;
+}
+
+/* switching stage (list gallery + systems) */
+.dd-stage { display: grid; }
+.dd-slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .35s ease, visibility .35s;
+}
+.dd-slide.is-on { opacity: 1; visibility: visible; }
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   1 — LIST: text left, media right (flip:true swaps sides)
+   ════════════════════════════════════════════════════════════════════════ */
+.dd-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--dd-gap);
+    align-items: center;
+}
+.dd-list.is-flip .dd-list-text { order: 2; }
+
+.dd-thumbs {
+    display: flex;
+    gap: .6rem;
+    margin-top: .8rem;
+    flex-wrap: wrap;
+}
+.dd-thumb {
+    appearance: none;
+    padding: 2px;
+    border: 0;
+    width: clamp(64px, 7vw, 104px);
+    aspect-ratio: 16 / 9;
+    background: rgba(88, 166, 255, 0.35);
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    cursor: pointer;
+    opacity: .6;
+    transition: opacity .25s, background .25s;
+}
+.dd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dd-thumb-play { display: grid; place-items: center; height: 100%; color: #fff; background: #11162c; }
+.dd-thumb:hover,
+.dd-thumb:focus-visible { opacity: 1; outline: none; }
+.dd-thumb.is-on { opacity: 1; background: linear-gradient(135deg, var(--dp-orange), var(--dp-amber)); }
+.dd-thumb { position: relative; }
+
+/* autoplay: a bar fills along the active thumbnail; when it's full the
+   next item comes up (projectPage.js listens for the end). Pointing at
+   the gallery pauses it. */
+.dd-thumb-bar {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    height: 3px;
+    transform-origin: left;
+    transform: scaleX(0);
+    background: #fff;
+    pointer-events: none;
+}
+.dd-list-media.is-auto .dd-thumb.is-on .dd-thumb-bar {
+    animation: ddFill var(--dd-auto, 10s) linear forwards;
+}
+.dd-list-media.is-auto:hover .dd-thumb.is-on .dd-thumb-bar { animation-play-state: paused; }
+@keyframes ddFill { to { transform: scaleX(1); } }
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   2 — PROOF OF CONCEPT: text, then 3–4 captioned images in a row
+   ════════════════════════════════════════════════════════════════════════ */
+.dd-proof-body { max-width: 90ch; }
+.dd-proof-grid {
+    margin-top: clamp(1rem, 2vw, 1.6rem);
+    display: grid;
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    gap: clamp(.9rem, 1.8vw, 1.6rem);
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   3 — SHOWCASE: three big images, a subtitle + paragraph on each
+   ════════════════════════════════════════════════════════════════════════ */
+.dd-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));   /* always three to a row */
+    gap: clamp(1rem, 2.2vw, 2rem);
+}
+.dd-show {
+    display: flex;
+    flex-direction: column;
+    background: rgba(18, 23, 52, 0.75);
+    clip-path: polygon(var(--dd-cut) 0, 100% 0, 100% calc(100% - var(--dd-cut)), calc(100% - var(--dd-cut)) 100%, 0 100%, 0 var(--dd-cut));
+    transition: background .3s;
+}
+.dd-show .dd-frame img,
+.dd-show .dd-frame video { aspect-ratio: 1 / 1; }
+.dd-show-body { padding: 1.1rem 1.3rem 1.4rem; }
+.dd-show h3 {
+    margin: 0 0 .5rem;
+    font-family: var(--dp-font);
+    font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+    color: var(--dp-orange);
+}
+.dd-show p { margin: 0; font-size: .98rem; line-height: 1.65; color: #b9c0d6; }
+.dd-show:hover { background: rgba(30, 24, 58, 0.9); }
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   4 — CHALLENGE vs SOLUTION: rows line up one to one
+   ════════════════════════════════════════════════════════════════════════ */
+.dd-vs {
+    position: relative;
+    display: grid;
+    /* the middle column is just the gap between the two panels */
+    grid-template-columns: minmax(0, 1fr) clamp(2.4rem, 5vw, 5rem) minmax(0, 1fr);
+    grid-auto-rows: auto;
+    column-gap: 0;
+    row-gap: 1rem;
+    padding-bottom: 1.4rem;
+}
+
+/* the two tinted panels sit behind their column, all rows tall */
+.dd-vs-panel {
+    grid-row: 1 / span var(--rows);
+    margin: -1.2rem -1.2rem -1.4rem;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    z-index: 0;
+}
+.dd-vs-panel.is-plan {
+    grid-column: 1;
+    background: linear-gradient(160deg, rgba(159, 112, 225, 0.22), rgba(60, 30, 110, 0.35));
+    box-shadow: inset 0 0 0 1px rgba(159, 112, 225, 0.4);
+}
+.dd-vs-panel.is-result {
+    grid-column: 3;
+    background: linear-gradient(160deg, rgba(255, 107, 53, 0.16), rgba(120, 45, 20, 0.3));
+    box-shadow: inset 0 0 0 1px rgba(255, 107, 53, 0.4);
+}
+
+.dd-vs-head,
+.dd-vs-item { position: relative; z-index: 1; }
+
+.dd-vs-head {
+    margin: 0 0 .3rem;
+    font-family: var(--dp-font);
+    font-weight: 700;
+    font-size: clamp(1.2rem, 1.8vw, 1.7rem);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+.dd-vs-head.is-plan   { grid-column: 1; color: #d7b8ff; }
+.dd-vs-head.is-result { grid-column: 3; color: var(--dp-amber); }
+
+.dd-vs-item {
+    padding: .95rem 1.1rem 1rem 1.2rem;
+    background: rgba(10, 14, 39, 0.55);
+    border-left: 3px solid;
+    transition: transform .3s, background .3s;
+}
+.dd-vs-item.is-plan   { grid-column: 1; border-color: var(--dp-purple); }
+.dd-vs-item.is-result { grid-column: 3; border-color: var(--dp-orange); }
+.dd-vs-item:hover,
+.dd-vs-item.is-pair {
+    transform: translateY(-3px);
+    background: rgba(10, 14, 39, 0.85);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+.dd-vs-item.is-plan.is-pair   { box-shadow: 0 10px 26px rgba(0,0,0,.35), inset 0 0 0 1px rgba(159, 112, 225, 0.7); }
+.dd-vs-item.is-result.is-pair { box-shadow: 0 10px 26px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255, 107, 53, 0.7); }
+.dd-vs-item.is-pair h4 { color: var(--dp-amber); }
+
+.dd-vs-item h4 {
+    margin: 0 0 .35rem;
+    font-size: 1.05rem;
+    color: #fff;
+}
+.dd-vs-item p { margin: 0; font-size: .95rem; line-height: 1.6; color: #c3c9dc; }
+
+.dd-takeaway {
+    margin-top: clamp(1.6rem, 3vw, 2.4rem);
+    padding: 3px;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    background: linear-gradient(90deg, var(--dp-orange), #e0448f 50%, var(--dp-purple));
+}
+.dd-takeaway p {
+    margin: 0;
+    padding: 1.2rem 1.6rem;
+    text-align: center;
+    font-size: clamp(1.02rem, 1.3vw, 1.25rem);
+    line-height: 1.55;
+    color: #fff;
+    background: linear-gradient(90deg, #3a1530, #2c1a5c);
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+.dd-takeaway strong {
+    background: linear-gradient(90deg, #ff8a4c, #ff7ab8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   5 — SYSTEMS: list left, media right; hover/tap a system to switch
+   ════════════════════════════════════════════════════════════════════════ */
+.dd-sys {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: var(--dd-gap);
+    align-items: center;
+}
+
+.dd-sys-list { display: grid; gap: .6rem; }
+
+/* overrides the small thumbnail look of .dd-thumb */
+.dd-sys-item.dd-thumb {
+    width: 100%;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .35rem;
+    padding: .95rem 1.2rem;
+    text-align: left;
+    opacity: 1;
+    color: #fff;
+    font: inherit;
+    border-left: 3px solid transparent;
+    background: rgba(18, 23, 52, 0.75);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.dd-sys-name { font-weight: 700; font-size: 1.05rem; }
+.dd-sys-text {
+    display: none;
+    font-size: .95rem;
+    line-height: 1.55;
+    color: #c3c9dc;
+}
+.dd-sys-item.dd-thumb.is-on {
+    border-color: var(--dp-orange);
+    background: linear-gradient(90deg, rgba(255, 107, 53, 0.18), rgba(18, 23, 52, 0.85));
+}
+.dd-sys-item.is-on .dd-sys-name { color: var(--dp-amber); }
+.dd-sys-item.is-on .dd-sys-text { display: block; }
+
+.dd-sys-stage .dd-slide { position: relative; }
+.dd-sys-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2.2rem 1.2rem .9rem;
+    font-family: var(--dp-font);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--dp-amber);
+    background: linear-gradient(to top, rgba(6, 9, 21, 0.85), transparent);
+    pointer-events: none;
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   6 — TIMELINE: steps down the left, images down the right
+   ════════════════════════════════════════════════════════════════════════ */
+.dd-tl-intro { max-width: 80ch; margin-bottom: clamp(1.4rem, 3vw, 2.4rem); }
+
+.dd-tl {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);   /* steps get the room */
+    gap: var(--dd-gap);
+    align-items: start;
+}
+
+.dd-steps {
+    list-style: none;
+    margin: 0;
+    padding: .3rem 0 0 2.4rem;
+    position: relative;
+}
+/* the line */
+.dd-steps::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: .4rem;
+    bottom: .4rem;
+    width: 2px;
+    background: linear-gradient(180deg, var(--dp-orange), var(--dp-purple));
+}
+
+.dd-step { position: relative; padding-bottom: clamp(1.8rem, 3.4vw, 3rem); max-width: 78ch; }
+.dd-step:last-child { padding-bottom: 0; }
+/* the dot */
+.dd-step::before {
+    content: '';
+    position: absolute;
+    left: calc(-2.4rem + 1px);
+    top: .2rem;
+    width: 12px;
+    height: 12px;
+    background: var(--dp-amber);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    box-shadow: 0 0 12px var(--dp-orange);
+    transition: transform .3s;
+}
+.dd-step:hover::before { transform: scale(1.4); }
+
+.dd-step-label {
+    display: block;
+    margin-bottom: .3rem;
+    font-family: var(--dp-font);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--dp-amber);
+}
+.dd-step h3 { margin: 0 0 .5rem; font-size: clamp(1.15rem, 1.5vw, 1.45rem); color: #fff; }
+.dd-step p  { margin: 0; font-size: clamp(1rem, 1.08vw, 1.1rem); line-height: 1.8; color: #c3c9dc; }
+.dd-step p.is-quote,
+.dd-aside p.is-quote { font-style: italic; color: #e6e9f4; }
+
+.dd-tl-side { display: grid; gap: clamp(1rem, 2vw, 1.6rem); }
+
+.dd-aside {
+    padding: 1.3rem 1.5rem;
+    background: rgba(18, 23, 52, 0.8);
+    border-left: 3px solid var(--dp-purple);
+}
+.dd-aside p { margin: 0 0 .7rem; line-height: 1.65; color: #cdd3e3; }
+.dd-aside p:last-child { margin-bottom: 0; }
+.dd-aside-note { font-size: .92rem; color: #8b93ad !important; }
+
+
+/* ── Key findings under the timeline: 1–3 across ─────────────────────── */
+.dd-findings {
+    margin-top: clamp(2rem, 4vw, 3.2rem);
+    display: grid;
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    gap: clamp(.9rem, 1.8vw, 1.6rem);
+}
+.dd-finding {
+    padding: 1.4rem 1.6rem 1.5rem;
+    border: 2px solid transparent;
+    background:
+        linear-gradient(160deg, #1d1a33, #131835) padding-box,
+        linear-gradient(135deg, rgba(247, 147, 30, 0.6), rgba(159, 112, 225, 0.4)) border-box;
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    transition: transform .3s, background .3s;
+}
+.dd-finding:hover {
+    transform: translateY(-3px);
+    background:
+        linear-gradient(160deg, #2a1c2c, #161a38) padding-box,
+        linear-gradient(135deg, var(--dp-orange), var(--dp-amber)) border-box;
+}
+.dd-finding-value {
+    display: block;
+    margin: .1rem 0 .3rem;
+    font-family: var(--dp-font);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+    line-height: 1.15;
+    background: linear-gradient(90deg, #ffc06b, var(--dp-orange));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.dd-finding p { margin: 0; font-size: 1.02rem; line-height: 1.65; color: #e1e5f0; }
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   7 — FLOW: a horizontal timeline, boxes joined by arrows
+   ════════════════════════════════════════════════════════════════════════ */
+.dd-flow-list {
+    --flow-gap: clamp(2.2rem, 4vw, 3.6rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    gap: var(--flow-gap);
+}
+
+.dd-flow-step {
+    position: relative;
+    padding: 1.4rem 1.4rem 1.6rem;
+    border: 1px solid rgba(247, 147, 30, 0.35);
+    background: linear-gradient(160deg, rgba(247, 147, 30, 0.07), rgba(18, 23, 52, 0.85));
+    clip-path: none;
+    transition: transform .3s, border-color .3s, background .3s;
+}
+.dd-flow-step:hover {
+    transform: translateY(-4px);
+    border-color: var(--dp-orange);
+    background: linear-gradient(160deg, rgba(255, 107, 53, 0.16), rgba(18, 23, 52, 0.9));
+}
+.dd-flow-step h3 { margin: 0 0 .55rem; font-size: clamp(1.05rem, 1.3vw, 1.25rem); line-height: 1.3; color: #fff; }
+.dd-flow-step p  { margin: 0; font-size: .98rem; line-height: 1.65; color: #b9c0d6; }
+
+/* the arrow in the gap before every box but the first */
+.dd-flow-step + .dd-flow-step::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(var(--flow-gap) * -1);
+    width: var(--flow-gap);
+    height: 14px;
+    translate: 0 -50%;
+    background: center / 60% 100% no-repeat
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14' fill='none' stroke='%23f7931e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h37M32 1l6 6-6 6'/%3E%3C/svg%3E");
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   NARROWER SCREENS
+   ════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1000px) {
+    .dd-list,
+    .dd-sys,
+    .dd-tl { grid-template-columns: 1fr; }
+    .dd-list.is-flip .dd-list-text { order: 0; }
+    .dd-proof-grid,
+    .dd-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* flow turns vertical; arrows point down */
+    .dd-flow-list { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; }
+    .dd-flow-step + .dd-flow-step::before {
+        top: calc(var(--flow-gap) * -1);
+        left: 50%;
+        width: 14px;
+        height: var(--flow-gap);
+        translate: -50% 0;
+        background-size: 100% 60%;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 40' fill='none' stroke='%23f7931e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 1v37M1 32l6 6 6-6'/%3E%3C/svg%3E");
+    }
+    .dd-tl { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+    .dd-proof-grid,
+    .dd-showcase-grid,
+    .dd-findings { grid-template-columns: 1fr; }
+
+    /* challenge: each pair stacks — plan, then result */
+    .dd-vs { grid-template-columns: 1fr; row-gap: .5rem; }
+    .dd-vs-panel { display: none; }
+    .dd-vs-head { display: none; }
+    .dd-vs-item.is-plan,
+    .dd-vs-item.is-result { grid-column: 1; grid-row: auto !important; }
+    .dd-vs-item.is-plan   { background: rgba(159, 112, 225, 0.16); }
+    .dd-vs-item.is-result { background: rgba(255, 107, 53, 0.12); margin-bottom: 1.1rem; }
+}
+}

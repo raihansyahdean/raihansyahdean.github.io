@@ -1,0 +1,1016 @@
+/* ════════════════════════════════════════════════════════════════════════
+   css/pages/detail-hero.css — the top of every project detail page
+   (reel hero, overview columns) plus the back button.
+
+   Loaded AFTER css/pages/detail.css, so where both touch the same thing
+   (the container, the back button) these rules win.
+
+   Everything is scoped to body[data-project], which only detail pages
+   have, so nothing here can leak onto the portfolio or list pages.
+   ════════════════════════════════════════════════════════════════════════ */
+
+body[data-project] {
+    /* side padding for everything that spans the screen */
+    --dp-pad: clamp(1rem, 3.2vw, 3.5rem);
+
+    /* reserved space at the foot of the reel, under the title block */
+    --dp-overlap: 6vh;
+
+    --dp-hero-h: clamp(520px, 100vh, 1200px);
+    --dp-font: var(--reel-font, 'Chakra Petch', 'Segoe UI', Tahoma, sans-serif);
+
+    --dp-orange: #ff6b35;
+    --dp-amber:  #f7931e;
+    --dp-blue:   #58a6ff;
+    --dp-purple: #9f70e1;
+    --dp-grad:   linear-gradient(135deg, var(--dp-orange), var(--dp-amber) 30%, var(--dp-blue) 65%, var(--dp-purple));
+
+    /* the cut-corner shape shared with the portfolio page */
+    --dp-cut: 14px;
+}
+
+/* ── Full width: no centred 1200px column on detail pages ─────────────── */
+body[data-project] main.container {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* The moving grid fights the reel; the particles and orbs stay */
+body[data-project] .bg-grid { display: none; }
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   BACK BUTTON — top left, styled like a nav link on the same dark glass
+   (the nav itself is the portfolio's, unchanged)
+   ════════════════════════════════════════════════════════════════════════ */
+body[data-project] .project-header {
+    position: fixed;
+    z-index: 1001;                 /* above the nav (1000) */
+    left: var(--dp-pad);
+    top: calc((var(--nav-h, 74px) - 42px) / 2);
+    margin: 0;
+    padding: 0;
+    width: auto;
+    background: none;
+    border: 0;
+}
+
+body[data-project] .back-button {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    height: 42px;
+    padding: 0 1.1rem;
+    border-radius: 6px;
+    border: 1px solid rgba(88, 166, 255, 0.35);
+    background: rgba(10, 14, 39, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #58a6ff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    transition: color .3s, background .3s, transform .3s, box-shadow .3s;
+}
+
+/* the same sweep the nav links have */
+body[data-project] .back-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    left: -100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.2), transparent);
+    transition: left .5s;
+}
+
+/* the same underline that grows from the centre */
+body[data-project] .back-button::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #ff6b35, #f7931e, #58a6ff);
+    transition: width .3s ease;
+}
+
+body[data-project] .back-button:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #58a6ff, 0 0 20px #ff6b35;
+    background: rgba(20, 30, 70, 0.92);
+    transform: translateX(-3px);
+    box-shadow: 0 6px 22px rgba(88, 166, 255, 0.25);
+}
+body[data-project] .back-button:hover::before { left: 100%; }
+body[data-project] .back-button:hover::after  { width: 100%; }
+
+/* No room beside the centred links: drop under the nav instead */
+@media (max-width: 1150px) {
+    body[data-project] .project-header {
+        top: calc(var(--nav-h, 74px) + 12px);
+    }
+    .dp-hero-inner {
+        padding-top: calc(var(--nav-h, 74px) + 5rem);   /* clear the back button */
+    }
+    body[data-project] .back-button {
+        height: 38px;
+        font-size: .92rem;
+        padding: 0 .95rem;
+    }
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   HERO — the reel across the whole screen, title / tagline / stores
+   centred on it
+   ════════════════════════════════════════════════════════════════════════ */
+.dp-hero {
+    position: relative;
+    min-height: var(--dp-hero-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.dp-reel {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        var(--dp-still, none) center / cover no-repeat,
+        radial-gradient(120% 90% at 30% 20%, #27195a 0%, #0f1433 55%, #0a0e27 100%);
+    /* fade the reel out rather than ending on a hard line, so the
+       background orbs and particles carry straight on below it */
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent);
+}
+
+.dp-reel-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* darken for legibility; melt into the page at the bottom */
+.dp-reel-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(70% 60% at 50% 45%, rgba(6, 9, 21, 0.15), rgba(6, 9, 21, 0.55) 100%),
+        linear-gradient(to bottom, rgba(6, 9, 21, 0.35) 0%, transparent 22%);
+}
+
+.dp-hero-inner {
+    position: relative;
+    width: 100%;
+    padding: calc(var(--nav-h, 74px) + 2.5rem) var(--dp-pad) calc(var(--dp-overlap) + 14vh);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: dpRise 1s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* ── Title: logo image or text, both react on hover ──────────────────── */
+.dp-title {
+    margin: 0;
+    line-height: 1;
+    background: none;
+    -webkit-background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+}
+
+.dp-title-text {
+    display: inline-block;
+    font-family: var(--dp-font);
+    font-weight: 700;
+    font-size: clamp(2rem, 5.2vw, 4.6rem);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(100deg, #fff 0%, #fff 40%, #ffb38f 50%, #fff 60%, #fff 100%) 200% 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: transform .4s cubic-bezier(.2, .8, .2, 1), text-shadow .4s, color .4s;
+    cursor: default;
+}
+
+.dp-title-text.is-long {
+    font-size: clamp(1.7rem, 3.8vw, 3.4rem);
+    max-width: 20ch;
+    text-wrap: balance;
+}
+
+.dp-title-text:hover {
+    -webkit-text-fill-color: transparent;
+    animation: dpShine 1.1s ease forwards;
+    transform: scale(1.04);
+    text-shadow: 0 0 40px rgba(255, 107, 53, 0.45);
+}
+
+.dp-title-img {
+    display: block;
+    width: auto;
+    max-width: min(520px, 64vw);
+    max-height: 20vh;
+    filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.55));
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1), filter .45s;
+}
+
+.dp-title-img:hover {
+    transform: scale(1.06);
+    filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 26px rgba(255, 107, 53, 0.55));
+}
+
+/* ── Tagline: three words, one bold ──────────────────────────────────── */
+.dp-tagline {
+    margin: 1.1rem 0 0;
+    font-family: var(--dp-font);
+    font-weight: 500;
+    font-size: clamp(.9rem, 1.6vw, 1.25rem);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #dfe5f5;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+.dp-tagline b,
+.dp-tagline strong {
+    font-weight: 700;
+    background: linear-gradient(90deg, #ff8a4c, #ffc06b, #d9a6ff, #ff8a4c);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: dpFlow 6s linear infinite;
+}
+
+/* ── Store buttons ───────────────────────────────────────────────────── */
+.dp-stores {
+    margin-top: 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .8rem 1rem;
+}
+
+.dp-store {
+    --cut: 10px;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .8rem 1.4rem .8rem 1.1rem;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    border: 2px solid transparent;
+    background:
+        linear-gradient(rgba(10, 14, 39, 0.72), rgba(10, 14, 39, 0.72)) padding-box,
+        linear-gradient(135deg, var(--dp-orange), var(--dp-blue) 60%, var(--dp-purple)) border-box;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+    font-family: var(--dp-font);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform .3s, background .3s, box-shadow .3s;
+}
+
+.dp-store::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    left: -100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    transition: left .55s;
+}
+
+.dp-store:hover {
+    transform: translateY(-3px);
+    background:
+        linear-gradient(color-mix(in srgb, var(--store-tint) 34%, rgba(10, 14, 39, 0.85)),
+                        color-mix(in srgb, var(--store-tint) 34%, rgba(10, 14, 39, 0.85))) padding-box,
+        linear-gradient(135deg, var(--store-tint), var(--dp-orange)) border-box;
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--store-tint) 40%, transparent);
+}
+.dp-store:hover::before { left: 100%; }
+
+.dp-store-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+}
+
+/* Official logos come in their own colours; flatten them to white */
+.dp-store-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.dp-store-icon svg { width: 100%; height: 100%; }
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   OVERVIEW — key art 30% · text 35% · screenshots 35%
+   ════════════════════════════════════════════════════════════════════════ */
+.dp-overview {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    /* section height: ~70% of the screen under the nav */
+    --dp-ov-h: clamp(420px, calc((100vh - var(--nav-h, 74px)) * 0.7), 880px);
+
+    grid-template-columns: 27fr 43fr 30fr;
+    column-gap: clamp(2rem, 4vw, 5rem);
+    row-gap: 3rem;
+    align-items: start;                /* all three columns share one top line */
+    padding: 0 var(--dp-pad) clamp(2rem, 4vw, 3.5rem);
+}
+
+.dp-overview.no-keyart { grid-template-columns: 1fr 1fr; padding-top: 2rem; }
+
+/* ── Key art ─────────────────────────────────────────────────────────
+   Only its top 8% rises into the reel (js/core/projectPage.js measures
+   and sets that — change KEYART_LIFT there); the other two columns
+   start right where the reel ends.
+
+   Its height sets the whole section: --dp-ov-h, about 70% of the screen
+   below the nav. The text and screenshot columns keep the bottom 10%
+   of that clear. If a project's text ever runs longer, the key art
+   stretches with it rather than letting text spill past it.
+   ──────────────────────────────────────────────────────────────────── */
+.dp-keyart {
+    --cut: polygon(0 0, calc(100% - 18%) 0, 100% 9%, 100% 100%, 18% 100%, 0 91%);
+    position: relative;
+    margin: calc(var(--dp-ov-h) * -0.08) 0 0;
+    min-height: var(--dp-ov-h);
+    align-self: stretch;
+}
+
+/* the offset colour slab behind it */
+.dp-keyart::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: var(--cut);
+    transform: translate(clamp(12px, 1.4vw, 22px), clamp(12px, 1.4vw, 22px));
+    background: linear-gradient(135deg, rgba(159, 112, 225, 0.5), rgba(88, 166, 255, 0.2) 55%, rgba(255, 107, 53, 0.4));
+    transition: transform .45s ease;
+}
+
+.dp-keyart-frame {
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    clip-path: var(--cut);
+    background: linear-gradient(145deg, var(--dp-orange), var(--dp-blue) 60%, var(--dp-purple));
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    animation: dpFloat 7s ease-in-out infinite;
+    transition: background .4s;
+}
+
+.dp-keyart-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: var(--cut);
+    background: #11162c;
+    transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.dp-keyart:hover::before { transform: translate(clamp(18px, 2vw, 30px), clamp(18px, 2vw, 30px)); }
+.dp-keyart:hover .dp-keyart-frame { background: linear-gradient(145deg, var(--dp-orange), #ff8a4c 55%, var(--dp-amber)); }
+.dp-keyart:hover .dp-keyart-frame { scale: 1.015; }
+
+/* ── Middle column: title, platforms, two paragraphs, role quote ─────── */
+.dp-ov-body {
+    padding-block: .8rem calc(var(--dp-ov-h) * 0.1);
+    min-width: 0;
+    max-width: 70ch;
+}
+
+.dp-ov-title {
+    margin: 0;
+    font-family: var(--dp-font);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.2vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    display: inline-block;
+    background: var(--dp-grad);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background-position .8s ease;
+}
+.dp-ov-body:hover .dp-ov-title { background-position: 100% 0; }
+
+.dp-platforms {
+    margin: .7rem 0 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .2rem .6rem;
+    font-size: 1.05rem;
+    color: #a3abc4;
+}
+
+.dp-platforms a {
+    position: relative;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .25s;
+}
+.dp-platforms a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--store-tint, var(--dp-orange));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+}
+.dp-platforms a:hover { color: var(--store-tint, var(--dp-orange)); }
+.dp-platforms a:hover::after { transform: scaleX(1); }
+.dp-dot { color: #4c5677; }
+
+.dp-ov-text {
+    margin: 0 0 1.1rem;
+    font-size: clamp(.95rem, 1vw, 1.06rem);
+    line-height: 1.8;
+    color: #cdd3e3;
+}
+
+/* the role quote: a bar on the left, one sentence */
+.dp-role {
+    position: relative;
+    margin: 1.6rem 0 0;
+    padding: 1rem 1.3rem 1.05rem 1.6rem;
+    background: linear-gradient(90deg, rgba(159, 112, 225, 0.14), rgba(88, 166, 255, 0.04) 70%, transparent);
+    transition: background .4s, transform .4s;
+}
+
+.dp-role::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--dp-orange), var(--dp-amber), var(--dp-purple), var(--dp-orange));
+    background-size: 100% 300%;
+    animation: dpFlowY 5s linear infinite;
+}
+
+.dp-role-label {
+    display: block;
+    margin-bottom: .35rem;
+    font-family: var(--dp-font);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--dp-orange);
+}
+
+.dp-role p {
+    margin: 0;
+    font-size: clamp(1rem, 1.08vw, 1.1rem);
+    line-height: 1.7;
+    font-style: italic;
+    color: #fff;
+}
+
+.dp-role:hover {
+    transform: translateX(4px);
+    background: linear-gradient(90deg, rgba(255, 107, 53, 0.16), rgba(159, 112, 225, 0.06) 70%, transparent);
+}
+
+/* ── Right column: screenshots stacked, each in its own frame ────────── */
+.dp-shots {
+    padding: 1.4rem 0 calc(var(--dp-ov-h) * 0.1);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Overlapping like prints dropped on a table: each one is 80% of the
+   column, overlapping the one before by a sliver, and
+   stepped to the other side. Hovering one brings it to the front. */
+.dp-shot {
+    --cut: polygon(var(--dp-cut) 0, 100% 0, 100% calc(100% - var(--dp-cut)), calc(100% - var(--dp-cut)) 100%, 0 100%, 0 var(--dp-cut));
+    position: relative;
+    z-index: 1;
+    width: 84%;
+    margin: 0;
+    rotate: -1.2deg;
+    filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.45));
+    transition: rotate .4s ease;
+}
+.dp-shot + .dp-shot { margin-top: -8%; }
+.dp-shot:hover { z-index: 5; rotate: 0deg; }
+/* every other one steps the other way, so the stack reads as a stack */
+.dp-shot:nth-child(even) {
+    --cut: polygon(0 0, calc(100% - var(--dp-cut)) 0, 100% var(--dp-cut), 100% 100%, var(--dp-cut) 100%, 0 calc(100% - var(--dp-cut)));
+    align-self: flex-end;
+    rotate: 1.4deg;
+}
+.dp-shot:nth-child(even):hover { rotate: 0deg; }
+
+.dp-shot-frame {
+    position: relative;
+    padding: 3px;
+    clip-path: var(--cut);
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.85), rgba(159, 112, 225, 0.85));
+    transition: background .35s, transform .35s cubic-bezier(.2, .8, .2, 1);
+    cursor: zoom-in;
+}
+
+.dp-shot-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    clip-path: var(--cut);
+    background: #11162c;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1), filter .35s;
+}
+
+/* magnifier badge, shown on hover */
+.dp-shot-frame::after {
+    content: '';
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(10, 14, 39, 0.75) center / 20px no-repeat
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E");
+    opacity: 0;
+    transform: scale(.7);
+    transition: opacity .3s, transform .3s;
+    pointer-events: none;
+}
+
+.dp-shot:hover .dp-shot-frame {
+    transform: translateY(-4px) scale(1.03);
+    background: linear-gradient(135deg, var(--dp-orange), var(--dp-amber));
+}
+.dp-shot:hover .dp-shot-frame img { filter: brightness(1.1); }
+.dp-shot:hover .dp-shot-frame::after { opacity: 1; transform: none; }
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   FACTS — Role · Timeline · Team · Milestones, then "Built with"
+   ════════════════════════════════════════════════════════════════════════ */
+.dp-facts {
+    padding: 0 var(--dp-pad) clamp(2.5rem, 5vw, 4rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.dp-fact-cards {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    gap: clamp(.8rem, 1.6vw, 1.5rem);
+}
+
+.dp-fact {
+    --cut: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    padding: 1.15rem 1.4rem 1.25rem;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    border: 2px solid transparent;
+    background:
+        linear-gradient(rgba(18, 23, 52, 0.92), rgba(18, 23, 52, 0.92)) padding-box,
+        linear-gradient(135deg, rgba(88, 166, 255, 0.55), rgba(159, 112, 225, 0.55)) border-box;
+    transition: background .3s, transform .3s;
+}
+.dp-fact:hover {
+    transform: translateY(-3px);
+    background:
+        linear-gradient(rgba(30, 22, 50, 0.95), rgba(30, 22, 50, 0.95)) padding-box,
+        linear-gradient(135deg, var(--dp-orange), var(--dp-amber)) border-box;
+}
+
+.dp-fact-label {
+    font-family: var(--dp-font);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--dp-amber);
+}
+
+.dp-fact-value {
+    font-size: clamp(1rem, 1.1vw, 1.12rem);
+    font-weight: 600;
+    line-height: 1.4;
+    color: #fff;
+}
+
+.dp-built {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .9rem;
+}
+
+.dp-built-label {
+    font-family: var(--dp-font);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #8b93ad;
+}
+
+.dp-built-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .8rem clamp(1.4rem, 3vw, 2.6rem);
+}
+
+.dp-tool {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    color: #a3abc4;
+    font-weight: 600;
+    font-size: 1.02rem;
+    transition: color .25s, transform .25s;
+}
+
+/* every logo flattened to the same light grey, white on hover */
+.dp-tool img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    filter: grayscale(1) brightness(0) invert(.78);
+    transition: filter .25s;
+}
+.dp-tool:hover { color: #fff; transform: translateY(-2px); }
+.dp-tool:hover img { filter: grayscale(1) brightness(0) invert(1) drop-shadow(0 0 8px rgba(255, 107, 53, 0.6)); }
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   GALLERY — a violet band; its top and bottom edges are cut at angles, with
+   a thin gradient line riding along each edge. The band itself is the
+   divider out of the overview.
+   ════════════════════════════════════════════════════════════════════════ */
+.dp-gallery {
+    /* the jagged edge depths */
+    --g-top: clamp(28px, 4.5vw, 70px);
+    --g-bot: clamp(24px, 3.5vw, 56px);
+    --g-shape: polygon(
+        0 var(--g-top), 22% calc(var(--g-top) * .35), 47% calc(var(--g-top) * .8),
+        74% 0, 100% calc(var(--g-top) * .55),
+        100% calc(100% - var(--g-bot)), 81% calc(100% - var(--g-bot) * .3),
+        52% 100%, 26% calc(100% - var(--g-bot) * .6), 0 calc(100% - var(--g-bot) * .15));
+
+    position: relative;
+    isolation: isolate;
+    padding: calc(var(--g-top) + clamp(2rem, 4vw, 3.5rem)) var(--dp-pad)
+             calc(var(--g-bot) + clamp(2.5rem, 5vw, 4rem));
+    color: #f1ecff;
+}
+
+/* the gradient line: the same shape, 4px bigger, showing at the edges */
+.dp-gallery::before,
+.dp-gallery::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    clip-path: var(--g-shape);
+    z-index: -1;
+}
+.dp-gallery::before {
+    top: -4px;
+    bottom: -4px;
+    background: linear-gradient(90deg, #ff6b35, #f7931e 25%, #58a6ff 60%, #9f70e1);
+    background-size: 200% 100%;
+    animation: dpFlow 10s linear infinite;
+}
+.dp-gallery::after {
+    top: 0;
+    bottom: 0;
+    /* deep violet into plum — the site's purple, warmed with orange light */
+    background:
+        radial-gradient(55% 90% at 88% 0%, rgba(255, 107, 53, 0.22), transparent 70%),
+        radial-gradient(50% 80% at 5% 100%, rgba(88, 166, 255, 0.16), transparent 70%),
+        linear-gradient(120deg, #2c1a5c 0%, #45206e 45%, #5a2160 100%);
+}
+
+.dp-gallery-inner { position: relative; }
+
+/* 4 columns × 2 rows. A trailer takes the left 2×2; four images fill the
+   right 2×2. Without a trailer, eight images fill all of it. */
+.dp-g-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.8rem, 1.6vw, 1.6rem);
+}
+
+.dp-g-item {
+    --cut: polygon(var(--dp-cut) 0, 100% 0, 100% calc(100% - var(--dp-cut)), calc(100% - var(--dp-cut)) 100%, 0 100%, 0 var(--dp-cut));
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 3px;
+    border: 0;
+    clip-path: var(--cut);
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.9), rgba(159, 112, 225, 0.9));
+    cursor: zoom-in;
+    font: inherit;
+    color: inherit;
+    transition: background .3s, transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+.dp-g-item:nth-child(even) {
+    --cut: polygon(0 0, calc(100% - var(--dp-cut)) 0, 100% var(--dp-cut), 100% 100%, var(--dp-cut) 100%, 0 calc(100% - var(--dp-cut)));
+}
+
+.dp-g-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    clip-path: var(--cut);
+    background: #1a1238;
+    transition: filter .3s;
+}
+
+.dp-g-item:hover,
+.dp-g-item:focus-visible {
+    background: linear-gradient(135deg, var(--dp-orange), var(--dp-amber));
+    transform: translateY(-4px) scale(1.02);
+    outline: none;
+}
+.dp-g-item:hover img { filter: brightness(1.1); }
+
+/* the trailer: two columns wide, two rows tall */
+.dp-g-item.is-trailer {
+    grid-column: span 2;
+    grid-row: span 2;
+    cursor: pointer;
+}
+.dp-g-item.is-trailer img { aspect-ratio: auto; }
+
+.dp-g-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(56px, 6vw, 88px);
+    height: clamp(56px, 6vw, 88px);
+    translate: -50% -50%;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(10, 14, 39, 0.55);
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(4px);
+    transition: background .3s, scale .3s, border-color .3s;
+}
+.dp-g-play svg { width: 42%; height: 42%; margin-left: 8%; fill: #fff; }
+.dp-g-item.is-trailer:hover .dp-g-play { background: var(--dp-orange); border-color: #fff; scale: 1.1; }
+
+.dp-g-tag {
+    position: absolute;
+    left: 3px;
+    bottom: clamp(14px, 2vw, 28px);
+    padding: .35em 1.1em .35em .9em;
+    font-family: var(--dp-font);
+    font-weight: 700;
+    font-size: clamp(.9rem, 1.5vw, 1.5rem);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(90deg, var(--dp-orange), var(--dp-amber));
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+/* the same magnifier badge as the screenshots */
+.dp-g-item:not(.is-trailer)::after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(10, 14, 39, 0.75) center / 17px no-repeat
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E");
+    opacity: 0;
+    transition: opacity .3s;
+}
+.dp-g-item:not(.is-trailer):hover::after { opacity: 1; }
+
+@media (max-width: 900px) {
+    .dp-g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dp-g-item.is-trailer { grid-row: auto; }
+    .dp-g-item.is-trailer img { aspect-ratio: 16 / 9; }
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   MY CONTRIBUTIONS — up to four columns: media, then a bold lead + one line
+   ════════════════════════════════════════════════════════════════════════ */
+.dp-contrib {
+    padding: clamp(2.5rem, 5vw, 4.5rem) var(--dp-pad) clamp(2.5rem, 5vw, 4rem);
+}
+
+.dp-contrib-title {
+    margin: 0 0 clamp(1.4rem, 2.6vw, 2.2rem);
+    font-family: var(--dp-font);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.2vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    display: inline-block;
+    background: var(--dp-grad);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background-position .8s ease;
+}
+.dp-contrib:hover .dp-contrib-title { background-position: 100% 0; }
+
+.dp-contrib-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    gap: clamp(1.2rem, 2.4vw, 2.4rem);
+}
+
+.dp-contrib-media {
+    --cut: polygon(var(--dp-cut) 0, 100% 0, 100% calc(100% - var(--dp-cut)), calc(100% - var(--dp-cut)) 100%, 0 100%, 0 var(--dp-cut));
+    padding: 3px;
+    clip-path: var(--cut);
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.9), rgba(159, 112, 225, 0.9));
+    transition: background .3s, transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+.dp-contrib-item:nth-child(even) .dp-contrib-media {
+    --cut: polygon(0 0, calc(100% - var(--dp-cut)) 0, 100% var(--dp-cut), 100% 100%, var(--dp-cut) 100%, 0 calc(100% - var(--dp-cut)));
+}
+
+.dp-contrib-media img,
+.dp-contrib-media video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    clip-path: var(--cut);
+    background: #11162c;
+}
+.dp-contrib-media img { cursor: zoom-in; }
+
+.dp-contrib-item:hover .dp-contrib-media {
+    background: linear-gradient(135deg, var(--dp-orange), var(--dp-amber));
+    transform: translateY(-4px) scale(1.02);
+}
+
+.dp-contrib-text {
+    margin: 1.1rem 0 0;
+    font-size: clamp(.98rem, 1.02vw, 1.08rem);
+    line-height: 1.75;
+    color: #cdd3e3;
+}
+
+.dp-contrib-text strong {
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--dp-orange), var(--dp-amber));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 1100px) {
+    .dp-fact-cards,
+    .dp-contrib-grid { grid-template-columns: repeat(min(var(--n, 4), 2), minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .dp-fact-cards,
+    .dp-contrib-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ── Lower sections span the screen too ──────────────────────────────── */
+.dp-sections {
+    padding: 0 var(--dp-pad) clamp(3rem, 6vw, 5rem);
+}
+
+/* zoomable images further down the page get the same cue */
+.dp-sections img[data-zoom] {
+    cursor: zoom-in;
+    transition: transform .4s cubic-bezier(.2, .8, .2, 1), filter .3s;
+}
+.dp-sections img[data-zoom]:hover { filter: brightness(1.1); outline: 3px solid var(--dp-orange); outline-offset: 2px; }
+
+
+/* ── Scroll-in ───────────────────────────────────────────────────────── */
+.dp-reveal {
+    opacity: 0;
+    translate: 0 28px;
+    transition: opacity .8s ease, translate .8s cubic-bezier(.2, .8, .2, 1),
+                transform .35s cubic-bezier(.2, .8, .2, 1), background .3s, rotate .4s ease;
+}
+.dp-reveal.dp-in { opacity: 1; translate: 0 0; }
+.dp-shot.dp-reveal,
+.dp-contrib-item.dp-reveal { transition-delay: calc(min(var(--i, 0), 4) * 90ms); }
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   NARROWER SCREENS
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* Tablet: key art + text side by side, screenshots full width below */
+@media (max-width: 1100px) {
+    .dp-overview {
+        grid-template-columns: 38fr 62fr;
+    }
+    .dp-shots {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+        padding: 0;
+    }
+    .dp-shot,
+    .dp-shot:nth-child(even) { width: auto; margin: 0; rotate: none; align-self: auto; }
+    .dp-ov-body { max-width: none; }
+}
+
+/* Phone: one column; the key art still overlaps the reel, just less */
+@media (max-width: 680px) {
+    body[data-project] { --dp-overlap: 64px; --dp-hero-h: 78vh; }
+    .dp-overview { grid-template-columns: 1fr; }
+    .dp-keyart {
+        width: min(72%, 300px);
+        justify-self: center;
+        align-self: start;
+        margin-top: -40px;
+        min-height: 0;
+        aspect-ratio: 3 / 4;
+    }
+    .dp-ov-body { padding: .5rem 0 0; }
+    .dp-shots { padding-bottom: 0; }
+    .dp-store { padding: .7rem 1.1rem .7rem .9rem; font-size: .9rem; }
+}
+
+
+/* ── Keyframes ───────────────────────────────────────────────────────── */
+@keyframes dpRise  { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes dpFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes dpFlow  { to { background-position: 300% 0; } }
+@keyframes dpFlowY { to { background-position: 0 300%; } }
+@keyframes dpShine { from { background-position: 200% 0; } to { background-position: -50% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .dp-hero-inner, .dp-keyart-frame, .dp-gallery::before, .dp-tagline b, .dp-tagline strong, .dp-role::before { animation: none; }
+    .dp-reveal { opacity: 1; translate: none; transition: none; }
+}
+
+/* Media in the lower sections never wider than its column */
+.dp-sections img,
+.dp-sections video,
+.dp-sections iframe { max-width: 100%; }

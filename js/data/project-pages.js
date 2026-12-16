@@ -25,447 +25,547 @@
 
 const PROJECT_PAGES = {
 
-    // ═════════════════════════════════════════════════════════════════
-    // A REAL PAGE — your existing Underwater Shader write-up.
-    // Compare it with the commented template below to see the shape.
-    // ═════════════════════════════════════════════════════════════════
     'underwater-shader': {
-        title:    'Underwater Shader Graphics Project',
+        title:    'Underwater Shader',
         subtitle: 'University of Southern California | October 2025 - December 2025',
 
+        // ── HERO ─────────────────────────────────────────────────────
+        name:       'Underwater Shader',            // big title on the reel (defaults to title)
+        tagline:    'Caustics. <b>Real Time</b>. God Rays.',  // ~3 words, <b> the one to stress
+        reel:       'videos/Underwater Shader/Final Scene 3.mp4', // or { src, poster }
+
+        // No Store
+
+        // ── OVERVIEW (key art · text · screenshots) ──────────────────
+        keyArt: 'images/projects/Underwater Shader/Side View.png',     // not zoomable
+
+        overview: [
+            'This project aims to render an <span class="highlight-orange">underwater scene</span> featuring both <span class="highlight-purple">water caustics and "god rays"</span> which are the beams of light coming from the water\'s surface. This project implemented god rays with <span class="highlight">ray marching</span> as a shader effect and caustics with 3-dimensional <span class="highlight">Worley noise</span>.',
+            'Dive deep and view an in engine rendered result of two realistic underwater light effects that can run in real time!'
+        ],
+        role: {
+            title: 'Technical Artist',
+            text:  'I worked as <span class="highlight-orange">Technical Aritst</span> focusing on developing the algorithm design and combining finished rendered results in engine to create a singular working production scene.'
+        },
+        screenshots: [
+            { src: 'images/projects/Underwater Shader/Godrays 2.png', alt: 'God rays side view' },
+            { src: 'images/projects/Underwater Shader/Caustics Decal.png', alt: 'Caustics side view' }
+        ],
+
+        // ── FACTS STRIP ──────────────────────────────────────────────
+        facts: {
+            timeline:   'Oct – Dec 2025 · 3 months',
+            team:       '4 developers',
+            milestones: 'Research → Algorithm → Polish'
+        },
+        builtWith: [
+            { name: 'Unity', icon: 'images/tools/Unity.svg' },
+            { name: 'Git', icon: 'images/tools/Git.svg'},
+            { name: 'HLSL', icon: 'images/tools/OpenGL.svg'}
+        ],
+
+
+        // No trailer → eight images in the gallery
+        gallery: {
+            images: [
+                { src: 'images/projects/Underwater Shader/Side View.png',       alt: 'Complete Sideshot' },
+                { src: 'images/projects/Underwater Shader/Caustics Decal.png',  alt: 'Caustics Decal' },
+                { src: 'images/projects/Underwater Shader/Godrays 2.png',       alt: 'God Rays' },
+                { src: 'images/projects/Underwater Shader - Cover.png',         alt: 'Polished Shot' },
+                { src: 'images/projects/Underwater Shader/3D Worley.png',       alt: '3D Worley' },
+                { src: 'images/projects/Underwater Shader/Godrays Theory.png',  alt: 'God Rays Algorithm' },
+                { src: 'images/projects/Underwater Shader/Caustics Theory.png', alt: 'Caustics Algorithm' },
+                { src: "images/projects/Underwater Shader/Beer's Law.jpg",      alt: "Beer's Law" }
+            ]
+        },
+
+        // ── MY CONTRIBUTIONS (2–4) ───────────────────────────────────
+        contributions: [
+            {   title: 'Worley Noise', 
+                text: 'Developed a custom 3D Worley Noise generation algorithm where each frame in the animation will take 1 slice of the generated noise volume.', 
+                media: { type: 'video', src: 'videos/Underwater Shader/Worley 3D Early.mp4' } 
+            },
+            {   title: 'Volumetric Rendering', 
+                text: 'Implemented a ray marching algorithm through an HLSL shader that can be customized based on camera distance, number of steps, and length of each step.', 
+                media: { type: 'video', src: 'videos/Underwater Shader/God Rays.mp4' } 
+            },
+            {   title: 'Real Time Animation', 
+                text: 'Created a real-time rendering of both alogrithms simultaneously in engine and tuning the parameters to create a fully rendered underwater scene.', 
+                media: 'images/projects/Underwater Shader - Cover.png'
+            }
+        ],
+
+        // ── DEEP DIVES — any number, any order, formats can repeat ───
+        deepDives: [
+            { format: 'list', eyebrow: 'Algorithm Deep Dive', title: 'Caustics Generation',
+              quote: 'Smooth animation of real-time caustics', 
+              text: 'From research and existing methods, <span class="highlight-purple">Worley noise</span> came up as the most used method for generating caustics.',
+              points: [
+                'Planned the caustics rendering algorithm from noise generation to scene render',
+                'Map each slice of the generated noise into a plane for each frame of the animation',
+                'Add decal mapping to render the caustics on top of objects on the scene'],
+              media: [
+                'images/projects/Underwater Shader/Caustics Theory.png',
+                'videos/Underwater Shader/Water Caustics Mid.mp4',
+                'images/projects/Underwater Shader/Caustics Decal.png'],
+              autoplay: 10, flip: false },
+
+            { format: 'systems', title: 'God Rays Creation', lead: 'Ray Marching Algorithm',
+              systems: [
+                { title: 'Double Ray March', 
+                    text: 'The water is treated as a <span class="highlight-purple">single homogenous volume</span> and for each step inside the volume, sample a water density (that was assumed to be uniform). At each step of the primary ray march, a <span class="highlight">secondary ray march</span> towards the light source is performed sampling a 3D Simplex noise.',
+                    media: 'images/projects/Underwater Shader/Godrays Theory.png' },
+                { title: "Beer's Law", text: 'Main theory was based on volumetric rendering using the accumulated light density. Beer\'s Law</a> is then used to calculate <span class="highlight-purple">final light contribution</span> at each point in the volume. The accumulated water density was then also applied through Beer\'s Law to determine the <span class="highlight-purple">alpha</span> value of each pixel.',
+                    media: "images/projects/Underwater Shader/Beer's Law.jpg" },
+                { title: 'HLSL Shader', text: 'Utilizing the ray march algorithm, <span class="highlight-purple">shadow</span> value is computed using accumulated light density from the secondary ray march. The accumulated final light values, taken from each step of the primary raymarch, is then used to generate the <span class="highlight-purple">color</span> of each pixel by <span class="highlight">interpolating</span> between shadow color and god ray light color. Both interpolated color and alpha values are then passed to the fragment shader.'
+                    , media: 'videos/Underwater Shader/God Rays.mp4' },
+            ] },
+
+            { format: 'challenge', title: 'Plan VS Result',
+              leftTitle: 'Proposed Project', rightTitle: 'Final Result',
+              pairs: [
+                { plan: { title: 'Water Caustics', text: 'A rendered scene comprising of water caustics in an underwater scene' }, 
+                result: { title: 'Real-time Caustics', text: 'An in engine real-time rendered representation of water caustics that maps to a decal material' }},
+                { plan: { title: 'God Rays', text: 'A visually distinct represantation of underwater god rays coming from the water surface' }, 
+                result: { title: 'Real-time God Rays', text: 'An in engine real-time rendered and animated god ray encompassing an underwater scene' }},
+                { plan: { title: 'Decorated Underwater Scene', text: 'A fully built underwater scene to represent the possibility of a final rendered view' }, 
+                result: { title: 'Models and Scene Decorations', text: 'Extra underwater models that is also rendered with both algorithms running in real-time' }}
+            ],
+              takeaway: { label: 'Key Takeaway', text: 'Fine-tuning of algorithm parameters are crucial to further polish real-time animation!' } }
+        ]
+    },
+
+    // ═════════════════════════════════════════════════════════════════
+    // ELEMENTARY — one project, three role write-ups.
+    //
+    // 'elementary' is the SHARED base. It is never opened directly;
+    // there is no pages-projects/elementary.html. The three variants
+    // below inherit from it with `extends` and override what differs.
+    //
+    // The merge is shallow: a key the variant sets replaces the base's
+    // outright. `role`, `contributions` and `deepDives` belong to each
+    // write-up; everything visual (reel, art, gallery) is shared.
+    // ═════════════════════════════════════════════════════════════════
+    'elementary': {
+        title:    'Elementary',
+        subtitle: 'University of Southern California | January 2026 - June 2026',
+
+        // ── Hero ─────────────────────────────────────────────────────
+        // name:       the big title on the reel (defaults to `title`)
+        // titleImage: a logo to show instead — if the file is missing,
+        //             the name is shown as text, so this is safe to leave
+        // tagline:    about three words; wrap the one to stress in <b></b>
+        // reel:       full-width video behind the title
+        name:       'Elementary',
+        titleImage: 'images/projects/Elementary/Title.png',
+        tagline:    'Explore. <b>Harness</b>. Survive.',
+        reel:       'videos/Elementary/Reel.mp4',
+
+        // Only list the stores the game is actually on — each becomes a
+        // button on the reel AND a link in the overview.
+        //   store: 'itch' | 'steam' | 'epic' | 'playstation' | 'nintendo' | 'xbox'
+        stores: [
+            { store: 'itch', href: 'https://dankacles.itch.io/elementary' }
+        ],
+
+        // ── Facts strip (between the overview and the gallery) ───────
+        // Role comes from each write-up's role.title. Leave a line out
+        // and its card isn't drawn. Values may contain HTML.
+        facts: {
+            timeline:   'Jan – Jun 2026 · 6 months',
+            team:       '[N] developers',
+            milestones: '[e.g. Vertical Slice → Released on itch.io]'
+            // milestonesLabel: 'Recognition'   ← rename the card if it's an award
+        },
+
+        // Icons are optional — a tool with no icon shows its name only.
+        builtWith: [
+            { name: 'Unity', icon: 'images/tools/Unity.svg' },
+            { name: 'Git',   icon: 'images/tools/Git.svg' }
+        ],
+
+        // ── Overview (three columns) ─────────────────────────────────
+        // keyArt:      left column; its top rises into the reel. Not zoomable.
+        // overview:    middle column, one string per paragraph (two is ideal)
+        // screenshots: right column, stacked. Click to view large.
+        keyArt: 'images/projects/Elementary - Cover.png',
+
+        overview: [
+            `An ancient power slumbers deep within the mythical Labyrinth. Harness the four elements
+             (<span class="highlight-orange">Fire, Water, Earth, and Air</span>) from "words of power"
+             hidden around the dungeon, and manipulate the environment to explore the depths of this cryptic tomb.`,
+            `[Second paragraph — the hook for a recruiter: team size, what shipped, one standout
+             result. e.g. Built by a <span class="highlight">[N]-person student team</span> over six months
+             and released on itch.io.]`
+        ],
+
+        // Only the first two are shown — the rest belong in the gallery
+        screenshots: [
+            { src: 'images/projects/Elementary/Screenshot 1.png', alt: 'Elementary — [caption]' },
+            { src: 'images/projects/Elementary/Screenshot 2.png', alt: 'Elementary — [caption]' }
+        ],
+
+        // ── Gallery (the coloured band under the overview) ───────────
+        // trailer + 4 images, or no trailer and 8 images.
+        // youtube: the ID from the video link — youtube.com/watch?v=THIS_PART
+        // thumb:   optional; leave it out to use YouTube's own thumbnail
+        gallery: {
+            trailer: { youtube: 'YOUTUBE_ID', thumb: 'images/projects/Elementary/Trailer Thumb.png' },
+            images: [
+                { src: 'images/projects/Elementary/Gallery 1.png', alt: 'Elementary — [caption]' },
+                { src: 'images/projects/Elementary/Gallery 2.png', alt: 'Elementary — [caption]' },
+                { src: 'images/projects/Elementary/Gallery 3.png', alt: 'Elementary — [caption]' },
+                { src: 'images/projects/Elementary/Gallery 4.png', alt: 'Elementary — [caption]' }
+            ]
+        },
+
         slides: [
-            { type: 'video', src: 'videos/Underwater Shader/Final Scene 3.mp4' },
-            { type: 'image', src: 'images/projects/Underwater Shader/Side View.png',      alt: 'Complete Sideshot' },
-            { type: 'image', src: 'images/projects/Underwater Shader/Caustics Decal.png', alt: 'Caustics Sideshot' },
-            { type: 'image', src: 'images/projects/Underwater Shader/Godrays 2.png',      alt: 'Godrays Sideshot' }
+            { type: 'image', src: 'images/projects/Elementary - Cover.png', alt: 'Elementary' }
+            // Add gameplay shots and clips here — they are shared by all
+            // three write-ups:
+            // { type: 'video', src: 'videos/Elementary/gameplay.mp4' },
+            // { type: 'image', src: 'images/projects/Elementary/Dungeon.png', alt: 'Dungeon' }
         ],
 
         description: `
-            This project sought to represent two different phenomena regarding how light interacts with water.
-            To be specific, it aims to render an <span class="highlight">underwater scene</span> featuring both
-            <span class="highlight-purple">water caustics and "god rays"</span> (beams of light coming from the water's surface).
-            Initially, the methods for rendering the caustics and the god rays were intended to be directly linked.
-            This is because it was believed that rendering one (in this case, the god rays) would necessarily beget the other (the caustics).
-            However, further research indicated that these phenomena are seldom rendered in this way and are usually created with separate methods.
-            Therefore, this project implements god rays with <span class="highlight-orange">ray marching</span> as a shader effect
-            and caustics with 3-dimensional <span class="highlight-orange">Worley noise</span>.
-        `,
+            An ancient power slumbers deep within the mythical Labyrinth. Harness the four elements
+            (<span class="highlight-orange">Fire, Water, Earth, and Air</span>) from "words of power"
+            hidden around the dungeon. Control your limited magical resources and manipulate the
+            environment to explore the depths of this cryptic tomb.
+            Will the answers you seek lead to <span class="highlight-purple">triumph, or despair?</span>
+        `
+    },
 
-        info: [
-            {
-                heading: 'Project Details',
-                items: [
-                    'Team size: 4 developers',
-                    'Duration: 2 months',
-                    'Engine: Unity 6.2',
-                    'Platform: PC',
-                    'My Role: Technical Artist'
-                ]
-            },
-            {
-                heading: 'Goals',
-                items: [
-                    "Create a shader that's capable of showing an underwater scene",
-                    'Implement our own 3D Worley noise to generate caustics',
-                    'Use ray marching in order to render god rays in the water volume',
-                    'Rendering both parts simultaneously in engine',
-                    'Animate both parts simulating a real underwater scene'
-                ]
-            },
-            {
-                heading: 'Constraints',
-                items: [
-                    'Tight 2-month deadline',
-                    'Real-time rendering and animation required for both parts',
-                    'Custom 3D Worley noise generation',
-                    'Custom volumetric rendering for the volume of water'
-                ]
-            }
-        ],
+    // ── Production write-up ──────────────────────────────────────────
+    'elementary-producer': {
+        extends: 'elementary',
+        title: 'Elementary — Production',
 
-        process: [
-            {
-                title: 'Research & Planning',
-                points: [
-                    'Conducted research to existing approaches',
-                    'Comparing methods of rendering god rays via ray tracing vs ray marching',
-                    'Figuring out which formula to use in order to represent light attenuation through water',
-                    'Looking into how to best generate the Worley noise for caustics that is then capable of being animated in real time',
-                    'Planning of how the final scene would look like'
-                ]
-            },
-            {
-                title: 'Methods & Development',
-                points: [
-                    'Setting up the git project',
-                    'Implemented algorithm for generating 3D Worley noise',
-                    'Animating the 3D Worley noise',
-                    'Implemented algorithm for volumetric rendering of the water',
-                    'Animating the volume of water with god rays'
-                ]
-            },
-            {
-                title: 'Polishing & The Scene',
-                points: [
-                    'Building the scene in Unity with 3D objects',
-                    'Created the caustics to be a "Decal" material',
-                    'Finding good colors for both parts',
-                    'Testing out various settings in order to produce the best results'
-                ]
-            }
-        ],
-
-        breakdown: [
-            {
-                title: 'Existing Methods',
-                points: [
-                    'Rendering realistic god rays with a custom volume renderer by <a href="https://open.clemson.edu/cgi/viewcontent.cgi?referer=&httpsredir=1&article=3047&context=all_theses" class="highlight-link" target="_blank" rel="noopener">Gowthaman Ilango</a>',
-                    'Rendering real-time underwater caustics and godrays by <a href="https://graphics.cs.aueb.gr/graphics/docs/papers/GraphiCon09_PapadopoulosPapaioannou.pdf" class="highlight-link" target="_blank" rel="noopener">C. Papadopoulos and G. Papaioannou</a>'
-                ],
-                media: { type: 'image', src: 'images/projects/Underwater Shader/Godrays Theory.png', alt: 'God Rays Algo' }
-            },
-            {
-                title: 'Developing the Solution',
-                points: [
-                    'An algorithm that is capable of <span class="highlight-purple">generating caustics</span> which can be animated over time',
-                    'An algorithm that is capable of rendering a <span class="highlight-purple">volume of water</span> with god rays visible on several regions of the volume',
-                    'Applying both algorithm on an underwater scene in <span class="highlight-orange">real-time</span>'
-                ],
-                media: { type: 'image', src: 'images/projects/Underwater Shader/Caustics Decal.png', alt: 'Caustics Decal' }
-            },
-            {
-                title: 'Evaluation',
-                points: [
-                    'Applying the caustics texture not only on a plane but also on <span class="highlight-orange">objects</span>',
-                    '<span class="highlight-orange">Fine-tuning</span> the god rays algorithm in order to still be able to render in real-time',
-                    'Taking a <span class="highlight-purple">specific angle shot</span> to render the final underwater scene'
-                ],
-                media: { type: 'image', src: 'images/projects/Underwater Shader - Cover.png', alt: 'Polished Shot' }
-            }
-        ],
-
-        stages: [
-            {
-                navLabel: 'Algorithm 1: Caustics',
-                number:   'Algorithm 01',
-                title:    'Caustics Algorithm',
-
-                problem: `
-                    Need some noise generation algorithm that can simulate water caustics that changes seamlessly through time.
-                    The noise would also need to be rendered to a plane to visualize the bottom floor of the sea level.
-                `,
-                solution: `
-                    Implement an algorithm that would generate 3D Worley noise data. Each slice represents one timestep of the animation.
-                    Animating it would then only be traversing the slices on the z-axis.
-                `,
-
-                features: [
-                    {
-                        title: '3D Worley Noise',
-                        points: [
-                            'Using Unity\'s <a href="https://docs.unity3d.com/Manual/urp/urp-introduction.html" class="highlight-link" target="_blank" rel="noopener">Universal Render Pipeline</a> as the base system of the project',
-                            'Created an algorithm that would generate <span class="highlight-purple">3D Worley</span> noise',
-                            'Using <span class="highlight-orange">C#</span> script to compute the values',
-                            'Generate random points three-dimensional space to serve as the centers of the Worley cells',
-                            'Apply nearest-neighbor algorithm to compute noise value at each point in the volume'
-                        ],
-                        media: { type: 'image', src: 'images/projects/Underwater Shader/3D Worley.png', alt: '3D Worley' }
-                    },
-                    {
-                        title: 'Generating on a Plane',
-                        points: [
-                            'Sampling a <span class="highlight-purple">single slice</span> of the Worley field along the <span class="highlight-orange">x-z plane</span>',
-                            'Moving along the <span class="highlight-orange">y-axis</span> for every slice over time',
-                            'First iteration of the caustics shown on the video. Caustics are seen but still black and white in color.'
-                        ],
-                        media: { type: 'video', src: 'videos/Underwater Shader/Worley 3D Early.mp4' }
-                    },
-                    {
-                        title: 'Animating',
-                        points: [
-                            'By slicing the 3D Worley noise on the y-axis over time, it was able to generate seamless animation that resembles caustics',
-                            'Added <a href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-2-rendering-water-caustics" class="highlight-link" target="_blank" rel="noopener">distortion</a> so that portions of the caustics varied according to the simulated high and low tides of the ocean surface',
-                            'The color of each pixel was subsequently determined by <span class="highlight-purple">interpolating among three colors:</span> white, light blue, and deep blue, to achieve the desired caustic effect.'
-                        ],
-                        media: { type: 'image', src: 'images/projects/Underwater Shader/Caustics Theory.png', alt: 'Caustics Algo' }
-                    }
-                ],
-
-                results: {
-                    text: `
-                        This algorithm was capable to simulate <span class="highlight-purple">realistic</span> caustic effects that is done in
-                        <span class="highlight-purple">real-time</span> on a single plane.
-                        The algorithm was also able to show an animation of the caustic that is <span class="highlight">seamless</span>
-                        and can be made to <span class="highlight">loop infinitely</span>.
-                        In its current state, this Worley texture cannot be directly applied to the scene.
-                        The output image would need to be blended with every object's base color texture and then meticulously scaled
-                        to look even and continuous across every object.
-                    `,
-                    media: { type: 'video', src: 'videos/Underwater Shader/Water Caustics Mid.mp4' }
-                }
-            },
-
-            {
-                navLabel: 'Algorithm 2: God Rays',
-                number:   'Algorithm 02',
-                title:    'God Rays',
-
-                problem: `
-                    Need for a way to be able to render a volume of water with varying light intensity.
-                    Some parts of the water would need to be seen as transparent while others are brighter.
-                `,
-                solution: `
-                    Implement a custom shader that utilizes raymarch to simulate god rays in a volume of water.
-                `,
-
-                features: [
-                    {
-                        title: 'HLSL & Shader Graph',
-                        points: [
-                            'Implemented using custom <span class="highlight-purple">HLSL</span> shader code',
-                            'Combine with Unity\'s built-in <a href="https://docs.unity3d.com/Packages/com.unity.shadergraph@17.5/manual/index.html" class="highlight-link" target="_blank" rel="noopener">Shader Graph</a>'
-                        ]
-                    },
-                    {
-                        title: 'Volumetric Rendering',
-                        points: [
-                            'Treating the water as a single <a href="https://www.youtube.com/watch?v=hXYOlXVRRL8" class="highlight-link" target="_blank" rel="noopener">homogenous volume</a>',
-                            'Perform <span class="highlight-purple">raymarch</span> in the volume of water, sampling a <span class="highlight-purple">water density</span>. In our case, uniform water density was assumed.',
-                            'At each step of the primary raymarch, perform a <span class="highlight-orange">secondary raymarch</span> towards the light.',
-                            'On each step of the secondary raymarch, sample a <span class="highlight-orange">3D Simplex noise</span> representing light density within the volume'
-                        ],
-                        media: { type: 'image', src: 'images/projects/Underwater Shader/Godrays Theory.png', alt: 'Godrays Algo' }
-                    },
-                    {
-                        title: "Beer's Law",
-                        points: [
-                            'Using the accumulated light density from the secondary raymarch to compute the <span class="highlight-purple">shadow</span> value',
-                            '<a href="https://www.sciencefacts.net/beer-lambert-law.html" class="highlight-link" target="_blank" rel="noopener">Beer\'s Law</a> is the formula used to calculate <span class="highlight-purple">final light contribution</span> at each point in the volume',
-                            'The accumulated final light values, taken from each step of the primary raymarch, is then used to generate the <span class="highlight-purple">color</span> of each pixel by <span class="highlight">interpolating</span> between shadow color and god ray light color',
-                            'The accumulated water density was then also applied through Beer\'s Law to determine the <span class="highlight-purple">alpha</span> value of each pixel',
-                            'Pass the interpolated color and alpha to the fragment shader'
-                        ],
-                        media: { type: 'image', src: "images/projects/Underwater Shader/Beer's Law.jpg", alt: "Beer's Law" }
-                    }
-                ],
-
-                results: {
-                    text: `
-                        This algorithm is capable to simulate <span class="highlight-purple">realistic</span> god rays that is done in
-                        <span class="highlight-purple">real-time</span>.
-                        Albeit some fine tuning of the parameters are required as the <span class="highlight">shorter</span> the step
-                        <span class="highlight">more computations</span> are needed.
-                        The algorithm also takes into consideration the <span class="highlight-orange">direction</span> of the light source.
-                        The god rays are also seen <span class="highlight-orange">refracted</span> inside the volume water giving a more realistic look.
-                    `,
-                    media: { type: 'video', src: 'videos/Underwater Shader/God Rays.mp4' }
-                }
-            },
-
-            {
-                navLabel: 'Polishing & Optimization',
-                number:   'Bringing it Together',
-                title:    'Polishing & Optimization',
-
-                problem: `
-                    A good underwater scene with several objects on floor level with varying materials and textures.
-                    Caustics should be rendered on top of each object not only on the seafloor plane.
-                    God rays should also run on top of it and caustics as well as the objects can still be seen clearly.
-                `,
-                solution: `
-                    Implement a single scene and fine-tune the variables so that both algorithms can run in real time.
-                    Converted the generated Worley textures to decal material.
-                    Adjusted the volume of water and god rays algorithm parameters.
-                `,
-
-                features: [
-                    {
-                        title: 'Building the Scene',
-                        points: [
-                            'Requires some models and textures of an underwater scene.',
-                            'An underwater shot with <span class="highlight-purple">caustics</span> on the ground and on some objects.',
-                            'A <span class="highlight-purple">volume of water with god rays</span> visible in it'
-                        ]
-                    },
-                    {
-                        title: 'Decal Material',
-                        points: [
-                            '<span class="highlight-orange">Blend</span> the Worley texture with every object\'s base color texture',
-                            'Scale the blended texture to keep it look <span class="highlight-orange">even and continuous</span> across every object',
-                            'Using Unity\'s <a href="https://docs.unity3d.com/6000.3/Documentation/Manual/visual-effects-decals.html" class="highlight-link" target="_blank" rel="noopener">decal</a> system'
-                        ],
-                        media: { type: 'video', src: 'videos/Underwater Shader/Caustics Decal.mp4', controls: true, autoplay: false }
-                    },
-                    {
-                        title: 'Animating God Rays',
-                        points: [
-                            'Similar to the caustics, move over the Simplex 3D noise over time',
-                            'Also changing the direction of the light to simulate light coming from different directions',
-                            'Showing that some parts of the volume of water remain <span class="highlight-orange">transparent</span> while others exhibit <span class="highlight-orange">lighter blue shading</span> representing areas affected by god rays',
-                            'God rays appear to originate from a <span class="highlight-purple">single directional light source</span>. But within the water, the god rays are <span class="highlight-purple">refracted</span> effectively and does not remain parallel'
-                        ],
-                        media: { type: 'image', src: 'images/projects/Underwater Shader/Godrays 2.png', alt: 'God Rays Shot' }
-                    }
-                ],
-
-                results: {
-                    text: `
-                        By building a scene and applying a decal material to our caustics, we were able to render the caustics
-                        <span class="highlight">on top of several objects</span>.
-                        The caustics also didn't break and still look <span class="highlight">seamless when animated over time</span>.
-                        <span class="highlight-purple">Fine-tuning</span> the god rays parameters also allows the scene to still be rendered
-                        particularly well with all components present.
-                        It can be seen quite well on the final render shot that the caustics are moving underneath the volume of water
-                        and on the objects in the scene while on top of them god rays are seemingly visible that are refracted in
-                        different directions but still seemingly originated from one direction.
-                    `
-                }
-            }
-        ],
-
-        finalResults: {
-            text: `
-                As a result, we managed to render an underwater scene with two phenomenas regarding how light interacts with water.
-                Both water caustics and god rays are present and are animated in real time.
-            `,
-            media: { type: 'video', src: 'videos/Underwater Shader/Final Scene 3.mp4', controls: true }
+        // The quote in the overview, and the Role card. One sentence on
+        // what YOU did.
+        role: {
+            title: 'Producer',
+            text:  '[One sentence on what you did — e.g. Ran a [N]-person team from pitch to itch.io launch, owning the schedule, scope and every milestone build.]'
         },
 
-        takeaways: [
-            { lead: 'Procedural Generation:', text: 'Great practice of using several procedural generation algorithms in order to create various noise generation used for both caustics and god rays generation' },
-            { lead: 'Volumetric Rendering:',  text: 'Gained valuable experience in implementing the raymarching method to render a volumetric object with varying colors and transparency' },
-            { lead: 'Shader programming:',    text: 'Gained experience in developing my own shaders in HLSL and applying it inside a game engine to render a combination of results' },
-            { lead: 'Utilizing Engine:',      text: "Capability to develop custom made algorithms and integrating it inside an existing engine then utilizing it's capabilities to deliver an excellent combinations of elements" },
-            { lead: 'Optimization:',          text: 'Developed a deeper understanding of fine tuning parameters such that algorithms would still run in real-time and able to be rendered in the scene seamlessly' }
+        contributions: [
+            { title: 'Scope & Schedule', media: 'images/projects/Elementary/Screenshot 1.png',
+              text: '[One sentence — e.g. Broke the six-month plan into two-week sprints and kept every milestone on time.]' },
+            { title: 'Team Leadership',  media: 'images/projects/Elementary/Gallery 1.png',
+              text: '[One sentence — e.g. Ran stand-ups and playtests for a [N]-person team across four disciplines.]' },
+            { title: 'Build & Release',  media: 'images/projects/Elementary/Gallery 2.png',
+              text: '[One sentence — e.g. Owned the build pipeline and shipped the itch.io release.]' },
+            { title: 'Playtesting',      media: 'images/projects/Elementary/Gallery 3.png',
+              text: '[One sentence — e.g. Organised [N] playtest rounds and turned feedback into prioritised tasks.]' }
+        ],
+        // ── Deep dives — one per contribution, in any of seven formats
+        // These seven are TEMPLATES showing every format with placeholder
+        // text. Keep the ones you want, delete the rest, fill them in.
+        deepDives: [
+
+            // 1 · LIST — text + bullets left, media gallery right
+            //     (more than one media item → thumbnails to switch)
+            {
+                format:  'list',
+                eyebrow: 'Scope & Schedule',
+                title:   '[Section title]',
+                quote:   '[Optional one-line quote — the headline of this section.]',
+                text:    '[A short paragraph on the problem and what you did about it.]',
+                points:  [
+                    '[Point one — a concrete action or result]',
+                    '[Point two]',
+                    '[Point three]'
+                ],
+                media:   [
+                    { src: 'images/projects/Elementary/Screenshot 1.png', alt: '[caption]' },
+                    'videos/Elementary/Reel.mp4',
+                    { src: 'images/projects/Elementary/Gallery 1.png', alt: '[caption]' }
+                ]
+                // autoplay: 10   ← seconds per item (default 10); false = off
+                // flip: true     ← media on the left instead
+            },
+
+            // 2 · PROOF OF CONCEPT — title, key sentence, paragraph,
+            //     then 3–4 captioned images
+            {
+                format: 'proof',
+                title:  '[Prototype title]',
+                lead:   '[The one sentence that sums it up.]',
+                text:   '[A paragraph of context — what you built, why, and what it proved.]',
+                images: [
+                    { src: 'images/projects/Elementary/Gallery 1.png', title: '[Early ideation]' },
+                    { src: 'images/projects/Elementary/Gallery 2.png', title: '[First playable]' },
+                    { src: 'images/projects/Elementary/Gallery 3.png', title: '[Final look]' }
+                ]
+            },
+
+            // 3 · SHOWCASE — few words, big images, three to a row (add as
+            //     many as you like), each with a subtitle and a paragraph
+            {
+                format: 'showcase',
+                title:  '[Showcase title]',
+                lead:   '[One key sentence.]',
+                items:  [
+                    { src: 'images/projects/Elementary/Screenshot 2.png', title: '[Subtitle]', text: '[One or two sentences.]' },
+                    { src: 'images/projects/Elementary/Gallery 3.png',    title: '[Subtitle]', text: '[One or two sentences.]' },
+                    { src: 'images/projects/Elementary/Gallery 4.png',    title: '[Subtitle]', text: '[One or two sentences.]' },
+                    { src: 'images/projects/Elementary/Screenshot 1.png', title: '[Subtitle]', text: '[One or two sentences.]' },
+                    { src: 'images/projects/Elementary/Gallery 1.png',    title: '[Subtitle]', text: '[One or two sentences.]' },
+                    { src: 'images/projects/Elementary/Gallery 2.png',    title: '[Subtitle]', text: '[One or two sentences.]' }
+                ]
+            },
+
+            // 4 · CHALLENGE vs SOLUTION — plan on the left, what was done
+            //     on the right, one to one (as many pairs as you need),
+            //     then a takeaway
+            {
+                format:     'challenge',
+                eyebrow:    '[Production challenge]',
+                title:      '[What we planned vs. what we delivered]',
+                leftTitle:  'What We Planned',
+                rightTitle: 'What We Delivered',
+                pairs: [
+                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
+                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } },
+                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
+                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } },
+                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
+                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } },
+                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
+                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } }
+                ],
+                takeaway: { label: 'Key Takeaway', text: '[The lesson in one sentence.]' }
+            },
+
+            // 5 · SYSTEMS — a list; pointing at one swaps the media
+            {
+                format:  'systems',
+                eyebrow: '[New this build]',
+                title:   '[Systems]',
+                lead:    '[One line — pick one to take a closer look.]',
+                systems: [
+                    { title: '[System one]',   text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Screenshot 1.png' },
+                    { title: '[System two]',   text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Gallery 1.png' },
+                    { title: '[System three]', text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Gallery 2.png' },
+                    { title: '[System four]',  text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Gallery 4.png' }
+                ]
+            },
+
+            // 6 · TIMELINE — steps down the left, images down the right
+            {
+                format:  'timeline',
+                eyebrow: '[The process]',
+                title:   '[Timeline title]',
+                text:    '[A paragraph setting up the journey.]',
+                steps: [
+                    { label: 'Step 1 · [Phase]', title: '[Milestone]', text: '[Short description.]' },
+                    { label: 'Step 2 · [Phase]', title: '[Milestone]', text: '[Short description.]' },
+                    { label: 'Step 3 · [Phase]', title: '[Milestone]', text: '“[A quote, shown in italics]”', quote: true },
+                    { label: 'Step 4 · [Phase]', title: '[Milestone]', text: '[Short description.]' }
+                ],
+                images: [
+                    { src: 'images/projects/Elementary/Screenshot 2.png', caption: '[Caption for this image.]' },
+                    { src: 'images/projects/Elementary/Gallery 2.png',    caption: '[Caption for this image.]' }
+                ],
+                aside: { label: '[Side note]', text: '[Optional box under the images.]',
+                         quote: '“[An optional quote.]”', note: '[A small footnote.]' },
+
+                // Key findings under the timeline — 1, 2 or 3
+                findings: [
+                    { label: '[Alpha finding]', text: '[What playtesting showed.]' },
+                    { label: '[Change]',        text: '[What you changed because of it.]' },
+                    { label: '[Beta result]',   value: '50% → 100%', text: '[What the numbers said after.]' }
+                ]
+            },
+
+            // 7 · FLOW — a horizontal timeline: boxes left to right with an
+            //     arrow from each to the next (any number of steps)
+            {
+                format: 'flow',
+                title:  '[Flow title]',
+                lead:   '[Optional key sentence.]',
+                steps: [
+                    { label: 'Step 0', title: '[Stage]', text: '[One or two sentences.]' },
+                    { label: 'Step 1', title: '[Stage]', text: '[One or two sentences.]' },
+                    { label: 'Step 2', title: '[Stage]', text: '[One or two sentences.]' },
+                    { label: 'Step 3', title: '[Stage]', text: '[One or two sentences.]' },
+                    { label: 'Step 4', title: '[Stage]', text: '[One or two sentences.]' }
+                ]
+            }
+        ],
+
+        // `info` (the old Project Details boxes) is no longer used — goals
+        // and constraints go in `overview`. The placeholder `process` and
+        // `takeaways` were removed with the bottom-section rework.
+    },
+
+    // ── Design write-up ──────────────────────────────────────────────
+    'elementary-designer': {
+        extends: 'elementary',
+        title: 'Elementary — Game Design',
+
+        // The quote in the overview, and the Role card. One sentence on
+        // what YOU did.
+        role: {
+            title: 'Game Designer',
+            text:  '[One sentence — e.g. Designed the four-element spell system and the dungeon puzzles built around it.]'
+        },
+
+        contributions: [
+            { title: 'Spell System',  media: 'images/projects/Elementary/Screenshot 1.png',
+              text: '[One sentence on the four-element spell system.]' },
+            { title: 'Puzzle Design', media: 'images/projects/Elementary/Gallery 1.png',
+              text: '[One sentence on the dungeon puzzles.]' },
+            { title: 'Balancing',     media: 'images/projects/Elementary/Gallery 2.png',
+              text: '[One sentence on resource balance.]' }
         ]
 
-        // No externalLink — the button simply doesn't render.
+        // `info` (the old Project Details boxes) is no longer used — goals
+        // and constraints go in `overview`. The placeholder `process` and
+        // `takeaways` were removed with the bottom-section rework.
+    },
+
+    // ── Audio write-up ───────────────────────────────────────────────
+    'elementary-audio': {
+        extends: 'elementary',
+        title: 'Elementary — Game Audio',
+
+        // The quote in the overview, and the Role card. One sentence on
+        // what YOU did.
+        role: {
+            title: 'Audio Designer',
+            text:  '[One sentence — e.g. Created and implemented every sound in Wwise, from elemental spells to the adaptive dungeon score.]'
+        },
+
+        builtWith: [
+            { name: 'Unity', icon: 'images/tools/Unity.svg' },
+            { name: 'Wwise' }
+        ],
+
+        contributions: [
+            { title: 'Sound Design',   media: 'images/projects/Elementary/Screenshot 1.png',
+              text: '[One sentence on the elemental spell sounds.]' },
+            { title: 'Implementation', media: 'images/projects/Elementary/Gallery 1.png',
+              text: '[One sentence on the Wwise integration and adaptive score.]' }
+        ]
+
+        // `info` (the old Project Details boxes) is no longer used — goals
+        // and constraints go in `overview`. The placeholder `process` and
+        // `takeaways` were removed with the bottom-section rework.
     },
 
 
     // ═════════════════════════════════════════════════════════════════
-    // THE TEMPLATE — copy this, rename the key to match your file name
-    // (pages-projects/my-game.html → 'my-game') and delete what you
-    // don't need. Every key below is optional.
+    // TEMPLATE — every key the detail page understands, with notes.
+    // Copy this entry, rename it, and delete what you don't need: every
+    // section is optional and simply isn't drawn when its key is missing.
     // ═════════════════════════════════════════════════════════════════
     'template': {
-        title:    '[Project Name]',
-        subtitle: '[Role] | [Date Range]',
+        title:    '[Project Name]',              // browser tab
+        subtitle: '[School / Studio] | [Dates]', // used for Timeline if facts.timeline is empty
 
-        // Rename any heading for this project. Defaults:
-        //   details 'Project Details', process 'Process',
-        //   breakdown 'Detailed Breakdown', solutions 'Key Solutions',
-        //   stageResults 'Stage Results', finalResults 'Final Results',
-        //   takeaways 'Takeaways', takeawaysSub 'Project Insights & Learnings'
-        // labels: { details: 'Game Details' },
+        // ── HERO ─────────────────────────────────────────────────────
+        name:       '[Project Name]',            // big title on the reel (defaults to title)
+        titleImage: 'images/projects/[Project]/Title.png',   // optional logo; text if missing
+        tagline:    'Word. <b>Word</b>. Word.',  // ~3 words, <b> the one to stress
+        reel:       'videos/[Project]/Reel.mp4', // or { src, poster }
 
-        // ── SECTION 1 ────────────────────────────────────────────────
-        // Any number of slides, images and videos mixed freely. The first
-        // shows first, dots are generated one per slide, and a single
-        // slide hides the arrows and dots by itself.
-        slides: [
-            { type: 'video', src: 'videos/project-demo.mp4', controls: true },
-            { type: 'image', src: 'images/projects/screenshot1.jpg', alt: 'Screenshot 1' },
-            { type: 'image', src: 'images/projects/screenshot2.jpg', alt: 'Screenshot 2' }
+        // Each becomes a button on the reel and a link in the overview.
+        // store: 'itch' | 'steam' | 'epic' | 'playstation' | 'nintendo' | 'xbox'
+        // Icons: images/stores/<store>.svg (or .png); add icon: '…' to override.
+        stores: [
+            { store: 'itch',  href: 'https://[you].itch.io/[game]' },
+            { store: 'steam', href: 'https://store.steampowered.com/app/[id]' }
         ],
 
-        // Add this if a slide gets cropped badly (default is 'cover'):
-        // slideFit: 'contain',
-
-        description: `
-            [The concept, the story, the mechanics, and what makes this project
-            unique. HTML works here, so <span class="highlight">highlight</span> the
-            terms that matter.]
-        `,
-
-        // Any number of boxes, any number of items in each.
-        info: [
-            { heading: 'Project Details', items: ['Team size: 5 developers', 'Duration: 18 months', 'Engine: Unity 2022', 'Platform: PC', 'My Role: Lead Programmer'] },
-            { heading: 'Goals',           items: ['[Goal 1]', '[Goal 2]', '[Goal 3]'] },
-            { heading: 'Constraints',     items: ['[Constraint 1]', '[Constraint 2]'] }
+        // ── OVERVIEW (key art · text · screenshots) ──────────────────
+        keyArt: 'images/projects/[Project]/Key Art.png',     // not zoomable
+        overview: [
+            '[Paragraph one — what the game is.]',
+            '[Paragraph two — goals, constraints, the result.]'
+        ],
+        role: {
+            title: '[Producer]',                 // label: "My Role · Producer"
+            text:  '[One sentence on what you did.]'
+        },
+        screenshots: [                           // first two are shown
+            { src: 'images/projects/[Project]/Shot 1.png', alt: '[caption]' },
+            { src: 'images/projects/[Project]/Shot 2.png', alt: '[caption]' }
         ],
 
-        // ── SECTION 2 ────────────────────────────────────────────────
-        // 1 to 5 steps. 01, 02, … are added automatically and the columns
-        // resize to fit however many you write. Add `number: 'Phase A'`
-        // to a step to replace its number with your own text.
-        process: [
-            { title: 'Planning & Design',  points: ['Conducted research', 'Created design documents'] },
-            { title: 'Development',        points: ['Implemented core mechanics', 'Optimized performance'] },
-            { title: 'Testing & Launch',   points: ['Alpha testing phase', 'Bug fixing iteration'] }
+        // ── FACTS STRIP ──────────────────────────────────────────────
+        facts: {
+            timeline:   '[Jan – Jun 2026 · 6 months]',
+            team:       '[N developers]',
+            milestones: '[Vertical Slice → Release]'
+            // milestonesLabel: 'Recognition'
+        },
+        builtWith: [
+            { name: 'Unity', icon: 'images/tools/Unity.svg' },
+            { name: 'Jira' }                     // no icon → name only
         ],
 
-        // Independent of `process` — as many or few as you like, and it
-        // doesn't need to match the process steps. Items alternate sides
-        // automatically: 1st image right, 2nd left, 3rd right…
-        // `media` is optional; without it the item spans the full width.
-        breakdown: [
-            {
-                title: 'Initial Prototyping',
-                points: [
-                    'Built a <a href="https://unity.com" class="highlight-link" target="_blank" rel="noopener">Unity prototype</a> in the first 2 weeks',
-                    'Tested the core gameplay loop with a focus group'
-                ],
-                media: { type: 'image', src: 'images/process/prototyping.jpg', alt: 'Prototyping Phase' }
-            },
-            {
-                title: '[Phase Name]',
-                points: ['[Point 1]', '[Point 2]'],
-                media: { type: 'image', src: 'images/process/multiplayer.jpg', alt: '[Phase Name]' }
-            }
-        ],
-
-        // ── SECTION 3 ────────────────────────────────────────────────
-        // Any number of stages. Nav buttons, numbering and the #stage1
-        // anchors are all generated.
-        //
-        // Each stage: title → problem → solution → features (the
-        // step-by-step pointers) → results.
-        stages: [
-            {
-                navLabel: 'Stage 1: Prototyping',   // text on the jump button
-                // number: 'Algorithm 01',          // defaults to 'Stage 01'
-                title:    'Prototyping & Foundation',
-
-                problem:  "[What wasn't working, and why it mattered.]",
-                solution: '[What you did about it.]',
-
-                // Each feature is a titled group of pointers. `media` optional.
-                features: [
-                    {
-                        title: 'Movement System Design',
-                        points: ['Implemented a physics-based character controller', 'Created smooth acceleration curves'],
-                        media: { type: 'image', src: 'images/projects/some-shot.png', alt: 'Movement System' }
-                    },
-                    {
-                        title: 'Input System Architecture',
-                        points: ['Used Unity\'s Input System', 'Created modular input action maps']
-                    }
-                ],
-
-                // Omit `results` for no box; omit its `media` for text only.
-                results: {
-                    text:  '[What this stage achieved, with numbers where you have them.]',
-                    media: { type: 'image', src: 'images/projects/stage1-results.jpg', alt: 'Stage 1 Results' }
-                }
-            }
-        ],
-
-        // ── SECTION 4 — one paragraph, one media ─────────────────────
-        finalResults: {
-            text:  '[What was shipped, demonstrated, or achieved.]',
-            media: { type: 'youtube', id: 'VIDEO_ID' }
+        // ── GALLERY ──────────────────────────────────────────────────
+        // trailer + 4 images, or leave out trailer for 8 images.
+        gallery: {
+            trailer: { youtube: '[VIDEO_ID]' /*, thumb: 'images/…png' */ },
+            images: [
+                'images/projects/[Project]/Gallery 1.png',
+                'images/projects/[Project]/Gallery 2.png',
+                'images/projects/[Project]/Gallery 3.png',
+                'images/projects/[Project]/Gallery 4.png'
+            ]
         },
 
-        // ── SECTION 5 — any number of points ─────────────────────────
-        // Leads alternate blue / orange automatically. Add tone: 'purple'
-        // (or 'orange' / 'blue') to pin one. A plain string also works.
-        takeaways: [
-            { lead: 'Early prototyping paid dividends:', text: '[What you learned and the evidence for it.]' },
-            { lead: 'Scope management was challenging:',  text: "[What you'd do differently.]" }
+        // ── MY CONTRIBUTIONS (2–4) ───────────────────────────────────
+        contributions: [
+            { title: '[Area]', text: '[One sentence.]', media: 'images/…/clip.gif' },
+            { title: '[Area]', text: '[One sentence.]', media: { type: 'video', src: 'videos/…/clip.mp4' } }
         ],
 
-        // ── Bottom button — omit for no button ───────────────────────
-        externalLink: { label: '🎮 Play the Game', href: 'https://example.com/play-game' }
+        // ── DEEP DIVES — any number, any order, formats can repeat ───
+        // Every format takes: eyebrow (small label), title, lead (one key
+        // sentence). Media: a path ('….png', '.gif', '.mp4') or
+        // { src, alt, title, zoom: false }.
+        deepDives: [
+            // 1 · list — text + bullets left, media right (auto-advances)
+            { format: 'list', eyebrow: '[Area]', title: '[Title]',
+              quote: '[Optional headline quote]', text: '[Paragraph]',
+              points: ['[Point]', '[Point]'],
+              media: ['images/…/a.png', 'videos/…/b.mp4'],
+              autoplay: 10 /* seconds; false = off */, flip: false },
+
+            // 2 · proof — paragraph, then 3–4 captioned images
+            { format: 'proof', title: '[Title]', lead: '[Key sentence]', text: '[Paragraph]',
+              images: [{ src: 'images/…/1.png', title: '[Caption]' }] },
+
+            // 3 · showcase — big images, 3 per row, as many as you like
+            { format: 'showcase', title: '[Title]', lead: '[Key sentence]',
+              items: [{ src: 'images/…/1.png', title: '[Subtitle]', text: '[1–2 sentences]' }] },
+
+            // 4 · challenge — plan vs result, one to one, + takeaway
+            { format: 'challenge', title: '[Title]',
+              leftTitle: 'What We Planned', rightTitle: 'What We Delivered',
+              pairs: [{ plan: { title: '[…]', text: '[…]' }, result: { title: '[…]', text: '[…]' } }],
+              takeaway: { label: 'Key Takeaway', text: '[One sentence]' } },
+
+            // 5 · systems — hover a system to swap the media
+            { format: 'systems', title: '[Title]', lead: '[One line]',
+              systems: [{ title: '[System]', text: '[One sentence]', media: 'images/…/1.png' }] },
+
+            // 6 · timeline — steps left, images right, findings below
+            { format: 'timeline', title: '[Title]', text: '[Intro paragraph]',
+              steps: [{ label: 'Step 1 · [Phase]', title: '[Milestone]', text: '[…]', quote: false }],
+              images: [{ src: 'images/…/1.png', caption: '[Caption]' }],
+              aside: { label: '[Side note]', text: '[…]', quote: '[…]', note: '[…]' },
+              findings: [{ label: '[Result]', value: '50% → 100%', text: '[…]' }] },
+
+            // 7 · flow — horizontal steps joined by arrows
+            { format: 'flow', title: '[Title]', lead: '[Key sentence]',
+              steps: [{ label: 'Step 0', title: '[Stage]', text: '[1–2 sentences]' }] }
+        ]
+
+        // Rename any heading with labels: { overview: '…', contributions: '…',
+        //   factTimeline, factTeam, factMilestones, builtWith, myRole, availableOn }
     }
 };
