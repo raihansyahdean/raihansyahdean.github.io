@@ -151,14 +151,10 @@ const PROJECT_PAGES = {
         subtitle: 'University of Southern California | January 2026 - June 2026',
 
         // ── Hero ─────────────────────────────────────────────────────
-        // name:       the big title on the reel (defaults to `title`)
         // titleImage: a logo to show instead — if the file is missing,
         //             the name is shown as text, so this is safe to leave
-        // tagline:    about three words; wrap the one to stress in <b></b>
-        // reel:       full-width video behind the title
         name:       'Elementary',
-        titleImage: 'images/projects/Elementary/Title.png',
-        tagline:    'Explore. <b>Harness</b>. Survive.',
+        tagline:    'Harness elements and <b>discover</b>',
         reel:       'videos/Elementary/Reel.mp4',
 
         // Only list the stores the game is actually on — each becomes a
@@ -173,36 +169,41 @@ const PROJECT_PAGES = {
         // and its card isn't drawn. Values may contain HTML.
         facts: {
             timeline:   'Jan – Jun 2026 · 6 months',
-            team:       '[N] developers',
-            milestones: '[e.g. Vertical Slice → Released on itch.io]'
+            team:       '3 developers',
+            milestones: 'Ideation → Vertical Slice → Release'
             // milestonesLabel: 'Recognition'   ← rename the card if it's an award
         },
 
         // Icons are optional — a tool with no icon shows its name only.
         builtWith: [
             { name: 'Unity', icon: 'images/tools/Unity.svg' },
-            { name: 'Git',   icon: 'images/tools/Git.svg' }
+            { name: 'Perforce',   icon: 'images/tools/Perforce.png' },
+            { name: 'Maya',   icon: 'images/tools/maya.svg' },
+            { name: 'Wwise',   icon: 'images/tools/wwise.png' }
         ],
 
         // ── Overview (three columns) ─────────────────────────────────
         // keyArt:      left column; its top rises into the reel. Not zoomable.
         // overview:    middle column, one string per paragraph (two is ideal)
         // screenshots: right column, stacked. Click to view large.
-        keyArt: 'images/projects/Elementary - Cover.png',
+        keyArt: 'images/projects/Elementary/Mage and Charges.png',
 
         overview: [
-            `An ancient power slumbers deep within the mythical Labyrinth. Harness the four elements
-             (<span class="highlight-orange">Fire, Water, Earth, and Air</span>) from "words of power"
-             hidden around the dungeon, and manipulate the environment to explore the depths of this cryptic tomb.`,
-            `[Second paragraph — the hook for a recruiter: team size, what shipped, one standout
-             result. e.g. Built by a <span class="highlight">[N]-person student team</span> over six months
-             and released on itch.io.]`
+            `<span class="highlight-orange">Elementary</span> is a <span class="highlight-purple">discovery</span> centric 
+            puzzle game built around environment manipulation using elemental magic. 
+            Exploring, combining elemental interactions, and accumulating knowledge through multiple attempts 
+            are the main affordances for the player.`,
+             
+            `An ancient power slumbers deep within the mythical Labyrinth. 
+            Harness the four elements: Fire, Water, Earth, and Air, from <span class="highlight-orange">words of power</span> 
+            hidden around the dungeon to explore the depths of this cryptic tomb. 
+            Will the answers you seek lead to triumph, or despair?`
         ],
 
         // Only the first two are shown — the rest belong in the gallery
         screenshots: [
-            { src: 'images/projects/Elementary/Screenshot 1.png', alt: 'Elementary — [caption]' },
-            { src: 'images/projects/Elementary/Screenshot 2.png', alt: 'Elementary — [caption]' }
+            { src: 'images/projects/Elementary/Entrance Hallway.png', alt: 'Entrance Hallway' },
+            { src: 'images/projects/Elementary/Infinite Air.png', alt: 'Infinite Air' }
         ],
 
         // ── Gallery (the coloured band under the overview) ───────────
@@ -210,152 +211,48 @@ const PROJECT_PAGES = {
         // youtube: the ID from the video link — youtube.com/watch?v=THIS_PART
         // thumb:   optional; leave it out to use YouTube's own thumbnail
         gallery: {
-            trailer: { youtube: 'YOUTUBE_ID', thumb: 'images/projects/Elementary/Trailer Thumb.png' },
+            trailer: { youtube: '-FsXnNm7X7k'},
             images: [
-                { src: 'images/projects/Elementary/Gallery 1.png', alt: 'Elementary — [caption]' },
-                { src: 'images/projects/Elementary/Gallery 2.png', alt: 'Elementary — [caption]' },
-                { src: 'images/projects/Elementary/Gallery 3.png', alt: 'Elementary — [caption]' },
-                { src: 'images/projects/Elementary/Gallery 4.png', alt: 'Elementary — [caption]' }
+                { src: 'images/projects/Elementary/Infinite Earth.png', alt: 'Infinite Earth' },
+                { src: 'images/projects/Elementary/Grand Staircase.png', alt: 'Grand Staircase' },
+                { src: 'images/projects/Elementary/Codex Entry.png', alt: 'Codex Entry' },
+                { src: 'images/projects/Elementary/Grand Room.png', alt: 'Grand Room' }
             ]
         },
-
-        slides: [
-            { type: 'image', src: 'images/projects/Elementary - Cover.png', alt: 'Elementary' }
-            // Add gameplay shots and clips here — they are shared by all
-            // three write-ups:
-            // { type: 'video', src: 'videos/Elementary/gameplay.mp4' },
-            // { type: 'image', src: 'images/projects/Elementary/Dungeon.png', alt: 'Dungeon' }
-        ],
-
-        description: `
-            An ancient power slumbers deep within the mythical Labyrinth. Harness the four elements
-            (<span class="highlight-orange">Fire, Water, Earth, and Air</span>) from "words of power"
-            hidden around the dungeon. Control your limited magical resources and manipulate the
-            environment to explore the depths of this cryptic tomb.
-            Will the answers you seek lead to <span class="highlight-purple">triumph, or despair?</span>
-        `
     },
 
     // ── Production write-up ──────────────────────────────────────────
     'elementary-producer': {
         extends: 'elementary',
-        title: 'Elementary — Production',
+        // title: 'Elementary — Production',
 
         // The quote in the overview, and the Role card. One sentence on
         // what YOU did.
         role: {
-            title: 'Producer',
+            title: 'Producer & Creative Director',
             text:  '[One sentence on what you did — e.g. Ran a [N]-person team from pitch to itch.io launch, owning the schedule, scope and every milestone build.]'
         },
 
         contributions: [
-            { title: 'Scope & Schedule', media: 'images/projects/Elementary/Screenshot 1.png',
-              text: '[One sentence — e.g. Broke the six-month plan into two-week sprints and kept every milestone on time.]' },
-            { title: 'Team Leadership',  media: 'images/projects/Elementary/Gallery 1.png',
-              text: '[One sentence — e.g. Ran stand-ups and playtests for a [N]-person team across four disciplines.]' },
-            { title: 'Build & Release',  media: 'images/projects/Elementary/Gallery 2.png',
-              text: '[One sentence — e.g. Owned the build pipeline and shipped the itch.io release.]' },
-            { title: 'Playtesting',      media: 'images/projects/Elementary/Gallery 3.png',
-              text: '[One sentence — e.g. Organised [N] playtest rounds and turned feedback into prioritised tasks.]' }
+            { title: 'Full Production Cycle', media: 'images/projects/Elementary/Pedestal Room.png',
+              text: 'Produced an entire game starting from ideation phase, pre-production, production, and post production process and released an hour-long game' },
+            { title: 'Agile Development',  media: 'images/projects/Elementary/Infinite Water.png',
+              text: 'Managed burn-down charts, prioritized tasks, and ran stand-ups using the scrum framework for each sprint throughout production' },
+            { title: 'Scope Management',  media: 'images/projects/Elementary/Grand Door.png',
+              text: 'Using concentric development and playtesting insights to prioritize important features and reduce unnecessary level of complexity'},
+            { title: 'Project Milestones',      media: 'images/projects/Elementary/Infinite Fire.png',
+              text: 'Successfully delivered vertical slice, alpha, beta, and release candidate builds on time' }
         ],
+        
         // ── Deep dives — one per contribution, in any of seven formats
         // These seven are TEMPLATES showing every format with placeholder
         // text. Keep the ones you want, delete the rest, fill them in.
         deepDives: [
-
-            // 1 · LIST — text + bullets left, media gallery right
-            //     (more than one media item → thumbnails to switch)
-            {
-                format:  'list',
-                eyebrow: 'Scope & Schedule',
-                title:   '[Section title]',
-                quote:   '[Optional one-line quote — the headline of this section.]',
-                text:    '[A short paragraph on the problem and what you did about it.]',
-                points:  [
-                    '[Point one — a concrete action or result]',
-                    '[Point two]',
-                    '[Point three]'
-                ],
-                media:   [
-                    { src: 'images/projects/Elementary/Screenshot 1.png', alt: '[caption]' },
-                    'videos/Elementary/Reel.mp4',
-                    { src: 'images/projects/Elementary/Gallery 1.png', alt: '[caption]' }
-                ]
-                // autoplay: 10   ← seconds per item (default 10); false = off
-                // flip: true     ← media on the left instead
-            },
-
-            // 2 · PROOF OF CONCEPT — title, key sentence, paragraph,
-            //     then 3–4 captioned images
-            {
-                format: 'proof',
-                title:  '[Prototype title]',
-                lead:   '[The one sentence that sums it up.]',
-                text:   '[A paragraph of context — what you built, why, and what it proved.]',
-                images: [
-                    { src: 'images/projects/Elementary/Gallery 1.png', title: '[Early ideation]' },
-                    { src: 'images/projects/Elementary/Gallery 2.png', title: '[First playable]' },
-                    { src: 'images/projects/Elementary/Gallery 3.png', title: '[Final look]' }
-                ]
-            },
-
-            // 3 · SHOWCASE — few words, big images, three to a row (add as
-            //     many as you like), each with a subtitle and a paragraph
-            {
-                format: 'showcase',
-                title:  '[Showcase title]',
-                lead:   '[One key sentence.]',
-                items:  [
-                    { src: 'images/projects/Elementary/Screenshot 2.png', title: '[Subtitle]', text: '[One or two sentences.]' },
-                    { src: 'images/projects/Elementary/Gallery 3.png',    title: '[Subtitle]', text: '[One or two sentences.]' },
-                    { src: 'images/projects/Elementary/Gallery 4.png',    title: '[Subtitle]', text: '[One or two sentences.]' },
-                    { src: 'images/projects/Elementary/Screenshot 1.png', title: '[Subtitle]', text: '[One or two sentences.]' },
-                    { src: 'images/projects/Elementary/Gallery 1.png',    title: '[Subtitle]', text: '[One or two sentences.]' },
-                    { src: 'images/projects/Elementary/Gallery 2.png',    title: '[Subtitle]', text: '[One or two sentences.]' }
-                ]
-            },
-
-            // 4 · CHALLENGE vs SOLUTION — plan on the left, what was done
-            //     on the right, one to one (as many pairs as you need),
-            //     then a takeaway
-            {
-                format:     'challenge',
-                eyebrow:    '[Production challenge]',
-                title:      '[What we planned vs. what we delivered]',
-                leftTitle:  'What We Planned',
-                rightTitle: 'What We Delivered',
-                pairs: [
-                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
-                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } },
-                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
-                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } },
-                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
-                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } },
-                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
-                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } }
-                ],
-                takeaway: { label: 'Key Takeaway', text: '[The lesson in one sentence.]' }
-            },
-
-            // 5 · SYSTEMS — a list; pointing at one swaps the media
-            {
-                format:  'systems',
-                eyebrow: '[New this build]',
-                title:   '[Systems]',
-                lead:    '[One line — pick one to take a closer look.]',
-                systems: [
-                    { title: '[System one]',   text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Screenshot 1.png' },
-                    { title: '[System two]',   text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Gallery 1.png' },
-                    { title: '[System three]', text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Gallery 2.png' },
-                    { title: '[System four]',  text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Gallery 4.png' }
-                ]
-            },
-
             // 6 · TIMELINE — steps down the left, images down the right
             {
                 format:  'timeline',
-                eyebrow: '[The process]',
-                title:   '[Timeline title]',
+                eyebrow: 'Full Production Cycle',
+                title:   'Project Milestones',
                 text:    '[A paragraph setting up the journey.]',
                 steps: [
                     { label: 'Step 1 · [Phase]', title: '[Milestone]', text: '[Short description.]' },
@@ -378,25 +275,95 @@ const PROJECT_PAGES = {
                 ]
             },
 
-            // 7 · FLOW — a horizontal timeline: boxes left to right with an
-            //     arrow from each to the next (any number of steps)
+            // 2 · PROOF OF CONCEPT — title, key sentence, paragraph,
+            //     then 3–4 captioned images
             {
-                format: 'flow',
-                title:  '[Flow title]',
-                lead:   '[Optional key sentence.]',
-                steps: [
-                    { label: 'Step 0', title: '[Stage]', text: '[One or two sentences.]' },
-                    { label: 'Step 1', title: '[Stage]', text: '[One or two sentences.]' },
-                    { label: 'Step 2', title: '[Stage]', text: '[One or two sentences.]' },
-                    { label: 'Step 3', title: '[Stage]', text: '[One or two sentences.]' },
-                    { label: 'Step 4', title: '[Stage]', text: '[One or two sentences.]' }
+                format: 'proof',
+                title:  'Progress of Milestones',
+                lead:   '[The one sentence that sums it up.]',
+                text:   '[A paragraph of context — what you built, why, and what it proved.]',
+                images: [
+                    { src: 'images/projects/Elementary/Gallery 1.png', title: '[Early ideation]' },
+                    { src: 'images/projects/Elementary/Gallery 2.png', title: '[First playable]' },
+                    { src: 'images/projects/Elementary/Gallery 3.png', title: '[Final look]' }
+                ]
+            },
+
+            // 1 · LIST — text + bullets left, media gallery right
+            //     (more than one media item → thumbnails to switch)
+            {
+                format:  'list',
+                eyebrow: 'Scope Management',
+                title:   'How I cut down scope',
+                quote:   '[Optional one-line quote — the headline of this section.]',
+                text:    '[A short paragraph on the problem and what you did about it.]',
+                points:  [
+                    '[Point one — a concrete action or result]',
+                    '[Point two]',
+                    '[Point three]'
+                ],
+                media:   [
+                    { src: 'images/projects/Elementary/Screenshot 1.png', alt: '[caption]' },
+                    'videos/Elementary/Reel.mp4',
+                    { src: 'images/projects/Elementary/Gallery 1.png', alt: '[caption]' }
+                ]
+                // autoplay: 10   ← seconds per item (default 10); false = off
+                // flip: true     ← media on the left instead
+            },
+
+            // 5 · SYSTEMS — a list; pointing at one swaps the media
+            {
+                format:  'systems',
+                eyebrow: '[New this build]',
+                title:   '[Systems]',
+                lead:    '[One line — pick one to take a closer look.]',
+                systems: [
+                    { title: '[System one]',   text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Screenshot 1.png' },
+                    { title: '[System two]',   text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Gallery 1.png' },
+                    { title: '[System three]', text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Gallery 2.png' },
+                    { title: '[System four]',  text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Gallery 4.png' }
+                ]
+            },
+
+            // 4 · CHALLENGE vs SOLUTION — plan on the left, what was done
+            //     on the right, one to one (as many pairs as you need),
+            //     then a takeaway
+            {
+                format:     'challenge',
+                eyebrow:    'Production challenge',
+                title:      'Planned VS Delivered',
+                leftTitle:  'What We Planned',
+                rightTitle: 'What We Delivered',
+                pairs: [
+                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
+                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } },
+                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
+                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } },
+                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
+                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } },
+                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
+                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } }
+                ],
+                takeaway: { label: 'Key Takeaway', text: '[The lesson in one sentence.]' }
+            },
+
+            // 3 · SHOWCASE — few words, big images, three to a row (add as
+            //     many as you like), each with a subtitle and a paragraph
+            // 5 · SYSTEMS — a list; pointing at one swaps the media
+            {
+                format: 'showcase',
+                title:  'Fragmented Storytelling',
+                lead:   'As discovery is the core gameplay, leaving environmental context clues is the core design pillar applied throughout multiple gameplay elements.',
+                items:  [
+                    { src: 'images/projects/Elementary/Screenshot 2.png', title: '[Subtitle]', text: '[One or two sentences.]' },
+                    { src: 'images/projects/Elementary/Gallery 3.png',    title: '[Subtitle]', text: '[One or two sentences.]' },
+                    { src: 'images/projects/Elementary/Gallery 4.png',    title: '[Subtitle]', text: '[One or two sentences.]' },
+                    { src: 'images/projects/Elementary/Screenshot 1.png', title: '[Subtitle]', text: '[One or two sentences.]' },
+                    { src: 'images/projects/Elementary/Gallery 1.png',    title: '[Subtitle]', text: '[One or two sentences.]' },
+                    { src: 'images/projects/Elementary/Gallery 2.png',    title: '[Subtitle]', text: '[One or two sentences.]' }
                 ]
             }
-        ],
-
-        // `info` (the old Project Details boxes) is no longer used — goals
-        // and constraints go in `overview`. The placeholder `process` and
-        // `takeaways` were removed with the bottom-section rework.
+        ]
     },
 
     // ── Design write-up ──────────────────────────────────────────────
@@ -425,7 +392,7 @@ const PROJECT_PAGES = {
         // `takeaways` were removed with the bottom-section rework.
     },
 
-    // ── Audio write-up ───────────────────────────────────────────────
+    // ── TODO: Audio write-up ───────────────────────────────────────────────
     'elementary-audio': {
         extends: 'elementary',
         title: 'Elementary — Game Audio',
