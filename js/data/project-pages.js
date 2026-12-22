@@ -270,7 +270,7 @@ const PROJECT_PAGES = {
                 findings: [
                     { label: 'Playtest Finding', text: 'More levels does not really add much to the experience as multiple runs and retries already established the full player experience.' },
                     { label: 'Cutting Down',        text: 'Removed the previously plan "depths" level that was meant to be harder levels.' },
-                    { label: 'Alpha Result',   value: '50% → 100%', text: 'All levels was built by Alpha milestone without diminishing any gameplay affordances.' }
+                    { label: 'Alpha Result',   value: '50% → 100%', text: 'All levels were built by the Alpha milestone without diminishing any gameplay affordances.' }
                 ]
             },
 
@@ -280,7 +280,7 @@ const PROJECT_PAGES = {
                 format: 'proof',
                 title:  'Progress of Milestones',
                 lead:   'The progression of the core environment interaction system.',
-                text:   'Elementary revolves around players figuring out <span class="highlight-orange">what element</span> can be interacted with what <span class="highlight-purple">part of the environment.</span> This is a two step process for players to understand naturally what the object is and also understanding that it can be interacted with a specific element. It is especially important that objects are designed so that <span class="highlight">NOT ALL</span> elements should interact with every object and vice versa.',
+                text:   'Elementary revolves around players figuring out <span class="highlight-orange">what element</span> can be used to interact with what <span class="highlight-purple">part of the environment.</span> This was a two step process designed for players to naturally understand what the object is and what interaction it has with specific elements. It was especially important that objects were designed such that <span class="highlight">ALL elements CANNOT</span> interact with it and vice versa.',
                 images: [
                     { src: 'videos/Elementary/Prototype - Environment Interaction.mp4', title: 'Early ideation prototype' },
                     { src: 'videos/Elementary/Alpha - Mechanics Complete.mp4', title: 'Alpha build casting' },
@@ -295,7 +295,7 @@ const PROJECT_PAGES = {
                 eyebrow: 'Scope Management',
                 title:   'How I cut down scope',
                 quote:   'Less content is sometimes more!',
-                text:    'Around the production time nearing Alpha, I found that creating the four "harder" depths levels are <span class="highlight-orange">not in our scope</span>. However, <span class="highlight">according to playtests</span>, players are already understanding the intended design to the point that <span class="highlight-purple">our existing levels are enough</span> to deliver the full game experience. Thus, I proposed and decided that we should just focus on finishing the designed levels and fully fill the content.',
+                text:    'During the production time preceding Alpha, I found that creating the four harder "depths" levels was <span class="highlight-orange">not in our scope</span>. <span class="highlight">According to playtests</span>, players felt that our existing levels had already delivered the <span class="highlight-purple">full experience</span> of our intended design. Thus, I proposed and decided that we should focus on finishing the designed levels and fully flush out the content.',
                 points:  [
                     'Undesigned levels needed for Alpha milestone to be sequence complete',
                     'Playtest data hint at harder levels will not add to the game experience as a whole',
@@ -320,15 +320,15 @@ const PROJECT_PAGES = {
                 systems: [
                     { 
                         title: 'Interactive Environment',   
-                        text: 'As the main system is built on manipulating environments with your elemental magic, interactions should be impacting not only the object but also impacts other environments.', 
+                        text: "Elementary's main system was built upon manipulating environments with elemental magic. Thus, interactions should be impacting not only the object but also surrounding enviroments.", 
                         media: 'videos/Elementary/Polish - Casting.mp4' },
                     { 
                         title: 'Affordances of Harnessing',   
-                        text: 'Harnessing elements is a secondary system that is core to the gameplay. Instead of just harnessing one element at a time, a system was created that enables options to what element the player can harness and also multiple elements harnessed from one word.', 
+                        text: 'Elemental harnessing is a secondary system core to gameplay. But instead of harnessing just one element at a time, a system was built to enable multiple elements to be extracted from one word. Another system that was build allows the player to choose to harness different elements from two different words in one passage of text giving the player more options to play around with.', 
                         media: 'images/projects/Elementary/Multi Element Text.png' },
                     { 
                         title: 'Diegetic Inventory', 
-                        text: 'As a first person game, to push the immersiveness as a mage further, diegetic inventory was added for the elemental charges instead of a HUD UI.', 
+                        text: 'As a first person game, the diegetic inventory representing elemental charges was implemented instead of generic HUD UI to improve player immersion.', 
                         media: 'images/projects/Elementary/Infinite Earth.png' },
                     { 
                         title: 'Diegetic Codex Entry',  
@@ -367,8 +367,8 @@ const PROJECT_PAGES = {
                 title:  'Fragmented Storytelling',
                 lead:   'As discovery is the core gameplay, leaving environmental context clues is the core design pillar applied throughout multiple gameplay elements.',
                 items:  [
-                    { src: 'videos/Elementary/Showcase - Earth.mp4', title: 'Inacessible Zones', text: 'Level layouts that gives visual hints of what can the player aim to reach. These areas are hidden behind interactions that the player has to discover.' },
-                    { src: 'videos/Elementary/Showcase - Air Text.mp4',    title: 'Environmental Symbols', text: 'Using the same symbols as visual cues that stands out for the player on different objects to indicate how these objects can interact with one another.' },
+                    { src: 'videos/Elementary/Showcase - Earth.mp4', title: 'Inacessible Zones', text: "Level layouts that slightly hint the player towards it's goal. These areas are hidden behind unique puzzles the player has to solve." },
+                    { src: 'videos/Elementary/Showcase - Air Text.mp4',    title: 'Environmental Symbols', text: 'Using the same symbols placed on different objects which offers the player an understanding of how these objects can interact with each other.' },
                     { src: 'videos/Elementary/Showcase - Water.mp4',    title: 'Knowledge Accumulation', text: 'Puzzles built on the discovery aspect that encourages player to rewind and try different solutions. Levels are built with different ways to solve it in mind.' }
                 ]
             }
@@ -438,15 +438,15 @@ const PROJECT_PAGES = {
                 systems: [
                     { 
                         title: 'Interactive Environment',   
-                        text: 'As the main system is built on manipulating environments with your elemental magic, interactions should be impacting not only the object but also impacts other environments.', 
+                        text: "Elementary's main system was built upon manipulating environments with elemental magic. Thus, interactions should be impacting not only the object but also surrounding enviroments.", 
                         media: 'videos/Elementary/Polish - Casting.mp4' },
                     { 
                         title: 'Affordances of Harnessing',   
-                        text: 'Harnessing elements is a secondary system that is core to the gameplay. Instead of just harnessing one element at a time, a system was created that enables options to what element the player can harness and also multiple elements harnessed from one word.', 
+                        text: 'Elemental harnessing is a secondary system core to gameplay. But instead of harnessing just one element at a time, a system was built to enable multiple elements to be extracted from one word. Another system that was build allows the player to choose to harness different elements from two different words in one passage of text giving the player more options to play around with.', 
                         media: 'images/projects/Elementary/Multi Element Text.png' },
                     { 
                         title: 'Diegetic Inventory', 
-                        text: 'As a first person game, to push the immersiveness as a mage further, diegetic inventory was added for the elemental charges instead of a HUD UI.', 
+                        text: 'As a first person game, the diegetic inventory representing elemental charges was implemented instead of generic HUD UI to improve player immersion.', 
                         media: 'images/projects/Elementary/Infinite Earth.png' },
                     { 
                         title: 'Diegetic Codex Entry',  
@@ -463,8 +463,8 @@ const PROJECT_PAGES = {
                 title:  'Fragmented Storytelling',
                 lead:   'As discovery is the core gameplay, leaving environmental context clues is the core design pillar applied throughout multiple gameplay elements.',
                 items:  [
-                    { src: 'videos/Elementary/Showcase - Earth.mp4', title: 'Inacessible Zones', text: 'Level layouts that gives visual hints of what can the player aim to reach. These areas are hidden behind interactions that the player has to discover.' },
-                    { src: 'videos/Elementary/Showcase - Air Text.mp4',    title: 'Environmental Symbols', text: 'Using the same symbols as visual cues that stands out for the player on different objects to indicate how these objects can interact with one another.' },
+                    { src: 'videos/Elementary/Showcase - Earth.mp4', title: 'Inacessible Zones', text: "Level layouts that slightly hint the player towards it's goal. These areas are hidden behind unique puzzles the player has to solve." },
+                    { src: 'videos/Elementary/Showcase - Air Text.mp4',    title: 'Environmental Symbols', text: 'Using the same symbols placed on different objects which offers the player an understanding of how these objects can interact with each other.' },
                     { src: 'videos/Elementary/Showcase - Water.mp4',    title: 'Knowledge Accumulation', text: 'Puzzles built on the discovery aspect that encourages player to rewind and try different solutions. Levels are built with different ways to solve it in mind.' }
                 ]
             },
@@ -476,7 +476,7 @@ const PROJECT_PAGES = {
                 eyebrow: 'How I Emphasized and Reward Players Experimentation',
                 title:   'Designing Discovery',
                 quote:   'Less handholding gives more!',
-                text:    'Around the production time nearing Alpha, I found through playtests that players often does not see the immediate goal of <span class="highlight-orange">where to go or what to do</span> in the levels. They also often do not know <span class="highlight-purple">when to rewind</span>. Thus, I adjusted the levels so that <span class="highlight">more visual guidance</span> are given hinting them of <span class="highlight">a goal</span> that players should try and reach. This pushes the game so much more to the point that the harder "depths" levels are <span class="highlight-orange">no longer crucial</span> to push the experience.',
+                text:    'Around the production time nearing Alpha, I found through playtests that players often do not see the immediate goal of <span class="highlight-orange">where to go or what to do</span> in the levels. They also often do not know <span class="highlight-purple">when to rewind</span>. Thus, I adjusted the levels so that <span class="highlight">more visual guidance</span> is given leading players towards <span class="highlight">a goal</span> they should try and reach. This pushes the game so much more to the point that the harder "depths" levels are <span class="highlight-orange">no longer crucial</span> to push the experience.',
                 points:  [
                     'Undesigned levels needed for Alpha milestone to be sequence complete',
                     'Playtest data hint at harder levels will not add to the game experience as a whole',
