@@ -160,7 +160,8 @@ const PROJECT_LIBRARY = {
         page: '',
         badges: ['Unity 3D', 'Adventure', 'Roguelike', 'Windows PC'],
         media: { type: 'video', src: 'videos/Elementary/Polish - Casting.mp4', controls: true },
-        desc: "As a mage who can manipulate the environment in various ways by harnessing the four elemental powers, explore an abandoned temple in order to discover it's deepest and darkest secrets."
+        desc: "As a mage who can manipulate the environment in various ways by harnessing the four elemental powers, explore an abandoned temple in order to discover it's deepest and darkest secrets.",
+        // detail: 'pages-projects/elementary-producer.html'
     },
 
     ikSkinning: {
@@ -321,7 +322,7 @@ const PORTFOLIOS = {
 
         projectsSubtitle: 'My Best Production Work',
         projects: [
-            'elementary',
+            { id: 'elementary', detail: 'pages-projects/elementary-producer.html' },
             'reminiscence'
         ],
 

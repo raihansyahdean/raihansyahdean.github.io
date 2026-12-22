@@ -9,8 +9,10 @@
 // turns from grey to blue and links to the page automatically.
 var AVAILABLE_PROJECT_PAGES = [
     'pages-projects/template.html',
-    'pages-projects/underwater-shader.html'
-    // 'pages-projects/elementary.html',
+    'pages-projects/underwater-shader.html',
+    'pages-projects/elementary-producer.html',
+    // 'pages-projects/elementary-designer.html',
+    // 'pages-projects/elementary-audio.html',
     // 'pages-projects/pulse-pole.html',
     // 'pages-projects/rube-goldberg.html',
     // 'pages-projects/light-grows.html',
@@ -27,7 +29,11 @@ function isProjectPageAvailable(path) {
 
 function setupDetailButtons() {
     document.querySelectorAll('.view-details[data-project]').forEach(function (btn) {
-        var path = btn.dataset.project;
+        // A card can list one page per role (data-project-designer="…", etc.);
+        // it opens the one matching the portfolio the visitor came from.
+        var role = (window.PORTFOLIO_CONTEXT || {}).projectRole || '';
+        var roleKey = 'project' + role.charAt(0).toUpperCase() + role.slice(1);
+        var path = (role && btn.dataset[roleKey]) || btn.dataset.project;
         var available = isProjectPageAvailable(path);
 
         btn.classList.toggle('unavailable', !available);
