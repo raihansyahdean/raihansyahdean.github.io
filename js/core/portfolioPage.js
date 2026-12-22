@@ -117,31 +117,52 @@
         '</div>';
     }
 
-
-
-    function mediaBlock(m) {
-        if (!m) return '<div class="featured-image"></div>';
-        if (m.type === 'youtube') return '<div class="featured-image featured-image--video"><iframe src="https://www.youtube.com/embed/' + esc(m.id) + '" allowfullscreen></iframe></div>';
-        if (m.type === 'video') return '<div class="featured-image"><video autoplay loop muted playsinline' + (m.controls?' controls':'') + '><source src="' + url(m.src) + '" type="video/mp4"></video></div>';
-        return '<div class="featured-image"><img src="' + url(m.src) + '" alt="' + esc(m.alt || '') + '"></div>';
+    // ── Featured project cards ───────────────────────────────────────
+    // At rest: just the media playing, with the title and studio at the
+    // bottom. Hover (or keyboard focus): a frosted panel rises over the
+    // lower part with the tags, the description and "View Project".
+    //
+    // Fields come from PROJECT_LIBRARY (a portfolio can override any of
+    // them per card):  title, studio, badges, desc, media, clip, detail
+    //   media  the still image (or a video) that fills the card
+    //   clip   optional looping .mp4 played over it; the image becomes
+    //          its poster, so something shows while it loads
+    function cardMedia(p) {
+        var m = p.media || {};
+        var still = m.type === 'image' ? url(m.src) : '';
+        var clip = p.clip || (m.type === 'video' ? m.src : '');
+        if (clip) {
+            return '<video class="pcard-bg" autoplay loop muted playsinline preload="metadata"' +
+                   (still ? ' poster="' + still + '"' : '') + ' src="' + url(clip) + '"></video>';
+        }
+        if (still) return '<img class="pcard-bg" src="' + still + '" alt="' + esc(m.alt || p.title) + '" loading="lazy">';
+        return '<div class="pcard-bg"></div>';
     }
 
     function projectCard(entry) {
         var ref = (typeof entry === 'string') ? { id: entry } : (entry || {});
         var base = PROJECT_LIBRARY[ref.id];
         if (!base) { console.warn('[portfolio] No project named "' + ref.id + '"'); return ''; }
-        var p = { title: ref.title||base.title, badges: ref.badges||base.badges||[],
-                  media: ref.media||base.media, desc: ref.desc||base.desc,
-                  detail: ref.detail!==undefined?ref.detail:base.detail };
-        var badges = p.badges.map(function(b){ return '<span class="featured-badge">'+esc(b)+'</span>'; }).join('');
-        var inner = mediaBlock(p.media) + '<div class="featured-content">' +
-            '<h3 class="featured-title">' + esc(p.title) + '</h3>' +
-            '<div class="featured-meta">' + badges + '</div>' +
-            '<p class="featured-desc">' + esc(p.desc) + '</p>' +
-            (p.detail ? '<span class="view-project">View Project →</span>' : '') + '</div>';
+        function f(k) { return ref[k] !== undefined ? ref[k] : base[k]; }
+        var p = { title: f('title'), studio: f('studio'), badges: f('badges') || [],
+                  media: f('media'), clip: f('clip'), desc: f('desc'), detail: f('detail') };
+
+        var tags = p.badges.map(function (b) { return '<span class="pcard-tag">' + esc(b) + '</span>'; }).join('');
+        var inner =
+            cardMedia(p) +
+            '<div class="pcard-info">' +
+                '<h3 class="pcard-title">' + esc(p.title) + '</h3>' +
+                (p.studio ? '<p class="pcard-studio">' + esc(p.studio) + '</p>' : '') +
+                '<div class="pcard-more"><div>' +
+                    (tags ? '<div class="pcard-tags">' + tags + '</div>' : '') +
+                    (p.desc ? '<p class="pcard-desc">' + esc(p.desc) + '</p>' : '') +
+                    (p.detail ? '<span class="pcard-cta">View Project <span aria-hidden="true">→</span></span>' : '') +
+                '</div></div>' +
+            '</div>';
+
         return p.detail
-            ? '<a href="' + url(p.detail) + '" class="featured-card" data-referrer="portfolio">' + inner + '</a>'
-            : '<div class="featured-card">' + inner + '</div>';
+            ? '<a href="' + url(p.detail) + '" class="pcard" data-referrer="portfolio">' + inner + '</a>'
+            : '<div class="pcard" tabindex="0">' + inner + '</div>';
     }
 
     function projects() {
@@ -152,7 +173,9 @@
         return '<section class="featured-section">' +
             '<div class="section-header"><h2 class="section-title">Featured Projects</h2>' +
             '<p class="section-subtitle">' + esc(data.projectsSubtitle || '') + '</p></div>' +
-            '<div class="featured-projects">' + list.map(projectCard).join('') + '</div>' + btnHTML +
+            '<div class="pcards">' +
+                list.map(projectCard).join('') +
+            '</div>' + btnHTML +
         '</section>';
     }
 

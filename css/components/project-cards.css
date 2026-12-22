@@ -1,0 +1,207 @@
+/* ════════════════════════════════════════════════════════════════════════
+   css/components/project-cards.css — Featured Projects on portfolio pages
+
+   At rest each card is just its image or clip, with the title and studio
+   along the bottom. Pointing at it (or tabbing to it) raises a frosted
+   panel over the lower part: tags, a dashed rule, the description and
+   "View Project".
+
+   Loaded after css/components/cards.css. Markup: projectCard() in
+   js/core/portfolioPage.js.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── Two per row, across the full width of the screen ────────────────── */
+.pcards {
+    --pc-pad: clamp(1rem, 3vw, 3rem);
+    --pc-cut: 16px;
+
+    width: 100vw;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    padding: 0 var(--pc-pad);
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));   /* two per row */
+    gap: clamp(1rem, 2vw, 2rem);
+}
+
+/* ── One card ────────────────────────────────────────────────────────── */
+.pcard {
+    --cut: polygon(var(--pc-cut) 0, 100% 0, 100% calc(100% - var(--pc-cut)), calc(100% - var(--pc-cut)) 100%, 0 100%, 0 var(--pc-cut));
+
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    isolation: isolate;
+    clip-path: var(--cut);
+    color: #fff;
+    text-decoration: none;
+    background: #11162c;
+    transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* the gradient edge: a frame drawn just inside the cut corners */
+.pcard::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 2px;
+    clip-path: var(--cut);
+    background: linear-gradient(135deg, rgba(88, 166, 255, 0.7), rgba(159, 112, 225, 0.7));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    transition: background .35s;
+}
+
+/* the image or clip, filling the card */
+.pcard-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: linear-gradient(135deg, #1e2749, #2d3561);
+    transition: transform .8s cubic-bezier(.2, .8, .2, 1), filter .5s;
+}
+
+/* ── The info panel along the bottom ─────────────────────────────────── */
+.pcard-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: clamp(1.2rem, 2vw, 1.8rem) clamp(1.1rem, 1.8vw, 1.7rem) clamp(1.2rem, 2vw, 1.7rem);
+
+    /* at rest: a dark fade so the title reads over any image */
+    background: linear-gradient(to top, rgba(6, 9, 21, 0.92) 0%, rgba(6, 9, 21, 0.7) 55%, transparent 100%);
+    transition: background .45s ease, backdrop-filter .45s ease, padding .45s ease;
+}
+
+.pcard-title {
+    margin: 0;
+    font-family: var(--reel-font, 'Chakra Petch', 'Segoe UI', sans-serif);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+    line-height: 1.15;
+    letter-spacing: .01em;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.pcard-studio {
+    margin: .3rem 0 0;
+    font-size: .95rem;
+    color: #a3abc4;
+}
+
+/* the hidden part: collapses to nothing at rest, opens on hover */
+.pcard-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1), opacity .3s ease;
+}
+.pcard-more > div {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.pcard-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    padding-top: .9rem;
+}
+.pcard-tag {
+    padding: .2rem .6rem;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--dp-amber, #f7931e);
+    background: rgba(247, 147, 30, 0.14);
+    border: 1px solid rgba(247, 147, 30, 0.55);
+    border-radius: 4px;
+}
+
+.pcard-desc {
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.28);
+    font-size: clamp(.92rem, 1vw, 1rem);
+    line-height: 1.7;
+    color: #e1e5f0;
+}
+
+.pcard-cta {
+    display: inline-flex;
+    gap: .35rem;
+    margin-top: 1rem;
+    font-weight: 700;
+    font-size: .92rem;
+    color: #58a6ff;
+    transition: color .25s, gap .25s;
+}
+
+/* ── Hover / keyboard focus ──────────────────────────────────────────── */
+.pcard:hover,
+.pcard:focus-visible { transform: translateY(-6px); outline: none; }
+
+.pcard:hover::after,
+.pcard:focus-visible::after {
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+}
+
+.pcard:hover .pcard-bg,
+.pcard:focus-visible .pcard-bg { transform: scale(1.06); }
+
+.pcard:hover .pcard-info,
+.pcard:focus-visible .pcard-info {
+    background: linear-gradient(to top, rgba(10, 14, 39, 0.9), rgba(16, 20, 44, 0.72));
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.pcard:hover .pcard-more,
+.pcard:focus-visible .pcard-more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.pcard:hover .pcard-cta,
+.pcard:focus-visible .pcard-cta { color: #ff6b35; gap: .6rem; }
+
+/* ── Narrower screens ────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+    .pcards { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+    .pcard { aspect-ratio: 4 / 5; }
+}
+
+/* Touch screens have no hover: show the tags and a short description
+   all the time so nothing is out of reach. */
+@media (hover: none) {
+    .pcard-more { grid-template-rows: 1fr; opacity: 1; }
+    .pcard-desc {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .pcard-info {
+        background: linear-gradient(to top, rgba(10, 14, 39, 0.94), rgba(16, 20, 44, 0.75));
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pcard, .pcard-bg, .pcard-more, .pcard-info { transition: none; }
+}

@@ -156,6 +156,7 @@ const SKILL_LIBRARY = {
 const PROJECT_LIBRARY = {
     elementary: {
         title: 'Elementary',
+        studio: 'USC Games',
         page: '',
         badges: ['Unity 3D', 'Adventure', 'Roguelike', 'Windows PC'],
         media: { type: 'video', src: 'videos/Elementary/Polish - Casting.mp4', controls: true },
@@ -164,6 +165,7 @@ const PROJECT_LIBRARY = {
 
     ikSkinning: {
         title: 'IK & Skinning',
+        studio: 'USC Games',
         page: '',
         badges: ['Kinematics', 'IK', 'FK', 'Skinning', 'Dual Quaternions'],
         media: { type: 'video', src: 'videos/IK Skinning/HandPose.mp4', controls: true, alt: 'Underwater Shader Cover' },
@@ -172,6 +174,7 @@ const PROJECT_LIBRARY = {
 
     covidColony: {
         title: 'Covid Colony',
+        studio: 'University of Indonesia',
         page: '',
         badges: ['Unity 2D', 'Platformer', 'Shooter', 'Educational'],
         media: { type: 'image', src: 'images/projects/Covid Colony/World Exploration.png', alt: 'Covid Colony Cover' },
@@ -180,6 +183,7 @@ const PROJECT_LIBRARY = {
 
     reminiscence: {
         title: 'Reminiscence',
+        studio: 'University of Indonesia',
         page: '',
         badges: ['Godot 2D', 'Puzzle', 'Story Driven', 'Multiple Endings'],
         media: { type: 'image', src: 'images/projects/Reminiscence/World Look 2.png', alt: 'Reminiscence Cover' },
@@ -188,6 +192,7 @@ const PROJECT_LIBRARY = {
 
     underwaterShader: {
         title: 'Underwater Shader',
+        studio: 'USC Games',
         page: 'pages-projects/underwater-shader.html',
         badges: ['Unity 3D', 'C#', 'Procedural Generation', 'HLSL Shader'],
         media: { type: 'image', src: 'images/projects/Underwater Shader - Cover.png', alt: 'Underwater Shader Cover' },
@@ -197,6 +202,7 @@ const PROJECT_LIBRARY = {
 
     lightGrows: {
         title: 'Light Grows',
+        studio: 'USC Games',
         page: '',
         badges: ['Unity 2D', 'Platformer', 'Parkour', 'Hand-drawn'],
         media: { type: 'image', src: 'images/projects/Light Grows - Cover.png', alt: 'Light Grows Cover' },
@@ -205,6 +211,7 @@ const PROJECT_LIBRARY = {
 
     pitchIt: {
         title: 'Pitch It!',
+        studio: 'USC Games',
         page: '',
         badges: ['Board Game', 'Card Game', 'Social', '4 Players'],
         media: { type: 'image', src: 'images/projects/Pitch It - Cover.jpg', alt: 'Pitch It! Cover' },
@@ -213,6 +220,7 @@ const PROJECT_LIBRARY = {
 
     formulaFaceoff: {
         title: 'Formula Faceoff',
+        studio: 'USC Games',
         page: '',
         badges: ['Board Game', '1v1', 'Strategy', 'Memory'],
         media: { type: 'image', src: 'images/projects/Formula FaceOff - Cover.jpg', alt: 'Formula Faceoff Cover' },
@@ -221,6 +229,7 @@ const PROJECT_LIBRARY = {
 
     unrealLogic: {
         title: 'Unreal Logic',
+        studio: 'University of Indonesia',
         page: '',
         badges: ['Godot 2D', 'Puzzle', 'Solo Developer'],
         media: { type: 'image', src: 'images/projects/Unreal Logic - Cover.png', alt: 'Unreal Logic Cover' },
@@ -229,6 +238,7 @@ const PROJECT_LIBRARY = {
 
     pulsePole: {
         title: 'Pulse & Pole',
+        studio: 'PlayStation Scholars Game Jam | Ratchet It Up!',
         page: '',
         badges: ['Unreal Engine', 'Rhythm', '3D'],
         media: { type: 'image', src: 'images/projects/Pulse and Pole - Cover.png', alt: 'Pulse & Pole Cover' },
@@ -237,6 +247,7 @@ const PROJECT_LIBRARY = {
 
     rubeGoldberg: {
         title: 'Rube Goldberg Animation',
+        studio: 'USC Games',
         page: '',
         badges: ['Maya', 'Animation', '3D Modelling', 'Cinematics'],
         media: { type: 'image', src: 'images/projects/Rube Goldberg - Cover.png', alt: 'Rube Goldberg Cover' },

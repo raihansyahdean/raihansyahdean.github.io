@@ -230,7 +230,7 @@ const PROJECT_PAGES = {
         // what YOU did.
         role: {
             title: 'Producer & Creative Director',
-            text:  '[One sentence on what you did — e.g. Ran a [N]-person team from pitch to itch.io launch, owning the schedule, scope and every milestone build.]'
+            text:  'Worked as a producer and creative director of a 3-person development team from ideation to launch, owning the schedule, scope and every milestone build. Managed collaboration with 2 usability members, 2 sound designers, and 3 composers throughout production.'
         },
 
         contributions: [
@@ -253,25 +253,26 @@ const PROJECT_PAGES = {
                 format:  'timeline',
                 eyebrow: 'Full Production Cycle',
                 title:   'Project Milestones',
-                text:    '[A paragraph setting up the journey.]',
+                text:    'Delivering a game from ideation to finish under 6 months is no easy feat. Divided the 6 months or 15 weeks into 4 phases of production. Each phase is 3 weeks long with the exception of production phase having 6 weeks.',
                 steps: [
-                    { label: 'Step 1 · [Phase]', title: '[Milestone]', text: '[Short description.]' },
-                    { label: 'Step 2 · [Phase]', title: '[Milestone]', text: '[Short description.]' },
-                    { label: 'Step 3 · [Phase]', title: '[Milestone]', text: '“[A quote, shown in italics]”', quote: true },
-                    { label: 'Step 4 · [Phase]', title: '[Milestone]', text: '[Short description.]' }
+                    { label: 'Phase 1 · Ideation', title: 'Project Goals', text: 'Created multiple small concepts in engine exploring vague ideas and a lot of brainstorming. Culminated in 3 weeks with a decided project goal for the team.' },
+                    { label: 'Phase 2 · Pre-Production', title: 'Vertical Slice and Design Macro', text: 'With a project goal established, used concentric development to start developing the core gameplay mechanics in 3 weeks. Finished with a full list of a planned game design macro and vertical slice build.' },
+                    { label: 'Phase 3 · Production Start', title: 'Alpha', text: 'The bulk of the project development in 4 weeks using sprints and agile development. Mainly tracked tasks using burndown chart and prioritized the must and should features to be developed first. Delivered a sequence complete Alpha build at the end with several stub content in place.'},
+                    { label: 'Phase 4 · Production End', title: 'Beta', text: 'A quick 2 weeks finishing up all the established content and cut down any secondary content that is no longer relevant. Culminated in a content complete Beta build complete with menus, settings, and endings.' },
+                    { label: 'Phase 5 · Post-Production', title: 'Release Candidate', text: 'The last 3 weeks of the full cycle focusing on polishing unfinished content and cleaning up all lose ends. Polished levels, menus, and multiple gameplay elements with assets, animations, lighting, and level decorations.' }
                 ],
                 images: [
-                    { src: 'images/projects/Elementary/Screenshot 2.png', caption: '[Caption for this image.]' },
-                    { src: 'images/projects/Elementary/Gallery 2.png',    caption: '[Caption for this image.]' }
+                    { src: 'images/projects/Elementary/Vertical Slice - Beautiful Corner 2.png', caption: 'Vertical Slice | Beautiful Corner' },
+                    { src: 'images/projects/Elementary/Entrance Hallway.png',    caption: 'Polish | Environment Look & Lighting' }
                 ],
-                aside: { label: '[Side note]', text: '[Optional box under the images.]',
-                         quote: '“[An optional quote.]”', note: '[A small footnote.]' },
+                aside: { label: 'Concentric Development', text: 'Developing the center core gameplay elements first and expanding towards the other parts helped the development in the long run.',
+                         quote: '“Establish the full "asset footprint" early”', note: 'Playtesting with the core gameplay built even without finished assets makes it easier reaching beta.' },
 
                 // Key findings under the timeline — 1, 2 or 3
                 findings: [
-                    { label: '[Alpha finding]', text: '[What playtesting showed.]' },
-                    { label: '[Change]',        text: '[What you changed because of it.]' },
-                    { label: '[Beta result]',   value: '50% → 100%', text: '[What the numbers said after.]' }
+                    { label: 'Playtest Finding', text: 'More levels does not really add much to the experience as multiple runs and retries already established the full player experience.' },
+                    { label: 'Cutting Down',        text: 'Removed the previously plan "depths" level that was meant to be harder levels.' },
+                    { label: 'Alpha Result',   value: '50% → 100%', text: 'All levels was built by Alpha milestone without diminishing any gameplay affordances.' }
                 ]
             },
 
@@ -280,12 +281,12 @@ const PROJECT_PAGES = {
             {
                 format: 'proof',
                 title:  'Progress of Milestones',
-                lead:   '[The one sentence that sums it up.]',
-                text:   '[A paragraph of context — what you built, why, and what it proved.]',
+                lead:   'The progression of the core environment interaction system.',
+                text:   'Elementary revolves around players figuring out <span class="highlight-orange">what element</span> can be interacted with what <span class="highlight-purple">part of the environment.</span> This is a two step process for players to understand naturally what the object is and also understanding that it can be interacted with a specific element. It is especially important that objects are designed so that <span class="highlight">NOT ALL</span> elements should interact with every object and vice versa.',
                 images: [
-                    { src: 'images/projects/Elementary/Gallery 1.png', title: '[Early ideation]' },
-                    { src: 'images/projects/Elementary/Gallery 2.png', title: '[First playable]' },
-                    { src: 'images/projects/Elementary/Gallery 3.png', title: '[Final look]' }
+                    { src: 'videos/Elementary/Prototype - Environment Interaction.mp4', title: 'Early ideation prototype' },
+                    { src: 'videos/Elementary/Alpha - Mechanics Complete.mp4', title: 'Alpha build casting' },
+                    { src: 'videos/Elementary/Polish - Casting.mp4', title: 'Final build casting' }
                 ]
             },
 
@@ -295,33 +296,47 @@ const PROJECT_PAGES = {
                 format:  'list',
                 eyebrow: 'Scope Management',
                 title:   'How I cut down scope',
-                quote:   '[Optional one-line quote — the headline of this section.]',
-                text:    '[A short paragraph on the problem and what you did about it.]',
+                quote:   'Less content is sometimes more!',
+                text:    'Around the production time nearing Alpha, I found that creating the four "harder" depths levels are <span class="highlight-orange">not in our scope</span>. However, <span class="highlight">according to playtests</span>, players are already understanding the intended design to the point that <span class="highlight-purple">our existing levels are enough</span> to deliver the full game experience. Thus, I proposed and decided that we should just focus on finishing the designed levels and fully fill the content.',
                 points:  [
-                    '[Point one — a concrete action or result]',
-                    '[Point two]',
-                    '[Point three]'
+                    'Undesigned levels needed for Alpha milestone to be sequence complete',
+                    'Playtest data hint at harder levels will not add to the game experience as a whole',
+                    'Without harder levels, the game experience is still heavily felt and on point',
+                    '<span class="highlight-purple">Decision:</span> Cut the "depths" level to reach Alpha milestone on time'
                 ],
                 media:   [
-                    { src: 'images/projects/Elementary/Screenshot 1.png', alt: '[caption]' },
-                    'videos/Elementary/Reel.mp4',
-                    { src: 'images/projects/Elementary/Gallery 1.png', alt: '[caption]' }
-                ]
-                // autoplay: 10   ← seconds per item (default 10); false = off
-                // flip: true     ← media on the left instead
+                    { src: 'images/projects/Elementary/Pedestal Room.png', alt: 'Pedestal Room' },
+                    'videos/Elementary/Showcase - Water.mp4',
+                    { src: 'images/projects/Elementary/Grand Staircase.png', alt: 'Grand Staircase' }
+                ],
+                autoplay: 10, //  ← seconds per item (default 10); false = off
+                flip: true  //   ← media on the left instead
             },
 
             // 5 · SYSTEMS — a list; pointing at one swaps the media
             {
                 format:  'systems',
-                eyebrow: '[New this build]',
-                title:   '[Systems]',
-                lead:    '[One line — pick one to take a closer look.]',
+                eyebrow: 'Small but Impactful',
+                title:   'Systems',
+                lead:    'Intertwining Systems that Emphasizes Discovery',
                 systems: [
-                    { title: '[System one]',   text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Screenshot 1.png' },
-                    { title: '[System two]',   text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Gallery 1.png' },
-                    { title: '[System three]', text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Gallery 2.png' },
-                    { title: '[System four]',  text: '[What it does, one sentence.]', media: 'images/projects/Elementary/Gallery 4.png' }
+                    { 
+                        title: 'Interactive Environment',   
+                        text: 'As the main system is built on manipulating environments with your elemental magic, interactions should be impacting not only the object but also impacts other environments.', 
+                        media: 'videos/Elementary/Polish - Casting.mp4' },
+                    { 
+                        title: 'Affordances of Harnessing',   
+                        text: 'Harnessing elements is a secondary system that is core to the gameplay. Instead of just harnessing one element at a time, a system was created that enables options to what element the player can harness and also multiple elements harnessed from one word.', 
+                        media: 'images/projects/Elementary/Multi Element Text.png' },
+                    { 
+                        title: 'Diegetic Inventory', 
+                        text: 'As a first person game, to push the immersiveness as a mage further, diegetic inventory was added for the elemental charges instead of a HUD UI.', 
+                        media: 'images/projects/Elementary/Infinite Earth.png' },
+                    { 
+                        title: 'Diegetic Codex Entry',  
+                        text: 'Similar to the inventory, diegetic codex instead of menus was added. This also functions as a tutorial and hint system for the possible environmental interactions.', 
+                        media: 'images/projects/Elementary/Codex Entry.png' 
+                    }
                 ]
             },
 
@@ -330,37 +345,33 @@ const PROJECT_PAGES = {
             //     then a takeaway
             {
                 format:     'challenge',
-                eyebrow:    'Production challenge',
+                eyebrow:    'Production challenges',
                 title:      'Planned VS Delivered',
                 leftTitle:  'What We Planned',
                 rightTitle: 'What We Delivered',
                 pairs: [
-                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
-                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } },
-                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
-                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } },
-                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
-                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } },
-                    { plan:   { title: '[Planned feature]', text: '[What it was meant to be.]' },
-                      result: { title: '[What shipped]',    text: '[How you solved it instead.]' } }
+                    { plan:   { title: 'Four Elemental Magic', text: 'Planned to have four different elements that can interact with the environment in various ways.' },
+                      result: { title: 'Four Elements Intertwined',    text: 'Delivered four elemental magic that can interact with the environment and one another in various ways.' } },
+                    { plan:   { title: 'Eight Environment Objects', text: 'Planned to have at least eight different objects that can be interacted by the player.' },
+                      result: { title: '20+ Environment Objects with Different States',    text: 'Created over 20 objects (counting different object states) that all intertwine with one another creating various challenges and puzzles.' } },
+                    { plan:   { title: 'Tutorial and Ending', text: 'Planned to have a tutorial onboarding sequence for the main mechanics for the player and an ending involving all four elements.' },
+                      result: { title: 'Tutorial Sequence and Two Endings!',    text: 'Delivered a tutorial that onboards the player quickly and a complete ending sequence with puzzles (grand room) that requires the four elements. Also added a hidden "good" ending that players can acquire.' } },
+                    { plan:   { title: 'Four Harder "Depths" Levels', text: 'Planned to have four intro levels for a more linear level and four harder "depths" level that asks the players to have really good knowledge of the game to progress further.' },
+                      result: { title: 'Only Four Intro Levels',    text: 'Decided to cut down the four harder levels to tighten the experience for the player better.' } }
                 ],
-                takeaway: { label: 'Key Takeaway', text: '[The lesson in one sentence.]' }
+                takeaway: { label: 'Key Takeaway', text: 'Adding levels does not always necessarily add to the experience!' }
             },
 
             // 3 · SHOWCASE — few words, big images, three to a row (add as
             //     many as you like), each with a subtitle and a paragraph
-            // 5 · SYSTEMS — a list; pointing at one swaps the media
             {
                 format: 'showcase',
                 title:  'Fragmented Storytelling',
                 lead:   'As discovery is the core gameplay, leaving environmental context clues is the core design pillar applied throughout multiple gameplay elements.',
                 items:  [
-                    { src: 'images/projects/Elementary/Screenshot 2.png', title: '[Subtitle]', text: '[One or two sentences.]' },
-                    { src: 'images/projects/Elementary/Gallery 3.png',    title: '[Subtitle]', text: '[One or two sentences.]' },
-                    { src: 'images/projects/Elementary/Gallery 4.png',    title: '[Subtitle]', text: '[One or two sentences.]' },
-                    { src: 'images/projects/Elementary/Screenshot 1.png', title: '[Subtitle]', text: '[One or two sentences.]' },
-                    { src: 'images/projects/Elementary/Gallery 1.png',    title: '[Subtitle]', text: '[One or two sentences.]' },
-                    { src: 'images/projects/Elementary/Gallery 2.png',    title: '[Subtitle]', text: '[One or two sentences.]' }
+                    { src: 'videos/Elementary/Showcase - Earth.mp4', title: 'Inacessible Zones', text: 'Level layouts that gives visual hints of what can the player aim to reach. These areas are hidden behind interactions that the player has to discover.' },
+                    { src: 'videos/Elementary/Showcase - Air Text.mp4',    title: 'Environmental Symbols', text: 'Using the same symbols as visual cues that stands out for the player on different objects to indicate how these objects can interact with one another.' },
+                    { src: 'videos/Elementary/Showcase - Water.mp4',    title: 'Knowledge Accumulation', text: 'Puzzles built on the discovery aspect that encourages player to rewind and try different solutions. Levels are built with different ways to solve it in mind.' }
                 ]
             }
         ]
