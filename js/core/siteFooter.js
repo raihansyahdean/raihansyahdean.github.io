@@ -43,13 +43,16 @@ window.SiteFooter = (function () {
                d + '</svg>';
     }
 
-    // "Latest works" accepts a PROJECT_LIBRARY key or an explicit
-    // { title, href } pair. For a library key it reuses `detail` — the
-    // same path the Featured Projects cards link to — so there is only
-    // ever one place a detail page's location is written down.
+    // An entry is a PROJECT_LIBRARY name ('elementary'), or that name plus
+    // overrides ({ id: 'elementary', detail: 'pages-projects/…' }), or a
+    // whole link of its own ({ title, href }).
     function workLink(entry) {
-        var e = (typeof entry === 'string') ? PROJECT_LIBRARY[entry] : entry;
-        if (!e) { console.warn('[portfolio] No project named "' + entry + '"'); return ''; }
+        var ref = (typeof entry === 'string') ? { id: entry } : (entry || {});
+        var base = ref.id ? PROJECT_LIBRARY[ref.id] : {};
+        if (!base) { console.warn('[portfolio] No project named "' + ref.id + '"'); return ''; }
+        var e = {}, k;
+        for (k in base) { if (base.hasOwnProperty(k)) e[k] = base[k]; }
+        for (k in ref)  { if (ref.hasOwnProperty(k) && k !== 'id') e[k] = ref[k]; }
         var href = e.href || e.detail || e.page;
         if (!href) return '<li class="pf-link"><span>' + esc(e.title) + '</span></li>';
         return '<li class="pf-link"><a href="' + url(href) + '">' + esc(e.title) + '</a></li>';

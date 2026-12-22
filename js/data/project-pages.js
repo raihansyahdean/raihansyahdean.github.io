@@ -170,7 +170,7 @@ const PROJECT_PAGES = {
         facts: {
             timeline:   'Jan – Jun 2026 · 6 months',
             team:       '3 developers',
-            milestones: 'Ideation → Vertical Slice → Release'
+            milestones: 'Ideation → Vertical Slice → Alpha → Beta → Release'
             // milestonesLabel: 'Recognition'   ← rename the card if it's an award
         },
 
@@ -215,7 +215,7 @@ const PROJECT_PAGES = {
             images: [
                 { src: 'images/projects/Elementary/Infinite Earth.png', alt: 'Infinite Earth' },
                 { src: 'images/projects/Elementary/Grand Staircase.png', alt: 'Grand Staircase' },
-                { src: 'images/projects/Elementary/Codex Entry.png', alt: 'Codex Entry' },
+                { src: 'images/projects/Elementary/Codex.png', alt: 'Codex Entry' },
                 { src: 'images/projects/Elementary/Grand Room.png', alt: 'Grand Room' }
             ]
         },
@@ -245,8 +245,6 @@ const PROJECT_PAGES = {
         ],
         
         // ── Deep dives — one per contribution, in any of seven formats
-        // These seven are TEMPLATES showing every format with placeholder
-        // text. Keep the ones you want, delete the rest, fill them in.
         deepDives: [
             // 6 · TIMELINE — steps down the left, images down the right
             {
@@ -385,22 +383,139 @@ const PROJECT_PAGES = {
         // The quote in the overview, and the Role card. One sentence on
         // what YOU did.
         role: {
-            title: 'Game Designer',
-            text:  '[One sentence — e.g. Designed the four-element spell system and the dungeon puzzles built around it.]'
+            title: 'Creative Director',
+            text:  'As the creative director, brought the ideas from concept to prototype and then designed the core pillars to bring the game to its full completion. Primarily in charge of audio design, level design and implementation in engine, as well as designing the inventory and codex systems.'
         },
 
         contributions: [
-            { title: 'Spell System',  media: 'images/projects/Elementary/Screenshot 1.png',
-              text: '[One sentence on the four-element spell system.]' },
-            { title: 'Puzzle Design', media: 'images/projects/Elementary/Gallery 1.png',
-              text: '[One sentence on the dungeon puzzles.]' },
-            { title: 'Balancing',     media: 'images/projects/Elementary/Gallery 2.png',
-              text: '[One sentence on resource balance.]' }
-        ]
+            { title: 'Environment Interaction System',  media: 'images/projects/Elementary/Multi Element Text.png',
+              text: 'Designed and implemented the 3Cs of the core interaction and inventory systems.' },
+            { title: 'Level and Puzzle Design', media: 'images/projects/Elementary/Environmental Design.png',
+              text: 'Contributed to how the puzzles and environmental objects are placed around the level.' },
+              { title: 'Fragmented Storytelling', media: 'images/projects/Elementary/Pressure Plate.png',
+              text: 'Designed and created visual hints that helps player understand gameplay mechanics in any order.' },
+            { title: 'Codex System',     media: 'images/projects/Elementary/Codex Entry.png',
+              text: 'Contributed to designing a codex system as both a tutorial and a hint system to guide the player.' }
+        ],
 
-        // `info` (the old Project Details boxes) is no longer used — goals
-        // and constraints go in `overview`. The placeholder `process` and
-        // `takeaways` were removed with the bottom-section rework.
+         // ── Deep dives — one per contribution, in any of seven formats
+        deepDives: [
+            // 7 · FLOW — a horizontal timeline: boxes left to right with an
+            //     arrow from each to the next (any number of steps)
+            {
+                format: 'flow',
+                title:  'Project Timeline',
+                lead:   'Milestones for the project',
+                steps: [
+                    { label: 'Step 1', title: 'Ideation', text: 'Multiple core function ideas and small prototypes to establish project goals.' },
+                    { label: 'Step 2', title: 'Pre-Production', text: 'Planning out the entire project scope and content with a design macro and vertical slice build.' },
+                    { label: 'Step 3', title: 'Alpha', text: 'Used concentric development to prirotize all the levels and puzzle design are finished.' },
+                    { label: 'Step 4', title: 'Beta', text: 'Used playtest data to adjust pacing, tutorialization, and adapting level designs.' },
+                    { label: 'Step 5', title: 'Release Candidate', text: 'Polished features giving smooth 3Cs and much more easily understood levels.' }
+                ]
+            },
+
+            // 2 · PROOF OF CONCEPT — title, key sentence, paragraph,
+            //     then 3–4 captioned images
+            {
+                format: 'proof',
+                title:  'Interaction System Evolution',
+                lead:   'The progression of the core system throughout milestones.',
+                text:   'Elementary revolves around players figuring out <span class="highlight-orange">what element</span> can be interacted with what <span class="highlight-purple">part of the environment.</span> This is a two step process for players to understand naturally what the object is and also understanding that it can be interacted with a specific element. It is especially important that objects are designed so that <span class="highlight">NOT ALL</span> elements should interact with every object and vice versa.',
+                images: [
+                    { src: 'videos/Elementary/Prototype - Environment Interaction.mp4', title: 'Early ideation prototype' },
+                    { src: 'videos/Elementary/Alpha - Mechanics Complete.mp4', title: 'Alpha build casting' },
+                    { src: 'videos/Elementary/Polish - Casting.mp4', title: 'Final build casting' }
+                ]
+            },
+
+            // 5 · SYSTEMS — a list; pointing at one swaps the media
+            {
+                format:  'systems',
+                eyebrow: 'Small but Impactful',
+                title:   'Systems',
+                lead:    'Intertwining Systems that Emphasizes Discovery',
+                systems: [
+                    { 
+                        title: 'Interactive Environment',   
+                        text: 'As the main system is built on manipulating environments with your elemental magic, interactions should be impacting not only the object but also impacts other environments.', 
+                        media: 'videos/Elementary/Polish - Casting.mp4' },
+                    { 
+                        title: 'Affordances of Harnessing',   
+                        text: 'Harnessing elements is a secondary system that is core to the gameplay. Instead of just harnessing one element at a time, a system was created that enables options to what element the player can harness and also multiple elements harnessed from one word.', 
+                        media: 'images/projects/Elementary/Multi Element Text.png' },
+                    { 
+                        title: 'Diegetic Inventory', 
+                        text: 'As a first person game, to push the immersiveness as a mage further, diegetic inventory was added for the elemental charges instead of a HUD UI.', 
+                        media: 'images/projects/Elementary/Infinite Earth.png' },
+                    { 
+                        title: 'Diegetic Codex Entry',  
+                        text: 'Similar to the inventory, diegetic codex instead of menus was added. This also functions as a tutorial and hint system for the possible environmental interactions.', 
+                        media: 'images/projects/Elementary/Codex Entry.png' 
+                    }
+                ]
+            },
+
+            // 3 · SHOWCASE — few words, big images, three to a row (add as
+            //     many as you like), each with a subtitle and a paragraph
+            {
+                format: 'showcase',
+                title:  'Fragmented Storytelling',
+                lead:   'As discovery is the core gameplay, leaving environmental context clues is the core design pillar applied throughout multiple gameplay elements.',
+                items:  [
+                    { src: 'videos/Elementary/Showcase - Earth.mp4', title: 'Inacessible Zones', text: 'Level layouts that gives visual hints of what can the player aim to reach. These areas are hidden behind interactions that the player has to discover.' },
+                    { src: 'videos/Elementary/Showcase - Air Text.mp4',    title: 'Environmental Symbols', text: 'Using the same symbols as visual cues that stands out for the player on different objects to indicate how these objects can interact with one another.' },
+                    { src: 'videos/Elementary/Showcase - Water.mp4',    title: 'Knowledge Accumulation', text: 'Puzzles built on the discovery aspect that encourages player to rewind and try different solutions. Levels are built with different ways to solve it in mind.' }
+                ]
+            },
+
+            // 1 · LIST — text + bullets left, media gallery right
+            //     (more than one media item → thumbnails to switch)
+            {
+                format:  'list',
+                eyebrow: 'How I Emphasized and Reward Players Experimentation',
+                title:   'Designing Discovery',
+                quote:   'Less handholding gives more!',
+                text:    'Around the production time nearing Alpha, I found through playtests that players often does not see the immediate goal of <span class="highlight-orange">where to go or what to do</span> in the levels. They also often do not know <span class="highlight-purple">when to rewind</span>. Thus, I adjusted the levels so that <span class="highlight">more visual guidance</span> are given hinting them of <span class="highlight">a goal</span> that players should try and reach. This pushes the game so much more to the point that the harder "depths" levels are <span class="highlight-orange">no longer crucial</span> to push the experience.',
+                points:  [
+                    'Undesigned levels needed for Alpha milestone to be sequence complete',
+                    'Playtest data hint at harder levels will not add to the game experience as a whole',
+                    'Without harder levels, the game experience is still heavily felt and on point',
+                    '<span class="highlight-purple">Decision:</span> Cut the "depths" level to reach Alpha milestone on time'
+                ],
+                media:   [
+                    'videos/Elementary/Showcase - Water.mp4',
+                    { src: 'images/projects/Elementary/Pressure Plate.png', alt: 'Pressure Plate' },
+                    { src: 'images/projects/Elementary/Doors.png', alt: 'Doors' },
+                    'videos/Elementary/Showcase - Earth.mp4',
+                    { src: 'images/projects/Elementary/Grand Door.png', alt: 'Grand Door' }
+                ],
+                autoplay: 10, //  ← seconds per item (default 10); false = off
+                flip: true  //   ← media on the left instead
+            },
+
+            // 4 · CHALLENGE vs SOLUTION — plan on the left, what was done
+            //     on the right, one to one (as many pairs as you need),
+            //     then a takeaway
+            {
+                format:     'challenge',
+                eyebrow:    'Production challenges',
+                title:      'Planned VS Delivered',
+                leftTitle:  'What We Planned',
+                rightTitle: 'What We Delivered',
+                pairs: [
+                    { plan:   { title: 'Four Elemental Magic', text: 'Planned to have four different elements that can interact with the environment in various ways.' },
+                      result: { title: 'Four Elements Intertwined',    text: 'Delivered four elemental magic that can interact with the environment and one another in various ways.' } },
+                    { plan:   { title: 'Eight Environment Objects', text: 'Planned to have at least eight different objects that can be interacted by the player.' },
+                      result: { title: '20+ Environment Objects with Different States',    text: 'Created over 20 objects (counting different object states) that all intertwine with one another creating various challenges and puzzles.' } },
+                    { plan:   { title: 'Tutorial and Ending', text: 'Planned to have a tutorial onboarding sequence for the main mechanics for the player and an ending involving all four elements.' },
+                      result: { title: 'Tutorial Sequence and Two Endings!',    text: 'Delivered a tutorial that onboards the player quickly and a complete ending sequence with puzzles (grand room) that requires the four elements. Also added a hidden "good" ending that players can acquire.' } },
+                    { plan:   { title: 'Four Harder "Depths" Levels', text: 'Planned to have four intro levels for a more linear level and four harder "depths" level that asks the players to have really good knowledge of the game to progress further.' },
+                      result: { title: 'Only Four Intro Levels',    text: 'Decided to cut down the four harder levels to tighten the experience for the player better.' } }
+                ],
+                takeaway: { label: 'Key Takeaway', text: 'Adding levels does not always necessarily add to the experience!' }
+            },
+        ]
     },
 
     // ── TODO: Audio write-up ───────────────────────────────────────────────

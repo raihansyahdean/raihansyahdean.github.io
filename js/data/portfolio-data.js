@@ -318,7 +318,9 @@ const PORTFOLIOS = {
              knowledge as a producer in a team project.`
         ],
 
-        latestWorks: ['elementary', 'reminiscence'],
+        latestWorks: [
+            { id: 'elementary', detail: 'pages-projects/elementary-designer.html' },  
+        ],
 
         projectsSubtitle: 'My Best Production Work',
         projects: [
@@ -405,11 +407,13 @@ const PORTFOLIOS = {
              knowledge as a designer in a team project.`
         ],
 
-        latestWorks: ['elementary', 'reminiscence'],
+        latestWorks: [
+            { id: 'elementary', detail: 'pages-projects/elementary-designer.html' }, 
+        ],
 
         projectsSubtitle: "Games I've Designed",
         projects: [
-            'elementary',
+            { id: 'elementary', detail: 'pages-projects/elementary-designer.html' },
             'covidColony',
             'reminiscence'
         ],

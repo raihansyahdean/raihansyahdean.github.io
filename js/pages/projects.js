@@ -11,7 +11,7 @@ var AVAILABLE_PROJECT_PAGES = [
     'pages-projects/template.html',
     'pages-projects/underwater-shader.html',
     'pages-projects/elementary-producer.html',
-    // 'pages-projects/elementary-designer.html',
+    'pages-projects/elementary-designer.html',
     // 'pages-projects/elementary-audio.html',
     // 'pages-projects/pulse-pole.html',
     // 'pages-projects/rube-goldberg.html',
